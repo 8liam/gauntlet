@@ -1,7 +1,9 @@
 import { COURSES } from '../../../src/lib/course/course.config';
 import type { LeaderboardEntry } from '../../../src/lib/leaderboard/leaderboard.types';
 import { encodeReport } from '../../../src/lib/report-hash/report-hash';
+import type { RunLog } from '../../../src/lib/run-log/run-log.types';
 import type { RunSummary, ScoreReport } from '../../../src/lib/scoring/scoring.types';
+import { LogBuilder } from '../run-summary/run-summary.fixtures';
 
 export const SHA = 'a'.repeat(40);
 
@@ -44,4 +46,10 @@ export function entryFixture(overrides: Partial<LeaderboardEntry> = {}): Leaderb
     submittedBy: 'octocat',
     ...overrides,
   };
+}
+
+/** A closed, valid log: run-start, one passing gauge attempt, run-end. */
+export function closedLog(): RunLog {
+  return new LogBuilder().enter('gauge', 0).attempt('gauge', 1, true).leave('gauge', 1_000)
+    .add({ type: 'run-end', isTrusted: null, level: null }).build();
 }

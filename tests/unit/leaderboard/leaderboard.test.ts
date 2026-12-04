@@ -5,8 +5,7 @@ import { encodeReport } from '../../../src/lib/report-hash/report-hash';
 import { buildRunSummary } from '../../../src/lib/run-summary/run-summary';
 import { scoreRun } from '../../../src/lib/scoring/scoring';
 import { LogBuilder } from '../run-summary/run-summary.fixtures';
-import { validLog } from '../schemas/schemas.fixtures';
-import { entryFixture, SHA, scoreFixture, summaryFixture } from './leaderboard.fixtures';
+import { closedLog, entryFixture, SHA, scoreFixture, summaryFixture } from './leaderboard.fixtures';
 
 vi.mock('../../../src/lib/run-summary/run-summary', () => ({ buildRunSummary: vi.fn() }));
 vi.mock('../../../src/lib/scoring/scoring', () => ({ scoreRun: vi.fn() }));
@@ -61,7 +60,7 @@ describe('buildLeaderboard', () => {
     const summary = summaryFixture();
     const reordered = Object.fromEntries(Object.entries(summary).reverse()) as typeof summary;
     rebuild.mockReturnValue(reordered);
-    const log = validLog();
+    const log = closedLog();
     const result = buildLeaderboard([{ entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log }], null);
     if (!result.ok) throw new Error(JSON.stringify(result.failures));
     expect(result.data.rows[0]?.consistency).toBe('log-matches-report');
@@ -78,7 +77,7 @@ describe('buildLeaderboard', () => {
 
   it('fails when the rebuilt summary differs', () => {
     rebuild.mockReturnValue(summaryFixture({ actions: 25 }));
-    const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: validLog() };
+    const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: closedLog() };
     expect(expectFailures(buildLeaderboard([input], null))).toEqual([
       { entryId: 'sample-run-one', message: expect.stringContaining('event log does not rebuild') as string },
     ]);

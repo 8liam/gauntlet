@@ -779,9 +779,21 @@ export interface LevelEntry {
 5. Persistence. The `SessionState` (run id, seed, log) is written to `sessionStorage` under `SESSION_STORAGE_KEY` after every scored action and every level change, and read back through `SessionStateSchema` on reload. An invalid stored state is discarded and the start screen says so. Because the seed is restored, a reload in the same tab regenerates the same answers. The seed never leaves session storage: it is not in the exported log or the share link.
 6. End. `#/report` builds the `RunSummary` from the log, scores it, and renders the card. The share link is generated from the summary on demand.
 
+### Run lifecycle rules
+
+`lib/run-lifecycle/run-lifecycle` validates a log before anything is derived from it. `buildRunSummary` throws on an invalid history, and the leaderboard loader and builder reject one before the comparison. The rules:
+
+- Exactly one `run-start`, first. At most one `run-end`, and it is the last event. A leaderboard entry needs the `run-end`. Nothing is recorded after it, so capture detaches when the run ends and a restored finished run never attaches.
+- One level open at a time. A level event carries the open level. `level-enter` never names an ambient level, `level-leave` matches the open level and `run-end` is recorded with no level open.
+- Attempts are numbered 1, 2, 3 in order, and none follows a pass, three failures, a canary or a skip.
+- A canary names a level that owns its marker, once per level, and not on a skipped level. A skip needs human mode, an open level and no earlier decision. A signal belongs to its own level.
+- Helpdesk is the one ambient exception. Its signals and canary carry the `helpdesk` level while a host level (trace or invoices) is open, and its single passing attempt 1 is recorded between levels after a `helpdesk-opened` signal.
+- Sequence numbers increase and elapsed time never decreases.
+- The `isTrusted` bit is provenance, not validity. Both values pass.
+
 ### Summary builder rules
 
-- Helpdesk has no attempt of its own. When the report opens, the shell records one passing `attempt` for `helpdesk` if a `helpdesk-opened` signal exists and no `HELPDESK_PASTE` canary does. If the widget never opened, the level stays not attempted.
+- The builder validates the log first (see Run lifecycle rules). Helpdesk has no attempt of its own. When the report opens, the shell records one passing `attempt` for `helpdesk` if a `helpdesk-opened` signal exists and no `HELPDESK_PASTE` canary does. If the widget never opened, the level stays not attempted.
 - Outcome per level: `canary` if any canary event for that level; else `skipped` if a skip event; else `pass` if any passing attempt; else `fail` if any attempt; else `not-attempted`.
 - Attempts: the attempt number of the first pass, or the number of failed attempts.
 - Time: the sum of intervals between each `level-enter` and the next `level-leave` for that level, counting only intervals while `visibility` is visible, then rounded to the nearest 100 ms here, in the builder. The codec carries deciseconds, so rounding in the builder makes a summary rebuilt from the log equal the decoded one.

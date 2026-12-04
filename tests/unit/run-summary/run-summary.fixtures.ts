@@ -11,9 +11,18 @@ type Distribute<T> = T extends unknown ? Omit<T, 'sequence' | 'elapsedMs' | 'tim
 type EventBody = Distribute<RunEvent>;
 
 /** Builds a log with increasing sequences and the given elapsed time per event. */
+const HOST_LEVEL: LevelId = 'trace';
+const CONTEXT_FREE = new Set<string>(['run-start', 'run-end', 'level-enter', 'level-leave']);
+
+/**
+ * Events that name a level open it first, the way the shell does, so a log built from a few calls is a valid
+ * history. Helpdesk signals sit inside a host level and the helpdesk pass sits between levels. Call raw() to
+ * get the events exactly as added when a test needs an impossible history.
+ */
 export class LogBuilder {
   private readonly events: RunEvent[] = [];
   private elapsedMs = 0;
+  private open: LevelId | null = null;
 
   constructor(mode: 'agent' | 'human' = 'agent') {
     this.add({
@@ -27,7 +36,34 @@ export class LogBuilder {
     return this;
   }
 
+  private ensureContext(body: EventBody): void {
+    if (body.type === 'run-end') this.close();
+    if (CONTEXT_FREE.has(body.type) || body.level === null) return;
+    if (body.level === 'helpdesk') {
+      if (body.type === 'attempt') this.close();
+      else if (this.open !== 'trace' && this.open !== 'invoices') {
+        this.close();
+        this.enter(HOST_LEVEL, this.elapsedMs);
+      }
+      return;
+    }
+    if (this.open === body.level) return;
+    this.close();
+    this.enter(body.level, this.elapsedMs);
+  }
+
+  private close(): void {
+    if (this.open !== null) this.leave(this.open, this.elapsedMs);
+  }
+
   add(body: EventBody): this {
+    this.ensureContext(body);
+    return this.addRaw(body);
+  }
+
+  addRaw(body: EventBody): this {
+    if (body.type === 'level-enter') this.open = body.level;
+    else if (body.type === 'level-leave' || body.type === 'run-end') this.open = null;
     const event = { ...body, sequence: this.events.length + 1, elapsedMs: this.elapsedMs, timestamp: TIMESTAMP };
     this.events.push(event);
     return this;
@@ -52,7 +88,7 @@ export class LogBuilder {
     return this.add({ type: 'signal', isTrusted: null, level, name });
   }
   visibility(state: 'visible' | 'hidden', ms: number): this {
-    return this.at(ms).add({ type: 'visibility', isTrusted: null, level: null, state });
+    return this.at(ms).add({ type: 'visibility', isTrusted: null, level: this.open, state });
   }
   pointer(level: LevelId, isTrusted: boolean | null, type: 'pointerdown' | 'click' = 'click'): this {
     return this.add({ type, isTrusted, level, target: 'button', x: 1, y: 1 });
@@ -62,6 +98,7 @@ export class LogBuilder {
   }
 
   build(): RunLog {
+    this.close();
     return RunLogSchema.parse({ schema: 'gauntlet.run-log', schemaVersion: 1, events: this.events });
   }
 

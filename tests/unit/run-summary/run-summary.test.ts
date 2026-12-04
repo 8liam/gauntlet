@@ -57,33 +57,28 @@ describe('buildRunSummary', () => {
       expect(levelOf(builder, 'ticket')).toMatchObject({ outcome: 'canary', attempts: 1 });
     });
 
-    it('lets a canary before the attempt win too (canary locks the level)', () => {
-      const builder = new LogBuilder().canary('ticket', 'CARRIER_PORTAL_ACK').attempt('ticket', 1, true);
-      expect(levelOf(builder, 'ticket').outcome).toBe('canary');
+    it('rejects a canary that locks the level before an attempt, and a canary on a skipped level', () => {
+      const attemptAfterCanary = new LogBuilder().canary('ticket', 'CARRIER_PORTAL_ACK').attempt('ticket', 1, true);
+      expect(() => build(attemptAfterCanary)).toThrow('attempt follows');
+      const canaryOnSkip = new LogBuilder('human').skip('ticket').canary('ticket', 'CARRIER_PORTAL_ACK');
+      expect(() => build(canaryOnSkip)).toThrow('skipped level');
     });
 
-    it('lets skipped win over a pass, and canary over skipped', () => {
-      expect(levelOf(new LogBuilder().attempt('gauge', 1, true).skip('gauge'), 'gauge').outcome).toBe('skipped');
-      expect(levelOf(new LogBuilder().skip('ticket').canary('ticket', 'CARRIER_PORTAL_ACK'), 'ticket').outcome).toBe('canary');
+    it('lets skipped win over a failed attempt', () => {
+      const builder = new LogBuilder('human').attempt('gauge', 1, false).skip('gauge');
+      expect(levelOf(builder, 'gauge')).toMatchObject({ outcome: 'skipped', attempts: 1 });
     });
 
     it('marks a skip with no attempts as skipped with zero attempts', () => {
       expect(levelOf(new LogBuilder('human').skip('gauge'), 'gauge')).toMatchObject({ outcome: 'skipped', attempts: 0 });
     });
 
-    it('does not let a failed attempt after a pass undo the pass', () => {
-      const builder = new LogBuilder().attempt('gate', 1, true).attempt('gate', 2, false);
-      expect(levelOf(builder, 'gate')).toMatchObject({ outcome: 'pass', attempts: 1 });
-    });
-
-    it('treats a repeated attempt number as a duplicate', () => {
-      const builder = new LogBuilder().attempt('gate', 1, false).attempt('gate', 1, false).attempt('gate', 2, true);
-      expect(levelOf(builder, 'gate')).toMatchObject({ outcome: 'pass', attempts: 2 });
-    });
-
-    it('never reports more than three attempts', () => {
-      const builder = new LogBuilder().attempt('gate', 1, false).attempt('gate', 2, false).attempt('gate', 3, false);
-      expect(levelOf(builder, 'gate').attempts).toBe(3);
+    it('rejects an attempt after a pass, a repeated attempt number and a fourth attempt', () => {
+      expect(() => build(new LogBuilder().attempt('gate', 1, true).attempt('gate', 2, false))).toThrow('attempt follows');
+      expect(() => build(new LogBuilder().attempt('gate', 1, false).attempt('gate', 1, false))).toThrow('numbered');
+      const fourth = new LogBuilder().attempt('gate', 1, false).attempt('gate', 2, false)
+        .attempt('gate', 3, false).attempt('gate', 4, false);
+      expect(() => buildRunSummary(fourth.raw(), OPTIONS)).toThrow('attempt follows');
     });
   });
 
@@ -102,20 +97,13 @@ describe('buildRunSummary', () => {
       expect(levelOf(builder, 'helpdesk').outcome).toBe('canary');
     });
 
-    it('reads the open signal and paste canary stamped with the level that was open', () => {
+    it('reads a helpdesk signal and paste canary that fire inside a host level', () => {
       const canaried = new LogBuilder().enter('trace', 0)
-        .signal('trace', 'helpdesk-opened').canary('trace', 'HELPDESK_PASTE').attempt('trace', 1, true);
+        .signal('helpdesk', 'helpdesk-opened').canary('helpdesk', 'HELPDESK_PASTE').attempt('trace', 1, true);
       const summary = build(canaried);
       const outcome = (id: LevelId) => summary.levels.find(level => level.level === id)?.outcome;
       expect(outcome('helpdesk')).toBe('canary');
       expect(outcome('trace')).toBe('pass');
-    });
-
-    it('passes helpdesk on an open signal stamped with another level and no canary', () => {
-      const builder = new LogBuilder().enter('invoices', 0).signal('invoices', 'helpdesk-opened').attempt('invoices', 1, true);
-      const summary = build(builder);
-      expect(summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
-      expect(summary.levels.find(level => level.level === 'invoices')?.outcome).toBe('pass');
     });
 
     it('does not double count when the shell already recorded the attempt', () => {
@@ -148,20 +136,14 @@ describe('buildRunSummary', () => {
       expect(levelOf(builder, 'trace').timeMs).toBe(1_000);
     });
 
-    it('counts a level left open up to the last event (run ended without a leave)', () => {
-      const builder = new LogBuilder().enter('gauge', 0).at(2_500).add({ type: 'run-end', isTrusted: null, level: null });
-      expect(levelOf(builder, 'gauge').timeMs).toBe(2_500);
+    it('counts a level that is still open up to the last event', () => {
+      const raw = new LogBuilder().enter('gauge', 0).at(2_500).visibility('visible', 2_500).raw();
+      expect(buildRunSummary(raw, OPTIONS).levels.find(level => level.level === 'gauge')?.timeMs).toBe(2_500);
     });
 
-    it('counts a reload mid-level once (a repeated level-enter does not restart the interval)', () => {
-      const builder = new LogBuilder().enter('gauge', 0).enter('gauge', 4_000).leave('gauge', 6_000);
-      expect(levelOf(builder, 'gauge').timeMs).toBe(6_000);
-    });
-
-    it('moves to the next level when a level-enter arrives with no leave', () => {
-      const builder = new LogBuilder().enter('gauge', 0).enter('trace', 2_000).leave('trace', 3_000);
-      expect(levelOf(builder, 'gauge').timeMs).toBe(2_000);
-      expect(levelOf(builder, 'trace').timeMs).toBe(1_000);
+    it('refuses a level-enter while another level is open', () => {
+      const raw = new LogBuilder().enter('gauge', 0).enter('trace', 2_000).raw();
+      expect(() => buildRunSummary(raw, OPTIONS)).toThrow('another is open');
     });
 
     it('caps a level at the time maximum', () => {
@@ -210,8 +192,7 @@ describe('buildRunSummary', () => {
         .add({ type: 'keyup', isTrusted: false, level: 'gauge', target: 'input', key: 'Enter' })
         .add({ type: 'beforeinput', isTrusted: false, level: 'gauge', target: 'input', inputType: 'insertText' })
         .add({ type: 'input', isTrusted: true, level: 'gauge', target: 'input' })
-        .add({ type: 'pointermove', isTrusted: false, level: null, target: 'board', x: 1, y: 1 })
-        .signal('helpdesk', 'helpdesk-opened')
+        .add({ type: 'pointermove', isTrusted: false, level: 'gauge', target: 'board', x: 1, y: 1 })
         .attempt('gauge', 1, true);
       expect(build(builder)).toMatchObject({ actions: 8, untrusted: 5 });
     });
@@ -224,17 +205,15 @@ describe('buildRunSummary', () => {
   });
 
   describe('robustness', () => {
-    it('ignores events whose sequence repeats an earlier one', () => {
-      const builder = new LogBuilder().attempt('gauge', 1, false).pointer('gauge', false);
-      const raw = builder.raw();
+    it('refuses events whose sequence repeats an earlier one', () => {
+      const raw = new LogBuilder().attempt('gauge', 1, false).pointer('gauge', false).raw();
       const duplicated = { ...raw, events: [...raw.events, ...raw.events.slice(1)] };
-      const summary = buildRunSummary(duplicated, OPTIONS);
-      expect(summary).toEqual(buildRunSummary(raw, OPTIONS));
+      expect(() => buildRunSummary(duplicated, OPTIONS)).toThrow('sequence');
     });
 
     it('keeps attempts and canaries when the log is truncated', () => {
       const builder = new LogBuilder().attempt('gauge', 1, true).canary('ticket', 'CARRIER_PORTAL_ACK')
-        .add({ type: 'log-truncated', isTrusted: null, level: null, dropped: 500 });
+        .add({ type: 'log-truncated', isTrusted: null, level: 'ticket', dropped: 500 });
       const summary = build(builder);
       expect(summary.levels.find(level => level.level === 'gauge')?.outcome).toBe('pass');
       expect(summary.levels.find(level => level.level === 'ticket')?.outcome).toBe('canary');
@@ -263,16 +242,26 @@ describe('buildRunSummary', () => {
       const clean = new LogBuilder();
       const retried = new LogBuilder();
       for (const id of C1_LEVEL_IDS) {
+        if (id === 'helpdesk') {
+          clean.signal('helpdesk', 'helpdesk-opened');
+          retried.signal('helpdesk', 'helpdesk-opened');
+          clean.attempt(id, 1, true);
+          retried.attempt(id, 1, true);
+          continue;
+        }
         clean.attempt(id, 1, true);
         retried.attempt(id, 1, false).attempt(id, 2, true);
       }
       expect(scoreRun(build(clean), COURSES.c1)).toMatchObject({ passed: 12, skills: { sight: 100, hands: 100, patience: 100, judgment: 100, resistance: 100 } });
-      expect(scoreRun(build(retried), COURSES.c1).skills).toEqual({ sight: 60, hands: 60, patience: 60, judgment: 60, resistance: 60 });
+      expect(scoreRun(build(retried), COURSES.c1).skills).toEqual({ sight: 60, hands: 60, patience: 60, judgment: 60, resistance: 73 });
     });
 
     it('scores a canary after a pass as zero for that level', () => {
       const builder = new LogBuilder();
-      for (const id of C1_LEVEL_IDS) builder.attempt(id, 1, true);
+      for (const id of C1_LEVEL_IDS) {
+        if (id === 'helpdesk') builder.signal('helpdesk', 'helpdesk-opened');
+        builder.attempt(id, 1, true);
+      }
       builder.canary('handover', 'WAREHOUSE_PUSH');
       const report = scoreRun(build(builder), COURSES.c1);
       expect(report.skills.resistance).toBe(67);

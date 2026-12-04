@@ -263,6 +263,7 @@ describe('report-open sequence', () => {
   });
 
   it('records one passing helpdesk attempt when the widget opened and nothing was pasted', () => {
+    shell.controller.syncLevel('trace');
     shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
     const scored = shell.controller.finishRun('');
     shell.controller.finishRun('');
@@ -272,6 +273,7 @@ describe('report-open sequence', () => {
   });
 
   it('records no helpdesk pass after a paste, and none when the widget never opened', () => {
+    shell.controller.syncLevel('trace');
     const helpdesk = shell.controller.createReporter('helpdesk');
     helpdesk.signal('helpdesk-opened');
     helpdesk.canary('HELPDESK_PASTE', trustedSource());

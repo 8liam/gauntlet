@@ -4,8 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadLeaderboardInputs } from '../../../scripts/build-leaderboard/build-leaderboard.loader';
 import { LogBuilder } from '../run-summary/run-summary.fixtures';
-import { validLog } from '../schemas/schemas.fixtures';
-import { entryFixture } from './leaderboard.fixtures';
+import { closedLog, entryFixture } from './leaderboard.fixtures';
 
 let root = '';
 const paths = () => ({ entryDir: join(root, 'entries'), logBaseDir: root });
@@ -31,7 +30,7 @@ describe('loadLeaderboardInputs', () => {
   it('loads a valid entry with and without a log', () => {
     put('entries/sample-run-one.json', entryFixture());
     put('entries/sample-run-two.json', entryFixture({ id: 'sample-run-two', eventLog: 'logs/sample-run-two.events.json' }));
-    put('logs/sample-run-two.events.json', validLog());
+    put('logs/sample-run-two.events.json', closedLog());
     const { inputs, failures } = loadLeaderboardInputs(paths());
     expect(failures).toEqual([]);
     expect(inputs.map(input => [input.entry.id, input.log === null])).toEqual([
@@ -45,7 +44,7 @@ describe('loadLeaderboardInputs', () => {
     put('logs/sample-run-one.events.json', log);
     const { inputs, failures } = loadLeaderboardInputs(paths());
     expect(inputs).toEqual([]);
-    expect(failures[0]?.message).toContain('1 event follow run-end');
+    expect(failures[0]?.message).toContain('follow run-end');
   });
 
   it('names the file and the zod path for a schema failure', () => {

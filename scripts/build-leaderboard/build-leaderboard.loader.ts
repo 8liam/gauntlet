@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { z } from 'zod';
 import { LeaderboardEntrySchema } from '../../src/lib/leaderboard/leaderboard.schema';
 import type { LeaderboardFailure, LeaderboardInput } from '../../src/lib/leaderboard/leaderboard.types';
-import { terminalBoundaryIssue } from '../../src/lib/run-lifecycle/run-lifecycle';
+import { describeLifecycle, validateRunLifecycle } from '../../src/lib/run-lifecycle/run-lifecycle';
 import { RunLogSchema } from '../../src/lib/run-log/run-log.schema';
 import { ENTRY_FILE_SUFFIX, SCRIPT_MESSAGES, TEXT_ENCODING } from './build-leaderboard.config';
 
@@ -76,9 +76,9 @@ export function loadLeaderboardInputs(paths: LoaderPaths): LoadedInputs {
       failures.push({ entryId: entry.id, message: `${entry.eventLog}: ${SCRIPT_MESSAGES.logInvalid}: ${describeIssues(log.error)}` });
       continue;
     }
-    const boundary = terminalBoundaryIssue(log.data.events);
-    if (boundary !== null) {
-      failures.push({ entryId: entry.id, message: `${entry.eventLog}: ${SCRIPT_MESSAGES.logInvalid}: ${boundary}` });
+    const lifecycle = validateRunLifecycle(log.data, { requireRunEnd: true });
+    if (!lifecycle.ok) {
+      failures.push({ entryId: entry.id, message: `${entry.eventLog}: ${SCRIPT_MESSAGES.logInvalid}: ${describeLifecycle(lifecycle)}` });
       continue;
     }
     inputs.push({ entry, log: log.data });

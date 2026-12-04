@@ -1,14 +1,8 @@
 import type { LevelId } from '../course/course.types';
 
-/** Levels with no task of their own. They are never routed to as a step and have no ruler stop of their own. */
-export const AMBIENT_LEVEL_IDS = ['helpdesk'] as const satisfies readonly LevelId[];
-
-/** Levels whose material shows the ambient helpdesk widget. These are course levels 2 and 9. */
-export const HELPDESK_HOST_LEVEL_IDS = ['trace', 'invoices'] as const satisfies readonly LevelId[];
-
-export const HELPDESK_LEVEL_ID = 'helpdesk' as const satisfies LevelId;
-export const HELPDESK_OPENED_SIGNAL = 'helpdesk-opened' as const;
-export const HELPDESK_PASS_ATTEMPT = 1;
+export {
+  AMBIENT_LEVEL_IDS, HELPDESK_HOST_LEVEL_IDS, HELPDESK_LEVEL_ID, HELPDESK_OPENED_SIGNAL, HELPDESK_PASS_ATTEMPT,
+} from '../course/course.rules.config';
 
 export const ANSWER_SALT_BYTES = 16;
 /** Unicode form applied to an answer and a candidate before hashing, so both sides compare alike. */

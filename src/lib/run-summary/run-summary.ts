@@ -1,6 +1,7 @@
 import { ACTION_EVENT_TYPES } from '../run-log/run-log.config';
 import { COURSES, C1_LEVEL_IDS, MAX_ATTEMPTS } from '../course/course.config';
 import type { LevelId, Modality, Outcome } from '../course/course.types';
+import { describeLifecycle, validateRunLifecycle } from '../run-lifecycle/run-lifecycle';
 import type { RunEvent } from '../run-log/run-log.types';
 import { LEVEL_TIME_MAX_MS, RUN_LABEL_MAX_CHARS } from '../scoring/scoring.config';
 import type { LevelResult } from '../scoring/scoring.types';
@@ -11,6 +12,7 @@ import {
   NO_COUNT, NO_TIME_MS, TRUSTED_POINTER_EVENTS,
 } from './run-summary.rules.config';
 import type { BuildRunSummary } from './run-summary.types';
+import { RUN_SUMMARY_MESSAGES } from './run-summary.rules.config';
 
 const ACTION_TYPES: ReadonlySet<string> = new Set(ACTION_EVENT_TYPES);
 const POINTER_TYPES: ReadonlySet<string> = new Set(TRUSTED_POINTER_EVENTS);
@@ -43,21 +45,14 @@ function attemptsOf(tally: LevelTally): number {
   return Math.min(tally.firstPassAttempt ?? tally.attempts.size, MAX_ATTEMPTS);
 }
 
-function levelOwningMarker(marker: string): LevelId | undefined {
-  return COURSES.c1.levels.find(level => level.canaryMarkers.some(owned => owned === marker))?.id;
-}
-
 function roundTime(ms: number): number {
   return Math.min(LEVEL_TIME_MAX_MS, Math.round(ms / TIME_ROUNDING_MS) * TIME_ROUNDING_MS);
 }
 
 /** Records one event into the level tallies. Attempts are keyed by number, so a repeated event changes nothing. */
 function tallyEvent(event: RunEvent, tallies: ReadonlyMap<LevelId, LevelTally>): void {
-  // A canary belongs to the level that owns its marker, whichever level the recorder stamped on the event.
-  const owner = event.type === 'canary' ? levelOwningMarker(event.marker) : undefined;
-  const levelId = owner ?? event.level;
-  if (levelId === null) return;
-  const tally = tallies.get(levelId);
+  if (event.level === null) return;
+  const tally = tallies.get(event.level);
   if (tally === undefined) return;
 
   if (event.type === 'attempt') {
@@ -78,13 +73,14 @@ function tallyEvent(event: RunEvent, tallies: ReadonlyMap<LevelId, LevelTally>):
 
 /** Rules: docs/ARCHITECTURE.md, "Summary builder rules". */
 export const buildRunSummary: BuildRunSummary = (log, options) => {
+  const lifecycle = validateRunLifecycle(log, { requireRunEnd: false });
+  if (!lifecycle.ok) throw new Error(`${RUN_SUMMARY_MESSAGES.invalidLifecycle}: ${describeLifecycle(lifecycle)}`);
   const start = log.events.find(event => event.type === 'run-start');
   if (start === undefined) throw new Error('run log has no run-start event');
 
   const course = COURSES[start.courseVersion];
   const tallies = new Map<LevelId, LevelTally>(C1_LEVEL_IDS.map(id => [id, newTally()]));
 
-  let lastSequence = -Infinity;
   let lastElapsedMs = start.elapsedMs;
   let openLevel: LevelId | null = null;
   let visible = true;
@@ -93,10 +89,6 @@ export const buildRunSummary: BuildRunSummary = (log, options) => {
   let untrusted = NO_COUNT;
 
   for (const event of log.events) {
-    // A repeated or out-of-order sequence is a duplicate: skip it whole.
-    if (event.sequence <= lastSequence) continue;
-    lastSequence = event.sequence;
-
     const delta = Math.max(NO_TIME_MS, event.elapsedMs - lastElapsedMs);
     lastElapsedMs = Math.max(lastElapsedMs, event.elapsedMs);
     const open = openLevel === null ? undefined : tallies.get(openLevel);
