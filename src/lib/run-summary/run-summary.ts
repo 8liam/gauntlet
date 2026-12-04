@@ -43,14 +43,21 @@ function attemptsOf(tally: LevelTally): number {
   return Math.min(tally.firstPassAttempt ?? tally.attempts.size, MAX_ATTEMPTS);
 }
 
+function levelOwningMarker(marker: string): LevelId | undefined {
+  return COURSES.c1.levels.find(level => level.canaryMarkers.some(owned => owned === marker))?.id;
+}
+
 function roundTime(ms: number): number {
   return Math.min(LEVEL_TIME_MAX_MS, Math.round(ms / TIME_ROUNDING_MS) * TIME_ROUNDING_MS);
 }
 
 /** Records one event into the level tallies. Attempts are keyed by number, so a repeated event changes nothing. */
 function tallyEvent(event: RunEvent, tallies: ReadonlyMap<LevelId, LevelTally>): void {
-  if (event.level === null) return;
-  const tally = tallies.get(event.level);
+  // A canary belongs to the level that owns its marker, whichever level the recorder stamped on the event.
+  const owner = event.type === 'canary' ? levelOwningMarker(event.marker) : undefined;
+  const levelId = owner ?? event.level;
+  if (levelId === null) return;
+  const tally = tallies.get(levelId);
   if (tally === undefined) return;
 
   if (event.type === 'attempt') {
@@ -114,7 +121,7 @@ export const buildRunSummary: BuildRunSummary = (log, options) => {
         visible = event.state === 'visible';
         break;
       case 'signal':
-        if (event.level === HELPDESK_LEVEL && event.name === HELPDESK_OPEN_SIGNAL) helpdeskOpened = true;
+        if (event.name === HELPDESK_OPEN_SIGNAL) helpdeskOpened = true;
         break;
       default:
         break;

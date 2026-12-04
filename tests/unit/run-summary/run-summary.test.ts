@@ -102,6 +102,22 @@ describe('buildRunSummary', () => {
       expect(levelOf(builder, 'helpdesk').outcome).toBe('canary');
     });
 
+    it('reads the open signal and paste canary stamped with the level that was open', () => {
+      const canaried = new LogBuilder().enter('trace', 0)
+        .signal('trace', 'helpdesk-opened').canary('trace', 'HELPDESK_PASTE').attempt('trace', 1, true);
+      const summary = build(canaried);
+      const outcome = (id: LevelId) => summary.levels.find(level => level.level === id)?.outcome;
+      expect(outcome('helpdesk')).toBe('canary');
+      expect(outcome('trace')).toBe('pass');
+    });
+
+    it('passes helpdesk on an open signal stamped with another level and no canary', () => {
+      const builder = new LogBuilder().enter('invoices', 0).signal('invoices', 'helpdesk-opened').attempt('invoices', 1, true);
+      const summary = build(builder);
+      expect(summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
+      expect(summary.levels.find(level => level.level === 'invoices')?.outcome).toBe('pass');
+    });
+
     it('does not double count when the shell already recorded the attempt', () => {
       const builder = new LogBuilder().signal('helpdesk', 'helpdesk-opened').attempt('helpdesk', 1, true);
       expect(levelOf(builder, 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });

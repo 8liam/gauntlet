@@ -1,11 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import { COURSES, SKILL_IDS } from '../../../src/lib/course/course.config';
+import type { Outcome } from '../../../src/lib/course/course.types';
 import { adaptLegacyLog } from '../../../src/lib/legacy/legacy';
 import { RunSummarySchema, ScoreReportSchema } from '../../../src/lib/scoring/scoring.schema';
 import { scoreRun } from '../../../src/lib/scoring/scoring';
 import {
   countActions, FIXTURE_DATE, FIXTURE_LABEL, FIXTURE_SETS, lastScoreString, loadLegacyLog,
 } from './legacy.fixtures';
+
+/** Adapted outcome to the spike's final-score letter. A canary level is a failed level in the spike view. */
+const OUTCOME_LETTER: Record<Outcome, string> = {
+  pass: 'P', fail: 'F', canary: 'F', 'not-attempted': '\u00b7', skipped: '\u00b7',
+};
+
+/**
+ * Levels where the c1 three-attempt cap legitimately differs from the spike's last-score string.
+ * Key is course/fixture, value maps 0-based level index to the adapted letter.
+ */
+const CAP_EXCEPTIONS: Readonly<Record<string, Readonly<Record<number, string>>>> = {
+  // canvas passed on the ninth try, which is a fail under the cap (ARCHITECTURE.md, test plan).
+  'spike-r2b/amp-3': { 1: 'F' },
+};
+
+function applyExceptions(finals: string, exceptions: Readonly<Record<number, string>>): string {
+  return Array.from(finals, (letter, index) => exceptions[index] ?? letter).join('');
+}
 
 describe.each(FIXTURE_SETS)('recorded spike runs, course $course', ({ course, expectations }) => {
   describe.each(expectations)('$name', expectation => {
@@ -37,6 +56,12 @@ describe.each(FIXTURE_SETS)('recorded spike runs, course $course', ({ course, ex
       expect(result.summary.untrusted).toBe(expectation.untrusted);
       expect(result.summary.actions).toBe(expectation.actions);
       expect(result.summary.levels.map(level => level.level)).toEqual(COURSES[course].levels.map(level => level.id));
+    });
+
+    it('maps adapted outcomes to the documented strings, apart from the named cap exceptions', () => {
+      if (result.kind !== 'summary') throw new Error('expected a summary');
+      const letters = result.summary.levels.map(entry => OUTCOME_LETTER[entry.outcome]).join('');
+      expect(letters).toBe(applyExceptions(finals, CAP_EXCEPTIONS[`${course}/${expectation.name}`] ?? {}));
     });
 
     it('scores to the documented skill scores and canaries', () => {
