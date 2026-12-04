@@ -1,0 +1,315 @@
+/*
+ * Base layer: reset, page paper and grid, type defaults and the shared control primitives.
+ * Components and levels add layout on top. Shared classes: .button (+ --primary, --secondary),
+ * .link-button, .chip, .field, .input, .material-tab, .status-line, .marker-line, .readout, .visually-hidden.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) var(--hairline), transparent var(--hairline)),
+    linear-gradient(to bottom, var(--grid) var(--hairline), transparent var(--hairline));
+  background-size: var(--grid-pitch) var(--grid-pitch);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-regular);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+a {
+  color: var(--signal);
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--motion-state);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+::selection {
+  color: var(--on-signal);
+  background: var(--signal);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-small);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--surface);
+  border: var(--hairline) solid var(--control-edge);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-state),
+    border-color var(--motion-state),
+    color var(--motion-state),
+    transform var(--motion-state);
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  color: var(--on-signal);
+  font-weight: var(--weight-semibold);
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--signal) 86%, var(--ink));
+  border-color: color-mix(in srgb, var(--signal) 86%, var(--ink));
+}
+
+.button--secondary {
+  background: var(--surface);
+}
+
+.button:disabled {
+  color: var(--ink-3);
+  background: transparent;
+  border-color: var(--rule);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.link-button {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  color: var(--signal);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hairline);
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Chips */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-2);
+  white-space: nowrap;
+  border: var(--hairline) solid var(--control-edge);
+  border-radius: var(--radius-chip);
+}
+
+/* Form fields */
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 360px;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+
+.input,
+.field input {
+  width: 100%;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--hairline) solid var(--control-edge);
+  border-radius: var(--radius-control);
+  transition: border-color var(--motion-state);
+}
+
+.input:hover:not(:disabled),
+.field input:hover:not(:disabled) {
+  border-color: var(--ink-2);
+}
+
+.input::placeholder,
+.field input::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.input:disabled,
+.field input:disabled {
+  color: var(--ink-3);
+  background: transparent;
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+
+/* Material panel parts shared by every level */
+
+.material-tab {
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100% - var(--space-6));
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-control);
+  transform: translateY(-50%);
+}
+
+.material-tab::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: var(--hairline) solid var(--ink-3);
+  border-radius: var(--radius-chip);
+}
+
+.status-line {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--ink-2);
+}
+
+.marker-line {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+
+/* Reduced motion: state transitions stop. Enter fades keep their own 120 ms token. */
+
+:root[data-reduced-motion='reduce'] *,
+:root[data-reduced-motion='reduce'] *::before,
+:root[data-reduced-motion='reduce'] *::after {
+  transition-duration: 0.01ms !important;
+}
+
+:root[data-reduced-motion='reduce'] .button:active:not(:disabled) {
+  transform: none;
+}
