@@ -17,7 +17,7 @@
 
 .trace__lane {
   fill: none;
-  stroke: var(--material);
+  stroke: var(--rule);
   stroke-linecap: round;
   stroke-linejoin: round;
 }

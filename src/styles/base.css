@@ -167,6 +167,15 @@ a:hover {
   cursor: not-allowed;
 }
 
+/* A disabled task button keeps its signal fill, so it never reads weaker than a secondary control beside it. */
+.button--primary:disabled {
+  color: var(--on-signal);
+  background: var(--signal);
+  border-color: var(--signal);
+  border-style: solid;
+  opacity: 0.55;
+}
+
 .link-button {
   display: inline;
   padding: 0;

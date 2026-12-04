@@ -53,10 +53,6 @@
   gap: var(--space-2);
 }
 
-.lookup__results[aria-busy='true'] .lookup__list {
-  opacity: 0.6;
-}
-
 .lookup__header {
   font-size: var(--text-small);
   font-weight: var(--weight-semibold);
