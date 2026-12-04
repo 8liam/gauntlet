@@ -1,24 +1,23 @@
 .trace {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .trace__board {
-  box-sizing: border-box;
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: 560px;
   height: auto;
-  background: var(--material);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
   touch-action: none;
   user-select: none;
 }
 
 .trace__lane {
   fill: none;
-  stroke: var(--rule);
+  stroke: var(--material);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -27,17 +26,18 @@
 .trace__start circle {
   fill: var(--surface);
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 1.5;
 }
 
 .trace__stop--visited circle {
-  fill: var(--pass);
+  fill: var(--ink);
 }
 
 .trace__stop text,
 .trace__start text {
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
   text-anchor: middle;
   dominant-baseline: central;
   fill: var(--ink);
@@ -52,18 +52,17 @@
   cursor: grab;
 }
 
+.trace__start circle {
+  stroke: var(--signal);
+  stroke-width: 2;
+}
+
 .trace__start:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .trace__cursor {
   fill: var(--signal);
   pointer-events: none;
-}
-
-.trace__status {
-  margin: 0;
-  font-size: var(--text-small);
-  color: var(--ink-2);
 }

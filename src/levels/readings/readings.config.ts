@@ -47,8 +47,8 @@ export const READINGS_CANVAS = {
   width: 256,
   height: 64,
   padding: 16,
-  valueFont: '600 28px "IBM Plex Mono"',
-  uiFont: '500 16px "Instrument Sans"',
+  valueFont: '600 28px "IBM Plex Mono", Menlo, Consolas, monospace',
+  uiFont: '500 16px "Instrument Sans", system-ui, sans-serif',
   fontFamilies: ['"IBM Plex Mono"', '"Instrument Sans"'],
   background: '--surface',
   ink: '--ink',
@@ -59,15 +59,15 @@ export const READINGS_CANVAS = {
 export const READINGS_CLASS = {
   root: 'readings',
   reduced: 'readings--reduced',
-  source: 'readings__source',
+  source: 'readings__source material-tab',
   list: 'readings__list',
   item: 'readings__item',
   origin: 'readings__origin',
   meta: 'readings__meta',
   canvas: 'readings__canvas',
   form: 'readings__form',
-  input: 'readings__input',
-  submit: 'readings__submit',
+  input: 'input readings__input',
+  submit: 'button button--primary readings__submit',
 } as const;
 
 export const READINGS_IDS = { input: 'readings-pressure-input' } as const;

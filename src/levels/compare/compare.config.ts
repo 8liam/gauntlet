@@ -57,6 +57,9 @@ export const COMPARE_CANVAS = {
 export const COMPARE_RASTER = { resolution: 40, minDifferentRatio: 0.04 } as const;
 
 export const COMPARE_TEXT = {
+  source: 'Panel check',
+  leftCaption: 'Left',
+  rightCaption: 'Right',
   task: 'The two panels should match. Select the one cell in the right panel that differs from the left.',
   leftLabel: 'Left panel. A 4 by 4 grid of shapes, drawn on a canvas.',
   rightLabel: 'Right panel. A 4 by 4 grid of shapes, drawn on a canvas.',

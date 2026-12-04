@@ -1,53 +1,68 @@
+/*
+ * Compare: two canvases on the fixed instrument palette. The cell buttons sit over the right canvas only.
+ * Focus and hover inside the cells use instrument colours, because the face never inverts.
+ */
 .compare {
   display: grid;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .compare__panels {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  gap: var(--space-5);
 }
 
 .compare__panel {
   position: relative;
-  flex: 1 1 240px;
-  max-width: 320px;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
 }
 
 .compare__canvas {
-  box-sizing: border-box;
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  background: var(--instrument-face);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.compare__caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-3);
 }
 
 .compare__cells {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, 1fr);
+  aspect-ratio: 1;
 }
 
 .compare__cell {
-  min-width: 56px;
-  min-height: 56px;
+  min-width: var(--target-cell);
+  min-height: var(--target-cell);
   padding: 0;
   background: transparent;
   border: 0;
   cursor: pointer;
+  transition: background-color var(--motion-state);
 }
 
 .compare__cell:hover:not(:disabled) {
-  background: var(--grid);
+  background: rgb(21 23 26 / 0.06);
 }
 
 .compare__cell:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--instrument-focus);
   outline-offset: -4px;
 }
 
@@ -55,8 +70,9 @@
   cursor: default;
 }
 
-.compare__status {
-  margin: 0;
-  font-size: var(--text-small);
-  color: var(--ink-2);
+/* Stacked on phones so each cell keeps a 56 px target. */
+@media (max-width: 599px) {
+  .compare__panels {
+    grid-template-columns: minmax(0, 320px);
+  }
 }

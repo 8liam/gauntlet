@@ -30,6 +30,7 @@ export const TRACE_KEYS = {
 } as const satisfies Record<TraceKey, { readonly dx: number; readonly dy: number }>;
 
 export const TRACE_TEXT = {
+  source: 'Route board',
   task: 'Press Start, drag through checkpoints 1, 2 and 3 in order inside the lane, and release on End.',
   boardLabel: 'Trace board with a lane from Start through three numbered checkpoints to End',
   startLabel: 'Start',

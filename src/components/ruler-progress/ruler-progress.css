@@ -24,6 +24,7 @@
 .ruler__tick {
   position: relative;
   display: grid;
+  grid-template-rows: var(--ruler-current) auto;
   justify-items: start;
   gap: var(--space-1);
 }

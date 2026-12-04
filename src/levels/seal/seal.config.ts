@@ -24,6 +24,7 @@ export const SEAL_LAYOUT_RULES = {
 export const SEAL_COUNTDOWN = { tickMs: 500, steps: ['1.5', '1.0', '0.5'], done: '0.0' } as const;
 
 export const SEAL_TEXT = {
+  source: 'Seal press',
   task: 'Drag the seal onto the notch, hold it there for 1.5 seconds, then release.',
   boardLabel: 'Seal track with a notch',
   handleAria: 'Seal handle',

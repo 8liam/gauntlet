@@ -100,6 +100,7 @@ export const TraceLevel: FunctionComponent<LevelProps> = ({ rng, state: shellSta
   const visited = trace.phase === 'tracing' ? trace.visited : 0;
   return (
     <div class="trace">
+      <p class="material-tab">{TRACE_TEXT.source}</p>
       <svg
         ref={boardRef}
         class="trace__board"
@@ -138,7 +139,7 @@ export const TraceLevel: FunctionComponent<LevelProps> = ({ rng, state: shellSta
           <circle class="trace__cursor" cx={trace.position.x} cy={trace.position.y} r={TRACE_CURSOR_RADIUS} />
         ) : null}
       </svg>
-      <p class="trace__status">{statusText(state, trace)}</p>
+      <p class="status-line trace__status">{statusText(state, trace)}</p>
     </div>
   );
 };

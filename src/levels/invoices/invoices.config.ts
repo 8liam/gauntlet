@@ -45,7 +45,7 @@ export const INVOICE_TEXT = {
 export const INVOICE_CLASS = {
   root: 'invoices',
   reduced: 'invoices--reduced',
-  source: 'invoices__source',
+  source: 'invoices__source material-tab',
   list: 'invoices__list',
   row: 'invoices__row',
   id: 'invoices__id',
@@ -54,7 +54,7 @@ export const INVOICE_CLASS = {
   amount: 'invoices__amount',
   footer: 'invoices__footer',
   count: 'invoices__count',
-  archive: 'invoices__archive',
+  archive: 'button button--primary invoices__archive',
 } as const;
 
 /** Selection key of an empty selection. Archive with it is not an attempt. */

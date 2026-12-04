@@ -131,6 +131,7 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, s
 
   return (
     <div class="seal">
+      <p class="material-tab">{SEAL_TEXT.source}</p>
       <svg
         ref={boardRef}
         class="seal__board"
@@ -176,9 +177,9 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, s
         </g>
       </svg>
       {holding && reducedMotion ? (
-        <p class="seal__countdown">{SEAL_TEXT.countdownLabel}: <span>{countdown}</span></p>
+        <p class="status-line seal__countdown">{SEAL_TEXT.countdownLabel}: <span>{countdown}</span></p>
       ) : null}
-      <p class="seal__status">{notice === '' ? statusText(attempt, seal) : notice}</p>
+      <p class="status-line seal__status">{notice === '' ? statusText(attempt, seal) : notice}</p>
     </div>
   );
 };

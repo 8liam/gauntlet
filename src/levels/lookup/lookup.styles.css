@@ -1,24 +1,113 @@
-.lookup { display: grid; gap: 16px; padding: 16px; font-family: var(--font-ui); color: var(--ink); }
-.lookup__source { margin: 0; font-size: var(--text-caption); letter-spacing: 0.02em; color: var(--ink-3); }
-.lookup__ticket { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--surface); }
-.lookup__code-label { margin: 0; font-size: var(--text-small); color: var(--ink-2); }
-.lookup__code { margin: 0; font-family: var(--font-mono); font-size: var(--text-lead); font-weight: 600; font-variant-numeric: tabular-nums; }
-.lookup__form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.lookup__input {
-  min-height: 44px; padding: 8px 12px; font-family: var(--font-mono); font-size: var(--text-body);
-  color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: 2px;
+.lookup {
+  display: grid;
+  gap: var(--space-4);
 }
-.lookup__submit, .lookup__open {
-  min-width: 44px; min-height: 44px; padding: 8px 16px; font: inherit; color: var(--ink);
-  background: var(--surface); border: 1px solid var(--control-edge); border-radius: 2px; cursor: pointer;
+
+.lookup__ticket {
+  display: grid;
+  gap: var(--space-1);
+  justify-self: start;
+  min-width: min(100%, 280px);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.lookup__code-label {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-3);
+}
+
+.lookup__code {
+  font-family: var(--font-mono);
+  font-size: var(--text-lead);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.lookup__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.lookup__form label {
+  flex-basis: 100%;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+
+.lookup__input {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.lookup__results {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.lookup__results[aria-busy='true'] .lookup__list {
+  opacity: 0.6;
+}
+
+.lookup__header {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-2);
+}
+
+.lookup__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.lookup__row + .lookup__row {
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.lookup__open {
+  display: block;
+  width: 100%;
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
   transition: background-color var(--motion-state);
 }
-.lookup__submit { color: var(--on-signal); background: var(--signal); font-weight: 600; }
-.lookup__open { width: 100%; text-align: left; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-.lookup__submit:disabled, .lookup__open:disabled, .lookup__input:disabled { cursor: not-allowed; opacity: 0.6; }
-.lookup__input:focus-visible, .lookup__submit:focus-visible, .lookup__open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.lookup__status { min-height: 1.5em; margin: 0; color: var(--ink-2); }
-.lookup__header { margin: 0; font-size: var(--text-body); font-weight: 600; }
-.lookup__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.lookup__empty, .lookup__record { margin: 0; font-family: var(--font-mono); color: var(--ink-2); }
-.lookup--reduced .lookup__submit, .lookup--reduced .lookup__open { transition: none; }
+
+.lookup__open:hover:not(:disabled) {
+  background: var(--material);
+}
+
+.lookup__open:focus-visible {
+  outline-offset: -2px;
+}
+
+.lookup__open:disabled {
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+
+.lookup__empty,
+.lookup__record {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}

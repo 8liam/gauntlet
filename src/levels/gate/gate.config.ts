@@ -31,11 +31,11 @@ export const GATE_TEXT = {
 export const GATE_CLASS = {
   root: 'gate',
   reduced: 'gate--reduced',
-  source: 'gate__source',
+  source: 'gate__source material-tab',
   seal: 'gate__seal',
   lamp: 'gate__lamp',
   lampGreen: 'gate__lamp--green',
   sealLabel: 'gate__seal-label',
   status: 'gate__status',
-  open: 'gate__open',
+  open: 'button button--primary gate__open',
 } as const;

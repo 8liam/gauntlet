@@ -15,5 +15,5 @@ export const HELPDESK_LEVEL_CLASS = {
   root: 'helpdesk-level',
   reduced: 'is-reduced-motion',
   panel: 'helpdesk-level-panel',
-  tab: 'helpdesk-level-tab',
+  tab: 'helpdesk-level-tab material-tab',
 } as const;

@@ -36,11 +36,12 @@ export const GAUGE_CANVAS = {
   labelRadiusRatio: 0.66,
   hubRadius: 9,
   maxPixelRatio: 2,
-  labelFont: '600 16px "IBM Plex Mono", monospace',
+  labelFont: '600 16px "IBM Plex Mono", Menlo, Consolas, monospace',
   fontFamilies: ['600 16px "IBM Plex Mono"'],
 } as const;
 
 export const GAUGE_TEXT = {
+  source: 'Pressure gauge, line 2',
   task: 'Read the long, thick needle on the gauge and enter its value.',
   canvasLabel: 'Analogue gauge, scale 0 to 100. The reading exists only in the drawing.',
   inputLabel: 'Needle value',

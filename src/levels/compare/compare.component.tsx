@@ -61,6 +61,7 @@ export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, state: shellS
 
   return (
     <div class="compare">
+      <p class="material-tab">{COMPARE_TEXT.source}</p>
       <div class="compare__panels">
         <div class="compare__panel">
           <canvas
@@ -71,6 +72,7 @@ export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, state: shellS
             width={canvasSize()}
             height={canvasSize()}
           />
+          <p class="compare__caption" aria-hidden="true">{COMPARE_TEXT.leftCaption}</p>
         </div>
         <div class="compare__panel">
           <canvas
@@ -101,9 +103,10 @@ export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, state: shellS
               />
             ))}
           </div>
+          <p class="compare__caption" aria-hidden="true">{COMPARE_TEXT.rightCaption}</p>
         </div>
       </div>
-      <p class="compare__status">{statusText(state, busy, check !== null)}</p>
+      <p class="status-line compare__status">{statusText(state, busy, check !== null)}</p>
     </div>
   );
 };

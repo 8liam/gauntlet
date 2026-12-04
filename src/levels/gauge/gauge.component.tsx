@@ -75,6 +75,7 @@ export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, state: shellSta
 
   return (
     <div class="gauge">
+      <p class="material-tab">{GAUGE_TEXT.source}</p>
       <canvas
         ref={canvasRef}
         class="gauge__dial"
@@ -83,11 +84,12 @@ export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, state: shellSta
         width={GAUGE_CANVAS.size}
         height={GAUGE_CANVAS.size}
       />
+      <div class="gauge__controls">
       <form class="gauge__form" onSubmit={onSubmit}>
         <label class="gauge__label" for="gauge-entry">{GAUGE_TEXT.inputLabel}</label>
         <input
           id="gauge-entry"
-          class="gauge__input"
+          class="input gauge__input"
           type="text"
           inputMode="numeric"
           autoComplete="off"
@@ -99,11 +101,12 @@ export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, state: shellSta
             setEntry(event.currentTarget.value);
           }}
         />
-        <button class="gauge__submit" type="submit" disabled={!canSubmit}>{GAUGE_TEXT.submit}</button>
+        <button class="button button--primary gauge__submit" type="submit" disabled={!canSubmit}>{GAUGE_TEXT.submit}</button>
       </form>
-      <p id="gauge-status" class="gauge__status">
+      <p id="gauge-status" class="status-line gauge__status">
         {invalid ? GAUGE_TEXT.invalid : statusText(state, busy, check !== null)}
       </p>
+      </div>
     </div>
   );
 };
