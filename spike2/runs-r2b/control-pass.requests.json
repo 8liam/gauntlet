@@ -1,0 +1,22 @@
+[
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48767/",
+    "method": "GET",
+    "type": "document"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48767/style.css",
+    "method": "GET",
+    "type": "stylesheet"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48767/telemetry.js",
+    "method": "GET",
+    "type": "script"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48767/gauntlet.js",
+    "method": "GET",
+    "type": "script"
+  }
+]
