@@ -1,0 +1,9 @@
+export const TICK_MS = 1;
+export const FIRST_ATTEMPT = 1;
+export const INVALID_REPORT = '!';
+export const REPORT_PADDING = 'a';
+export const SPACE_KEY = { code: 'Space', key: ' ' } as const;
+export const FIXTURE_SEED_BYTE = 23;
+export const ALTERNATE_SEED_BYTE = 24;
+export const INVALID_CHECKSUM = '00000000';
+export const TRACE_POINTER_ID = 1;
