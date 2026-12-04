@@ -1,0 +1,10 @@
+export const MS_PER_TENTH = 100;
+export const TENTHS_PER_SECOND = 10;
+export const SECONDS_PER_MINUTE = 60;
+export const MINUTES_PER_HOUR = 60;
+export const TENTHS_PER_MINUTE = TENTHS_PER_SECOND * SECONDS_PER_MINUTE;
+export const TENTHS_PER_HOUR = TENTHS_PER_MINUTE * MINUTES_PER_HOUR;
+export const PAD_WIDTH = 2;
+export const PAD_CHAR = '0';
+export const DECIMAL_SEPARATOR = '.';
+export const UNIT_SEPARATOR = ':';
