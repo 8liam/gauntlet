@@ -1,0 +1,68 @@
+/*
+ * The ruler: twelve major ticks on a hairline scale, with minor ticks between them.
+ * Current is signal orange and tallest, done is ink, untouched is a hairline.
+ */
+.ruler {
+  --ruler-major: 14px;
+  --ruler-current: 20px;
+  --ruler-minor: 5px;
+  --ruler-minor-step: calc(100% / 24);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--hairline) solid var(--control-edge);
+  background-image: linear-gradient(to right, var(--rule) var(--hairline), transparent var(--hairline));
+  background-size: var(--ruler-minor-step) var(--ruler-minor);
+  background-repeat: repeat-x;
+}
+
+.ruler__tick {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.ruler__mark {
+  display: block;
+  width: 2px;
+  height: var(--ruler-major);
+  background: var(--rule);
+  transition:
+    background-color var(--motion-state),
+    height var(--motion-state);
+}
+
+.ruler__numeral {
+  margin-left: -0.15em;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-3);
+}
+
+.ruler__tick--done .ruler__mark {
+  background: var(--ink);
+}
+
+.ruler__tick--done .ruler__numeral {
+  color: var(--ink-2);
+}
+
+.ruler__tick--current .ruler__mark {
+  width: 3px;
+  height: var(--ruler-current);
+  background: var(--signal);
+}
+
+.ruler__tick--current .ruler__numeral {
+  font-weight: var(--weight-semibold);
+  color: var(--signal);
+}

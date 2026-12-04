@@ -1,0 +1,221 @@
+/*
+ * Level frame: the task band sits on the paper as part of the course frame,
+ * the material panel is an inset document with a tab on its top edge.
+ */
+
+.level-frame {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--width-level);
+  margin: 0 auto;
+}
+
+/* Task band. Only the band animates on enter; material never moves while it must be read. */
+
+.task-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+  animation: level-band-enter var(--motion-enter) both;
+}
+
+@keyframes level-band-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.task-band__main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.task-band__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+}
+
+.task-band__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--weight-semibold);
+}
+
+.task-band__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.task-band__chip {
+  align-self: center;
+}
+
+.task-band__instruction {
+  max-width: var(--measure);
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+}
+
+.task-band__hint,
+.task-band__note {
+  display: flex;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--ink-2);
+}
+
+.task-band__hint::before,
+.task-band__note::before {
+  content: '';
+  flex: none;
+  width: 2px;
+  margin-block: 2px;
+  background: var(--control-edge);
+}
+
+.task-band__aside {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Material panel */
+
+.material {
+  position: relative;
+  min-height: 160px;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--material);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.material__skipped {
+  max-width: var(--measure);
+  color: var(--ink-2);
+}
+
+/* Feedback and next */
+
+.level-frame__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--hairline) solid var(--rule);
+}
+
+.feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  animation: feedback-enter var(--motion-enter) both;
+}
+
+@keyframes feedback-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.feedback::before {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: var(--text-caption);
+  line-height: 1;
+  border: var(--hairline) solid currentColor;
+  border-radius: var(--radius-chip);
+}
+
+.feedback--pass {
+  color: var(--pass);
+}
+
+.feedback--pass::before {
+  content: '\2713';
+}
+
+.feedback--fail {
+  color: var(--fail);
+}
+
+.feedback--fail::before {
+  content: '\00D7';
+}
+
+.feedback--retry {
+  color: var(--ink-2);
+}
+
+.feedback--retry::before {
+  content: '\2013';
+}
+
+.level-frame__actions {
+  display: flex;
+  margin-left: auto;
+}
+
+.level-frame__arrow {
+  flex: none;
+  transition: transform var(--motion-state);
+}
+
+.level-frame__actions .button:hover .level-frame__arrow {
+  transform: translateX(2px);
+}
+
+/* The helpdesk widget sits after the controls, in flow, aligned right. */
+
+.helpdesk-host {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 559px) {
+  .task-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-band__aside {
+    justify-content: flex-start;
+  }
+
+  .material {
+    padding-inline: var(--space-3);
+  }
+}

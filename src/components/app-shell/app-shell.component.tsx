@@ -1,6 +1,6 @@
 import type { FunctionComponent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
-import { C1_LEVEL_IDS } from '../../lib/course/course.config';
+import { C1_LEVEL_IDS, CURRENT_COURSE } from '../../lib/course/course.config';
 import { formatRoute } from '../../lib/router/router';
 import { createRunStore } from '../../lib/run-store/run-store';
 import { createShellController } from '../../lib/shell/shell.controller';
@@ -12,9 +12,12 @@ import { LevelFrame } from '../level-frame/level-frame.component';
 import { ReportRoute } from '../report-route/report-route.component';
 import { RulerProgress } from '../ruler-progress/ruler-progress.component';
 import { StartScreen } from '../start-screen/start-screen.component';
+import { ThemeToggle } from '../theme-toggle/theme-toggle.component';
 import { APP_SHELL } from './app-shell.config';
 import { usePreferences, useRouteFocus } from './app-shell.hooks';
 import type { AppShellProps } from './app-shell.types';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
 import './app-shell.css';
 
 function createDefaultController(): ShellController {
@@ -77,28 +80,43 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
         {APP_SHELL.skipLinkLabel}
       </a>
       <header class={classes.header}>
-        <a class={classes.wordmark} href={APP_SHELL.startHref}>{APP_SHELL.title}</a>
-        {snapshot.phase === 'none' ? null : (
-          <RulerProgress
-            ticks={C1_LEVEL_IDS.map(id => ({ id, status: controller.tickStatus(id), current: id === current }))}
-          />
-        )}
-        <nav class={classes.nav} aria-label={APP_SHELL.navLabel}>
-          <a href={APP_SHELL.scoringHref}>{APP_SHELL.scoringLabel}</a>
-          <a href={APP_SHELL.leaderboardHref}>{APP_SHELL.leaderboardLabel}</a>
-        </nav>
-        <div class={classes.controls}>
-          <label class={classes.toggle}>
-            <input
-              type="checkbox" checked={preferences.reducedMotion} disabled={preferences.systemReducedMotion}
-              onChange={event => { preferences.setMotionForced(event.currentTarget.checked); }}
-            />
-            {APP_SHELL.reducedMotionLabel}
-          </label>
-          <button type="button" class="button button--secondary" onClick={preferences.cycleTheme}>
-            {APP_SHELL.themeLabel.replace(APP_SHELL.themeToken, preferences.theme)}
-          </button>
+        <div class={classes.bar}>
+          <a class={classes.wordmark} href={APP_SHELL.startHref}>
+            <svg
+              class={classes.mark} width={APP_SHELL.mark.size} height={APP_SHELL.mark.size}
+              viewBox={APP_SHELL.mark.viewBox} aria-hidden="true" focusable="false"
+            >
+              {APP_SHELL.mark.lines.map(line => (
+                <path key={line} d={line} fill="none" stroke="currentColor" stroke-width={APP_SHELL.mark.strokeWidth} />
+              ))}
+              <path d={APP_SHELL.mark.signal} fill="none" class={classes.markSignal} stroke-width={APP_SHELL.mark.signalWidth} />
+            </svg>
+            <span>{APP_SHELL.title}</span>
+            <span class={classes.version} aria-hidden="true">{CURRENT_COURSE}</span>
+          </a>
+          <nav class={classes.nav} aria-label={APP_SHELL.navLabel}>
+            <a href={APP_SHELL.scoringHref}>{APP_SHELL.scoringLabel}</a>
+            <a href={APP_SHELL.leaderboardHref}>{APP_SHELL.leaderboardLabel}</a>
+          </nav>
+          <div class={classes.controls}>
+            <label class={classes.toggle}>
+              <input
+                type="checkbox" class={classes.switch} checked={preferences.reducedMotion}
+                disabled={preferences.systemReducedMotion}
+                onChange={event => { preferences.setMotionForced(event.currentTarget.checked); }}
+              />
+              <span>{APP_SHELL.reducedMotionLabel}</span>
+            </label>
+            <ThemeToggle theme={preferences.theme} onCycle={preferences.cycleTheme} />
+          </div>
         </div>
+        {snapshot.phase === 'none' ? null : (
+          <div class={classes.rulerRow}>
+            <RulerProgress
+              ticks={C1_LEVEL_IDS.map(id => ({ id, status: controller.tickStatus(id), current: id === current }))}
+            />
+          </div>
+        )}
       </header>
       <main id={APP_SHELL.outletId} class={classes.outlet} tabIndex={-1} ref={outletRef}>
         {renderRoute()}

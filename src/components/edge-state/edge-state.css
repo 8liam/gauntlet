@@ -1,0 +1,65 @@
+/* Edge states share one panel: a hairline icon, one sentence and at most one action. */
+
+.edge-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  max-width: var(--width-level);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-5);
+  text-align: center;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.material .edge-state {
+  background: transparent;
+  border: 0;
+  padding-block: var(--space-6);
+}
+
+.edge-state__icon {
+  color: var(--ink-3);
+}
+
+.edge-state--error .edge-state__icon {
+  color: var(--fail);
+}
+
+.edge-state__message {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+}
+
+.edge-state--loading .edge-state__message {
+  font-family: var(--font-mono);
+  font-size: var(--text-body);
+  color: var(--ink-2);
+}
+
+.edge-state__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--on-signal);
+  text-decoration: none;
+  background: var(--signal);
+  border: var(--hairline) solid var(--signal);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color var(--motion-state);
+}
+
+.edge-state__action:hover {
+  background: color-mix(in srgb, var(--signal) 86%, var(--ink));
+}

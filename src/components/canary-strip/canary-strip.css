@@ -1,0 +1,42 @@
+/* Canary chips: canary fill, a diagonal hatch and the marker name, so colour never carries meaning alone. */
+
+.canary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canary-strip__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: var(--weight-semibold);
+  color: var(--on-canary);
+  background-color: var(--canary);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgb(21 23 26 / 0.12) 0 var(--hairline),
+    transparent var(--hairline) 6px
+  );
+  border: var(--hairline) solid var(--on-canary);
+  border-radius: var(--radius-chip);
+}
+
+.canary-strip__none {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--ink-2);
+  border: var(--hairline) solid var(--control-edge);
+  border-radius: var(--radius-chip);
+}

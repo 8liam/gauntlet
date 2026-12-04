@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'preact';
 import { SCRIPTED_FLAG } from './scripted-flag.config';
 import type { ScriptedFlagProps } from './scripted-flag.types';
+import './scripted-flag.css';
 
 const { tokens } = SCRIPTED_FLAG;
 

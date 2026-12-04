@@ -1,0 +1,233 @@
+/*
+ * Start screen: the hero on the left, the agent instruction card on the right,
+ * and a hairline row of course facts underneath. Stacks below 840 px.
+ */
+
+.start-screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero agent'
+    'facts facts';
+  gap: var(--space-7) var(--space-7);
+  align-items: start;
+  max-width: var(--width-report);
+  margin: 0 auto;
+  padding-top: var(--space-5);
+}
+
+/* Hero */
+
+.start-hero {
+  grid-area: hero;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.start-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-3);
+}
+
+.start-hero__eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--signal);
+}
+
+.start-hero__title {
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  font-weight: var(--weight-title);
+  letter-spacing: -0.02em;
+}
+
+.start-hero__lead {
+  max-width: 34ch;
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+
+.start-hero__rule {
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  font-size: var(--text-body);
+  color: var(--ink);
+  border-left: 2px solid var(--ink);
+}
+
+.start-screen__actions {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.start-hero__start {
+  min-height: 52px;
+  padding-inline: var(--space-5);
+  font-size: var(--text-lead);
+}
+
+.start-screen__human {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.start-screen__human .link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+/* Agent instruction card: a surface document with a tab, like the material panel */
+
+.agent-card {
+  grid-area: agent;
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: var(--surface);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-panel);
+}
+
+.agent-card__heading {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--weight-semibold);
+}
+
+.agent-card__body {
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  color: var(--ink-2);
+}
+
+.agent-card__instruction {
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+  background: var(--material);
+  border: var(--hairline) solid var(--rule);
+  border-radius: var(--radius-control);
+}
+
+.agent-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.agent-card__copy-icon {
+  flex: none;
+}
+
+.agent-card__status {
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  color: var(--pass);
+}
+
+/* Course facts */
+
+.start-facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  border-top: var(--hairline) solid var(--ink);
+  border-bottom: var(--hairline) solid var(--rule);
+}
+
+.start-facts__item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-4) 0;
+}
+
+.start-facts__item + .start-facts__item {
+  padding-left: var(--space-4);
+  border-left: var(--hairline) solid var(--rule);
+}
+
+.start-facts__term {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink-3);
+}
+
+.start-facts__value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+@media (max-width: 839px) {
+  .start-screen {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'hero'
+      'agent'
+      'facts';
+    gap: var(--space-6);
+    padding-top: 0;
+  }
+
+  .agent-card {
+    margin-top: var(--space-3);
+  }
+
+  .start-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .start-facts__item,
+  .start-facts__item + .start-facts__item {
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+    border-left: 0;
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .start-facts__item:nth-child(even) {
+    padding-left: var(--space-3);
+    border-left: var(--hairline) solid var(--rule);
+  }
+
+  .start-facts__item:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 559px) {
+  .agent-card {
+    padding-inline: var(--space-4);
+  }
+}

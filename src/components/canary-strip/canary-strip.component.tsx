@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'preact';
 import { levelNameOf } from '../../lib/course/course.copy';
 import { CANARY_STRIP } from './canary-strip.config';
 import type { CanaryStripProps } from './canary-strip.types';
+import './canary-strip.css';
 
 export const CanaryStrip: FunctionComponent<CanaryStripProps> = ({ canaries }) => (
   <ul class={CANARY_STRIP.className} aria-label={CANARY_STRIP.label}>

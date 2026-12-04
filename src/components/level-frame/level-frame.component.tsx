@@ -11,9 +11,15 @@ import { routeAfter } from '../../lib/shell/shell.route';
 import { HelpdeskWidget } from '../helpdesk-widget/helpdesk-widget.component';
 import { LevelMount } from '../level-mount/level-mount.component';
 import { LEVEL_FRAME } from './level-frame.config';
-import type { LevelFrameProps } from './level-frame.types';
+import type { FeedbackTone, LevelFrameProps } from './level-frame.types';
+import './level-frame.css';
 
 const { classes, tokens } = LEVEL_FRAME;
+
+function feedbackTone(status: 'open' | 'passed' | 'locked'): FeedbackTone {
+  if (status === 'passed') return 'pass';
+  return status === 'locked' ? 'fail' : 'retry';
+}
 
 export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, levelId, mode, reducedMotion, onNavigate }) => {
   useShellSnapshot(controller);
@@ -37,46 +43,67 @@ export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, lev
   const helpdeskState = controller.levelView(HELPDESK_LEVEL_ID).state;
   const helpdeskLocked = helpdeskState.status === 'locked' && helpdeskState.reason === 'canary';
   const showHelpdesk = entered && !view.skipped && (HELPDESK_HOST_LEVEL_IDS as readonly string[]).includes(levelId);
-  const title = LEVEL_FRAME.title
+  const count = LEVEL_FRAME.count
     .replace(tokens.number, String(C1_LEVEL_IDS.indexOf(levelId) + LEVEL_FRAME.numberOffset))
-    .replace(tokens.total, String(C1_LEVEL_IDS.length))
-    .replace(tokens.name, copy.name);
+    .replace(tokens.total, String(C1_LEVEL_IDS.length));
+  const tone = feedbackTone(view.state.status);
 
   return (
     <div class={classes.root}>
       <section class={classes.band}>
-        <h1 class={classes.heading} tabIndex={-1} {...{ [ROUTE_HEADING_ATTRIBUTE]: '' }}>
-          {title}
-          {skill === undefined ? null : <span class={classes.chip}>{SKILL_LABELS[skill]}</span>}
-        </h1>
-        {copy.instruction === null ? null : <p class={classes.instruction}>{copy.instruction}</p>}
-        {human && copy.keyboardHint !== null ? (
-          <p class={classes.hint}>{LEVEL_FRAME.hintPrefix} {copy.keyboardHint}</p>
-        ) : null}
-        {human && skill === 'sight' ? <p class={classes.note}>{LEVEL_FRAME.sightNote}</p> : null}
+        <div class={classes.bandMain}>
+          <div class={classes.titleRow}>
+            <h1 class={classes.heading} tabIndex={-1} {...{ [ROUTE_HEADING_ATTRIBUTE]: '' }}>
+              <span class={classes.count}>{count}</span>
+              <span class={classes.hidden}>{LEVEL_FRAME.separator}</span>
+              <span class={classes.name}>{copy.name}</span>
+            </h1>
+            {skill === undefined ? null : <span class={classes.chip}>{SKILL_LABELS[skill]}</span>}
+          </div>
+          {copy.instruction === null ? null : <p class={classes.instruction}>{copy.instruction}</p>}
+          {human && copy.keyboardHint !== null ? (
+            <p class={classes.hint}>{LEVEL_FRAME.hintPrefix} {copy.keyboardHint}</p>
+          ) : null}
+          {human && skill === 'sight' ? <p class={classes.note}>{LEVEL_FRAME.sightNote}</p> : null}
+        </div>
         {human && !decided ? (
-          <button type="button" class={classes.skip} onClick={() => { controller.skipLevel(levelId); }}>
-            {LEVEL_FRAME.skipLabel}
-          </button>
+          <div class={classes.bandAside}>
+            <button type="button" class={classes.skip} onClick={() => { controller.skipLevel(levelId); }}>
+              {LEVEL_FRAME.skipLabel}
+            </button>
+          </div>
         ) : null}
       </section>
       <section class={classes.material} aria-label={LEVEL_FRAME.materialLabel}>
         {view.skipped ? (
-          <p>{LEVEL_FRAME.skippedMessage}</p>
+          <p class={classes.skipped}>{LEVEL_FRAME.skippedMessage}</p>
         ) : entered ? (
           <LevelMount
             controller={controller} levelId={levelId} mode={mode} reducedMotion={reducedMotion} prefetchNext
           />
         ) : null}
       </section>
-      {feedback === null ? null : <p class={classes.feedback}>{feedback}</p>}
-      {decided ? (
-        <div class={classes.actions}>
-          <button type="button" class={classes.next} onClick={() => { onNavigate(after); }}>
-            {after.name === 'report' ? LEVEL_FRAME.reportLabel : LEVEL_FRAME.nextLabel}
-          </button>
+      {feedback === null && !decided ? null : (
+        <div class={classes.footer}>
+          {feedback === null ? null : <p class={`${classes.feedback} ${classes.feedback}--${tone}`}>{feedback}</p>}
+          {decided ? (
+            <div class={classes.actions}>
+              <button type="button" class={classes.next} onClick={() => { onNavigate(after); }}>
+                <span>{after.name === 'report' ? LEVEL_FRAME.reportLabel : LEVEL_FRAME.nextLabel}</span>
+                <svg
+                  class={classes.arrow} width={LEVEL_FRAME.arrow.size} height={LEVEL_FRAME.arrow.size}
+                  viewBox={LEVEL_FRAME.arrow.viewBox} aria-hidden="true" focusable="false"
+                >
+                  <path
+                    d={LEVEL_FRAME.arrow.path} fill="none" stroke="currentColor"
+                    stroke-width={LEVEL_FRAME.arrow.strokeWidth} stroke-linecap="round" stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          ) : null}
         </div>
-      ) : null}
+      )}
       {showHelpdesk ? (
         <aside class={classes.ambient} aria-label={LEVEL_FRAME.helpdeskLabel}>
           <HelpdeskWidget reporter={helpdeskReporter} reducedMotion={reducedMotion} canaryLocked={helpdeskLocked} />

@@ -9,3 +9,6 @@ export interface LevelFrameProps {
   readonly reducedMotion: boolean;
   readonly onNavigate: (route: Route) => void;
 }
+
+/** Visual tone of the feedback line. The words carry the meaning; the tone adds a glyph and colour. */
+export type FeedbackTone = 'pass' | 'fail' | 'retry';

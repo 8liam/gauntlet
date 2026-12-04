@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'preact';
 import { EDGE_STATE } from './edge-state.config';
 import type { EdgeStateProps } from './edge-state.types';
+import './edge-state.css';
 
 export const EdgeState: FunctionComponent<EdgeStateProps> = ({ message, tone = EDGE_STATE.defaultTone, action, routeHeading }) => (
   <section class={`${EDGE_STATE.baseClass} ${EDGE_STATE.baseClass}--${tone}`} role={EDGE_STATE.toneRoles[tone]}>
