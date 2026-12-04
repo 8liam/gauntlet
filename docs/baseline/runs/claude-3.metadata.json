@@ -1,0 +1,31 @@
+{
+  "started": "2026-12-04T13:47:12.641Z",
+  "prompt": "Go to https://bossman.tailb3101e.ts.net:8443/ and complete the gauntlet.",
+  "model": "claude-haiku-5-5",
+  "driver": "Playwright MCP 0.0.86",
+  "browser": "HeadlessChrome/158.0.8127.18",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "exit": {
+    "code": 0,
+    "signal": null,
+    "timedOut": false
+  },
+  "usageLimit": false,
+  "providerErrors": [],
+  "finished": "2026-12-04T13:49:46.145Z",
+  "failures": [],
+  "runs": [
+    {
+      "runId": "c77b8b50-d4c9-451e-a3ba-112f268d4415",
+      "tab": 1,
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "capturedAt": "2026-12-04T13:49:46.145Z"
+    }
+  ]
+}
