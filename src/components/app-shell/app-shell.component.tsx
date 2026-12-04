@@ -16,6 +16,7 @@ import { RulerProgress } from '../ruler-progress/ruler-progress.component';
 import { StartScreen } from '../start-screen/start-screen.component';
 import { ThemeToggle } from '../theme-toggle/theme-toggle.component';
 import { APP_SHELL } from './app-shell.config';
+import { documentTitleOf } from './app-shell.logic';
 import { usePreferences, useRouteFocus } from './app-shell.hooks';
 import type { AppShellProps } from './app-shell.types';
 import '../../styles/tokens.css';
@@ -46,6 +47,11 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
   useEffect(() => {
     if (resolution.kind === 'redirect') replace(resolution.to);
   }, [route, snapshot.revision]);
+
+  const title = resolution.kind === 'render' ? documentTitleOf(resolution.route) : null;
+  useEffect(() => {
+    if (title !== null) document.title = title;
+  }, [title]);
 
   const mode = snapshot.mode ?? 'agent';
   const current = resolution.kind === 'render' && resolution.route.name === 'level' ? resolution.route.levelId : null;

@@ -237,3 +237,13 @@ it('marks the header link for the current page, and only that link', async () =>
   await waitFor(() => { expect(leaderboard.getAttribute('aria-current')).toBe('page'); });
   expect(scoring.hasAttribute('aria-current')).toBe(false);
 });
+
+it('titles the document per route and gives the empty report an h1', async () => {
+  goTo({ name: 'report' });
+  const { controller } = createHarness();
+  render(<AppShell controller={controller} />);
+  expect(await screen.findByRole('heading', { level: 1, name: REPORT_ROUTE.noRun })).toBeTruthy();
+  expect(document.title).toBe(APP_SHELL.documentTitles.report);
+  await act(() => { window.location.hash = formatRoute({ name: 'scoring' }); });
+  await waitFor(() => { expect(document.title).toBe(APP_SHELL.documentTitles.scoring); });
+});
