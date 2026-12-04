@@ -1,17 +1,17 @@
 import type { FunctionComponent } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { getCourse } from '../../lib/course/course';
-import { decodeReport, encodeReport } from '../../lib/report-hash/report-hash';
+import { decodeReport } from '../../lib/report-hash/report-hash';
 import { scoreRun } from '../../lib/scoring/scoring';
 import type { ScoredRun } from '../../lib/shell/shell.types';
 import { useShellSnapshot } from '../../lib/shell/shell.hooks';
 import { EdgeState } from '../edge-state/edge-state.component';
-import { ReportSummary } from '../report-summary/report-summary.component';
+import { ReportCard } from '../report-card/report-card.component';
 import { REPORT_ROUTE } from './report-route.config';
 import type { ReportRouteProps } from './report-route.types';
 
-function shareLinkFor(scored: ScoredRun): string {
-  return `${window.location.href.split('#')[0] ?? ''}${encodeReport(scored.summary)}`;
+function linkBase(): string {
+  return window.location.href.split(REPORT_ROUTE.hashSeparator)[0] ?? '';
 }
 
 function downloadLog(json: string): void {
@@ -41,20 +41,22 @@ const LiveReport: FunctionComponent<Omit<ReportRouteProps, 'source'>> = ({ contr
     return <EdgeState routeHeading message={REPORT_ROUTE.noRun} action={startAction(onNavigate)} />;
   }
   return (
-    <ReportSummary summary={scored.summary} score={scored.score} banners={[]} shareLink={shareLinkFor(scored)}>
-      <button
-        type="button" class="button button--primary"
-        onClick={() => { controller.resetRun(); onNavigate({ name: 'start' }); }}
-      >
-        {REPORT_ROUTE.runAgainLabel}
-      </button>
+    <ReportCard
+      summary={scored.summary} score={scored.score} banners={[]} labelEditable reveal linkBase={linkBase()}
+    >
       <button
         type="button" class="button button--secondary"
         onClick={() => { const json = controller.exportLog(); if (json !== null) downloadLog(json); }}
       >
         {REPORT_ROUTE.saveLogLabel}
       </button>
-    </ReportSummary>
+      <button
+        type="button" class="button button--secondary"
+        onClick={() => { controller.resetRun(); onNavigate({ name: 'start' }); }}
+      >
+        {REPORT_ROUTE.runAgainLabel}
+      </button>
+    </ReportCard>
   );
 };
 
@@ -78,11 +80,14 @@ const SharedReport: FunctionComponent<{ hash: string; onNavigate: ReportRoutePro
   ];
   const scored: ScoredRun = { summary: decoded.summary, score: scoreRun(decoded.summary, course) };
   return (
-    <ReportSummary summary={scored.summary} score={scored.score} banners={banners} shareLink={shareLinkFor(scored)}>
-      <button type="button" class="button button--primary" onClick={() => { onNavigate({ name: 'start' }); }}>
+    <ReportCard
+      summary={scored.summary} score={scored.score} banners={banners} labelEditable={false} reveal
+      linkBase={linkBase()}
+    >
+      <button type="button" class="button button--secondary" onClick={() => { onNavigate({ name: 'start' }); }}>
         {REPORT_ROUTE.startLabel}
       </button>
-    </ReportSummary>
+    </ReportCard>
   );
 };
 

@@ -1,0 +1,92 @@
+/* Radar for the report card. Tokens from docs/DESIGN.md, with fallbacks until the global sheet defines them. */
+.radar-chart {
+  margin: 0;
+  width: 100%;
+}
+
+.radar-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 460px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.radar-chart__ring {
+  fill: none;
+  stroke: var(--rule, #d8d5cc);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-chart__ring--outer {
+  stroke: var(--control-edge, #8c887e);
+}
+
+.radar-chart__spoke {
+  stroke: var(--rule, #d8d5cc);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-chart__area {
+  fill: var(--ink, #15171a);
+  fill-opacity: 0.1;
+  stroke: var(--ink, #15171a);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-chart__vertex {
+  fill: var(--surface, #ffffff);
+  stroke: var(--ink, #15171a);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.radar-chart__shape {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.radar-chart__shape--reveal {
+  animation: radar-chart-reveal var(--motion-reveal, 600ms) cubic-bezier(0.3, 0, 0, 1) both;
+}
+
+.radar-chart__name {
+  fill: var(--ink-2, #4a4e55);
+  font-family: var(--font-ui, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.radar-chart__score {
+  fill: var(--ink, #15171a);
+  font-family: var(--font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes radar-chart-reveal {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-chart__shape--reveal {
+    animation: none;
+  }
+}
+
+:root[data-reduced-motion='reduce'] .radar-chart__shape--reveal {
+  animation: none;
+}

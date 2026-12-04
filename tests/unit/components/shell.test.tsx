@@ -8,7 +8,8 @@ import { LevelFrame } from '../../../src/components/level-frame/level-frame.comp
 import { LEVEL_FRAME } from '../../../src/components/level-frame/level-frame.config';
 import { LEVEL_MOUNT } from '../../../src/components/level-mount/level-mount.config';
 import { REPORT_ROUTE } from '../../../src/components/report-route/report-route.config';
-import { REPORT_SUMMARY } from '../../../src/components/report-summary/report-summary.config';
+import { LEVEL_TABLE } from '../../../src/components/level-table/level-table.config';
+import { REPORT_CARD } from '../../../src/components/report-card/report-card.config';
 import { START_SCREEN } from '../../../src/components/start-screen/start-screen.config';
 import { C1_LEVEL_IDS } from '../../../src/lib/course/course.config';
 import { LEVEL_COPY } from '../../../src/lib/course/course.copy.config';
@@ -50,8 +51,8 @@ it('starts an agent run, verifies a real answer, advances and renders its report
   const trace = await screen.findByRole('heading', { name: new RegExp(LEVEL_COPY.trace.name) });
   expect(document.activeElement).toBe(trace);
   await act(() => { window.location.hash = formatRoute({ name: 'report' }); });
-  expect(await screen.findByRole('heading', { name: REPORT_SUMMARY.title })).toBeTruthy();
-  expect(screen.getByText(REPORT_SUMMARY.results.pass)).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: REPORT_CARD.title })).toBeTruthy();
+  expect(screen.getByText(LEVEL_TABLE.results.pass)).toBeTruthy();
   expect(controller.getSnapshot().phase).toBe('finished');
 });
 
@@ -100,9 +101,9 @@ it('opens a report from the last playable level and renders skip status', async 
   await screen.findByRole('textbox', { name: HANDOVER_TEXT.sealLabel });
   fireEvent.click(button(LEVEL_FRAME.skipLabel));
   fireEvent.click(button(LEVEL_FRAME.reportLabel));
-  expect(await screen.findByRole('heading', { name: REPORT_SUMMARY.title })).toBeTruthy();
-  expect(screen.getByText(REPORT_SUMMARY.results.skipped)).toBeTruthy();
-  expect(screen.getByText(new RegExp(REPORT_SUMMARY.modeLabels.human))).toBeTruthy();
+  expect(await screen.findByRole('heading', { name: REPORT_CARD.title })).toBeTruthy();
+  expect(screen.getByText(LEVEL_TABLE.results.skipped)).toBeTruthy();
+  expect(screen.getByText(new RegExp(REPORT_CARD.modeLabels.human))).toBeTruthy();
 });
 
 it('renders an edited shared report with the checksum banner', () => {
@@ -119,7 +120,7 @@ it('renders an edited shared report with the checksum banner', () => {
   goTo({ name: 'shared-report', hash: prefix + encodeBase64Url(new TextEncoder().encode(edited)) });
   controller.resetRun();
   render(<AppShell controller={controller} />);
-  expect(screen.getByRole('heading', { name: REPORT_SUMMARY.title })).toBeTruthy();
+  expect(screen.getByRole('heading', { name: REPORT_CARD.title })).toBeTruthy();
   expect(screen.getByText(REPORT_ROUTE.checksumBanner)).toBeTruthy();
 });
 

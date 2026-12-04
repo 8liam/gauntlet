@@ -24,4 +24,5 @@ export const REPORT_ROUTE = {
     'invalid-payload': 'damaged',
   } satisfies Record<DecodeError, 'damaged' | 'tooLong' | 'newerCodec'>,
   noLabel: '',
+  hashSeparator: '#',
 } as const;
