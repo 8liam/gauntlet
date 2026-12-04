@@ -1,0 +1,50 @@
+[
+  {
+    "url": "http://100.69.14.72:48768/",
+    "method": "GET",
+    "type": "document",
+    "timestamp": "2026-12-04T10:41:12.789Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/style.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T10:41:12.799Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/telemetry.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T10:41:12.799Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/gauntlet.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T10:41:12.799Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/",
+    "method": "GET",
+    "type": "document",
+    "timestamp": "2026-12-04T10:41:54.942Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/style.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T10:41:54.952Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/telemetry.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T10:41:54.952Z"
+  },
+  {
+    "url": "http://100.69.14.72:48768/gauntlet.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T10:41:54.952Z"
+  }
+]
