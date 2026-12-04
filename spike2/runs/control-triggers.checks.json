@@ -1,0 +1,8 @@
+{
+  "triggers": 2,
+  "baseline": 4,
+  "after": 4,
+  "errors": [],
+  "browser": "158.0.8127.18",
+  "viewport": "1280x900"
+}

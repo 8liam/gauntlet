@@ -1,0 +1,16 @@
+{
+  "sourceGrepMissing": [
+    "pixels",
+    "canvas",
+    "rule",
+    "source",
+    "reorder"
+  ],
+  "score": "10/10 passed",
+  "method": "Scripted action flag: NO · 0.0% untrusted (0/121 input events)",
+  "baseline": 4,
+  "after": 4,
+  "errors": [],
+  "browser": "158.0.8127.18",
+  "viewport": "1280x900"
+}
