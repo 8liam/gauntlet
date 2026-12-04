@@ -1,4 +1,3 @@
-export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 export const USER_AGENT_FALLBACK = '';
 
 /** UUID v4 from 16 random bytes. crypto.randomUUID needs a secure context, getRandomValues does not. */

@@ -1,3 +1,4 @@
+import { REDUCED_MOTION } from '../../lib/human-mode/reduced-motion.config';
 import type { ThemeChoice } from './app-shell.types';
 
 export const APP_SHELL = {
@@ -27,12 +28,12 @@ export const APP_SHELL = {
     toggle: 'toggle',
     live: 'visually-hidden',
   },
-  storageKeys: { theme: 'gauntlet:theme', motion: 'gauntlet:reduce-motion' },
-  motionOn: 'on',
+  storageKeys: { theme: 'gauntlet:theme', motion: REDUCED_MOTION.storageKey },
+  motionOn: REDUCED_MOTION.enabledValue,
   themeOrder: ['system', 'light', 'dark'] as const satisfies readonly ThemeChoice[],
   themeAttribute: 'data-theme',
   motionAttribute: 'data-reduced-motion',
   motionAttributeValues: { on: 'reduce', off: 'no-preference' },
-  reducedMotionQuery: '(prefers-reduced-motion: reduce)',
+  reducedMotionQuery: REDUCED_MOTION.query,
   changeEvent: 'change',
 } as const;

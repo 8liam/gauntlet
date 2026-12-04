@@ -1,6 +1,7 @@
 import { CURRENT_COURSE, MAX_ATTEMPTS } from '../course/course.config';
 import type { LevelId, Mode } from '../course/course.types';
 import type { AttemptState } from '../level-registry/level-registry.types';
+import { REDUCED_MOTION } from '../human-mode/reduced-motion.config';
 import { encodeBase64Url } from '../../utils/base64url/base64url';
 import { createRunLogRecorder } from '../run-log/run-log';
 import { USER_AGENT_MAX_CHARS } from '../run-log/run-log.config';
@@ -10,7 +11,7 @@ import {
 } from './run-store.config';
 import {
   DATE_PART_WIDTH, DATE_SEPARATOR, HEX_BYTE_WIDTH, HEX_RADIX, MIN_VIEWPORT_DIMENSION, MONTH_OFFSET, PAD_CHAR,
-  REDUCED_MOTION_QUERY, USER_AGENT_FALLBACK, UUID_BYTES, UUID_GROUP_ENDS, UUID_SEPARATOR, UUID_VARIANT_BITS,
+  USER_AGENT_FALLBACK, UUID_BYTES, UUID_GROUP_ENDS, UUID_SEPARATOR, UUID_VARIANT_BITS,
   UUID_VARIANT_BYTE, UUID_VARIANT_CLEAR_MASK, UUID_VERSION_BITS, UUID_VERSION_BYTE, UUID_VERSION_CLEAR_MASK,
   YEAR_WIDTH,
 } from './run-store.runtime.config';
@@ -72,6 +73,16 @@ function withStorage<T>(action: (storage: Storage) => T, fallback: T): T {
   }
 }
 
+/** Record the same effective preference that the shell uses at run start. */
+function prefersReducedMotion(): boolean {
+  if (window.matchMedia(REDUCED_MOTION.query).matches) return true;
+  try {
+    return window.localStorage.getItem(REDUCED_MOTION.storageKey) === REDUCED_MOTION.enabledValue;
+  } catch {
+    return false;
+  }
+}
+
 export const createRunStore: CreateRunStore = () => {
   let active: ActiveRun | null = null;
 
@@ -111,7 +122,7 @@ export const createRunStore: CreateRunStore = () => {
         width: Math.max(MIN_VIEWPORT_DIMENSION, Math.round(window.innerWidth)),
         height: Math.max(MIN_VIEWPORT_DIMENSION, Math.round(window.innerHeight)),
       },
-      reducedMotion: window.matchMedia(REDUCED_MOTION_QUERY).matches,
+      reducedMotion: prefersReducedMotion(),
       localDate: localDate(new Date()),
       userAgent: (navigator.userAgent || USER_AGENT_FALLBACK).slice(0, USER_AGENT_MAX_CHARS),
     });
