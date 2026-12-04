@@ -40,5 +40,4 @@ export const TRACE_TEXT = {
   locked: 'No attempts left',
   idle: 'Press on Start to begin.',
   tracing: 'Tracing. Checkpoints reached',
-  keyboardHint: 'Focus Start and press Space. Arrow keys move the cursor 8 px. Press Space on End to release.',
 } as const;

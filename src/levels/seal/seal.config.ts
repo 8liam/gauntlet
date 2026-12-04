@@ -35,5 +35,4 @@ export const SEAL_TEXT = {
   clamped: 'Clamped',
   countdownLabel: 'Hold time left',
   offNotch: 'Move the seal onto the notch before clamping it.',
-  keyboardHint: 'Focus the seal. Arrow keys move it 4 px, Shift plus arrow 20 px. On the notch press Space, wait 1.5 seconds, press Space again. Arrow keys while clamped fail the attempt.',
 } as const;

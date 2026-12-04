@@ -26,7 +26,7 @@ function statusText(state: AttemptState, seal: SealState): string {
   return `${SEAL_TEXT.idle} ${attempts}`;
 }
 
-export const SealLevel: FunctionComponent<LevelProps> = ({ rng, mode, reducedMotion, state: shellState, reporter }) => {
+export const SealLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, state: shellState, reporter }) => {
   const [board] = useState(() => generateBoard(rng));
   const [attempt, setAttempt] = useState<AttemptState>(shellState);
   const [seal, setSeal] = useState<SealState>(() => initialState(board));
@@ -179,7 +179,6 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, mode, reducedMot
         <p class="seal__countdown">{SEAL_TEXT.countdownLabel}: <span>{countdown}</span></p>
       ) : null}
       <p class="seal__status">{notice === '' ? statusText(attempt, seal) : notice}</p>
-      {mode === 'human' ? <p class="seal__hint">{SEAL_TEXT.keyboardHint}</p> : null}
     </div>
   );
 };

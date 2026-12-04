@@ -55,8 +55,7 @@
   cursor: default;
 }
 
-.compare__status,
-.compare__hint {
+.compare__status {
   margin: 0;
   font-size: var(--text-small);
   color: var(--ink-2);

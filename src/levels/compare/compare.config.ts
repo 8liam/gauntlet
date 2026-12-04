@@ -68,6 +68,4 @@ export const COMPARE_TEXT = {
   preparing: 'Preparing',
   passed: 'Pass',
   locked: 'No attempts left',
-  keyboardHint: 'Tab or the arrow keys move between cells. Enter selects the focused cell.',
-  sightNotice: 'This level needs sight. It cannot be done with a screen reader.',
 } as const;

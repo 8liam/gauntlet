@@ -70,8 +70,7 @@
 }
 
 .seal__countdown,
-.seal__status,
-.seal__hint {
+.seal__status {
   margin: 0;
   font-size: var(--text-small);
   color: var(--ink-2);

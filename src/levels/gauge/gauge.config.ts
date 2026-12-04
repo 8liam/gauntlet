@@ -51,6 +51,4 @@ export const GAUGE_TEXT = {
   attemptsLeft: 'Attempts left',
   passed: 'Pass',
   locked: 'No attempts left',
-  keyboardHint: 'Type the value and press Enter.',
-  sightNotice: 'This level needs sight. It cannot be done with a screen reader.',
 } as const;

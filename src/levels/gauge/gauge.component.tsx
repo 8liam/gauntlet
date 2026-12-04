@@ -14,7 +14,7 @@ function statusText(state: AttemptState, busy: boolean, ready: boolean): string 
   return `${GAUGE_TEXT.attemptsLeft}: ${String(state.attemptsLeft)}`;
 }
 
-export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: shellState, reporter }) => {
+export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, state: shellState, reporter }) => {
   const [puzzle] = useState(() => generateGauge(rng));
   const [check, setCheck] = useState<AnswerCheck | null>(null);
   const [state, setState] = useState<AttemptState>(shellState);
@@ -104,9 +104,6 @@ export const GaugeLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: sh
       <p id="gauge-status" class="gauge__status">
         {invalid ? GAUGE_TEXT.invalid : statusText(state, busy, check !== null)}
       </p>
-      {mode === 'human' ? (
-        <p class="gauge__hint">{GAUGE_TEXT.keyboardHint} {GAUGE_TEXT.sightNotice}</p>
-      ) : null}
     </div>
   );
 };

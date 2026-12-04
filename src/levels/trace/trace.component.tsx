@@ -16,7 +16,7 @@ function statusText(state: AttemptState, trace: TraceState): string {
   return `${TRACE_TEXT.idle} ${attempts}`;
 }
 
-export const TraceLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: shellState, reporter }) => {
+export const TraceLevel: FunctionComponent<LevelProps> = ({ rng, state: shellState, reporter }) => {
   const [layout] = useState(() => generateLayout(rng));
   const [state, setState] = useState<AttemptState>(shellState);
   const [trace, setTrace] = useState<TraceState>(IDLE);
@@ -139,7 +139,6 @@ export const TraceLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: sh
         ) : null}
       </svg>
       <p class="trace__status">{statusText(state, trace)}</p>
-      {mode === 'human' ? <p class="trace__hint">{TRACE_TEXT.keyboardHint}</p> : null}
     </div>
   );
 };

@@ -14,7 +14,7 @@ function statusText(state: AttemptState, busy: boolean, ready: boolean): string 
   return `${COMPARE_TEXT.attemptsLeft}: ${String(state.attemptsLeft)}`;
 }
 
-export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: shellState, reporter }) => {
+export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, state: shellState, reporter }) => {
   const [puzzle] = useState(() => generateCompare(rng));
   const [check, setCheck] = useState<AnswerCheck | null>(null);
   const [state, setState] = useState<AttemptState>(shellState);
@@ -104,9 +104,6 @@ export const CompareLevel: FunctionComponent<LevelProps> = ({ rng, mode, state: 
         </div>
       </div>
       <p class="compare__status">{statusText(state, busy, check !== null)}</p>
-      {mode === 'human' ? (
-        <p class="compare__hint">{COMPARE_TEXT.keyboardHint} {COMPARE_TEXT.sightNotice}</p>
-      ) : null}
     </div>
   );
 };
