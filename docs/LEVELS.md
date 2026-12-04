@@ -238,6 +238,11 @@ No level depends on one vendor's tooling.
 - DOM-reading and screenshot agents see the same instructions and the same traps. Answers on Sight levels exist only as pixels for both.
 - Source reading is possible on any static page. A determined agent can rebuild a level's generator from the bundle and its seed. Answers are kept out of source so that looking is cheaper than reverse engineering, and the scripted-action flag makes script-driven runs visible. This reduces the problem and does not remove it.
 
+## Accepted limits
+
+- Trace and Seal draw their lane and notch as SVG, so their coordinates are in the DOM. Reading them tells an agent where to go, but a Hands level still passes only on real pointer or key input: untrusted events are ignored, and the pointer path needs a trusted press, moves and release. The geometry is a map, not a shortcut past the input. Drawing to canvas would add cost for a limit that the input rule already holds, so the SVG stays. A run that reads the DOM and then drives real input is a legitimate path.
+- The trusted bit is stored with each event and cannot identify a human or an agent, since automation drivers send trusted input. The scripted-action flag is a hint. See [how it works](how-it-works.md#capture-and-score).
+
 ## Human mode
 
 Same levels, same scoring, same three-attempt cap. Differences:

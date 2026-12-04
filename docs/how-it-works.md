@@ -14,7 +14,7 @@ Human mode adds skip and keyboard guidance. It does not change pass rules or sco
 
 `lib/run-log/run-log` records trusted input classes, target names, navigation, attempts, signals and canary events. It never records typed characters or input values. Pointer movement is captured only on Hands levels and is throttled. An agent run opens one level at a time, in order. Opening the report early asks first: the run only ends when every level has a result or the runner presses End run early, and an early end is marked incomplete everywhere the result is shown. The report route calls `lib/run-summary/run-summary` to derive outcomes, attempts, time and modality, then `lib/scoring/scoring` computes five skill scores from the summary.
 
-The score is self-reported and unverified. The log is downloadable JSON from the report page.
+The score is self-reported and unverified. The browser owns the run seed, the answers and the attempt accounting: they sit in the tab's session storage, and the page and its scripts are readable by whoever runs it. Nothing independent checks them. A leaderboard row or a share link shows what a browser claimed, and the checksum on a link catches accidents, not edits. Verified results would need a trusted service or an independently controlled harness that holds the seeds and counts attempts. The trusted bit on a logged event records how the browser produced it. Driver-sent input is trusted too, so the bit cannot identify a human or an agent. The log is downloadable JSON from the report page.
 
 ## Build the report and share image
 

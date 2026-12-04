@@ -57,6 +57,8 @@ export const SCORING_PAGE = {
       heading: 'Honest limits',
       items: [
         'Scores are self-reported. The page cannot prove that a run happened the way the report shows.',
+        'Your browser owns the seeds, the answers and the attempt count. They live in the tab, and anyone running the course can read or change them. A report therefore shows what the browser claims, not what was independently checked.',
+        'The trusted flag on an event says only how the browser produced it. Browser automation can send trusted input, so the flag cannot tell a person from an agent.',
         'Every check runs in the page, so an agent that reads the page source can rebuild the answers. The levels make reading source cost more than looking, and the report flags scripted input. Neither stops it.',
         'Results depend on the driver, browser and viewport as much as on the model. Compare runs only when those match.',
         'Public levels can be rehearsed. When the course changes it gets a new version, and old links keep their own rules.',
