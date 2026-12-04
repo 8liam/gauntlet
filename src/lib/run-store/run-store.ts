@@ -1,6 +1,7 @@
 import { CURRENT_COURSE, MAX_ATTEMPTS } from '../course/course.config';
 import type { LevelId, Mode } from '../course/course.types';
 import type { AttemptState } from '../level-registry/level-registry.types';
+import { encodeBase64Url } from '../../utils/base64url/base64url';
 import { createRunLogRecorder } from '../run-log/run-log';
 import { USER_AGENT_MAX_CHARS } from '../run-log/run-log.config';
 import type { RunClock, RunLogRecorder } from '../run-log/run-log.types';
@@ -8,7 +9,7 @@ import {
   SEED_BYTES, SESSION_SCHEMA_ID, SESSION_SCHEMA_VERSION, SESSION_STORAGE_KEY,
 } from './run-store.config';
 import {
-  BASE64_TO_URL, DATE_PART_WIDTH, DATE_SEPARATOR, HEX_BYTE_WIDTH, HEX_RADIX, MIN_VIEWPORT_DIMENSION, MONTH_OFFSET, PAD_CHAR,
+  DATE_PART_WIDTH, DATE_SEPARATOR, HEX_BYTE_WIDTH, HEX_RADIX, MIN_VIEWPORT_DIMENSION, MONTH_OFFSET, PAD_CHAR,
   REDUCED_MOTION_QUERY, USER_AGENT_FALLBACK, UUID_BYTES, UUID_GROUP_ENDS, UUID_SEPARATOR, UUID_VARIANT_BITS,
   UUID_VARIANT_BYTE, UUID_VARIANT_CLEAR_MASK, UUID_VERSION_BITS, UUID_VERSION_BYTE, UUID_VERSION_CLEAR_MASK,
   YEAR_WIDTH,
@@ -48,8 +49,7 @@ function createRunId(): string {
 
 /** 32 random bytes as base64url without padding: the 43 characters SEED_PATTERN expects. */
 function createSeed(): string {
-  const base64 = btoa(String.fromCharCode(...randomBytes(SEED_BYTES)));
-  return BASE64_TO_URL.reduce((text, [pattern, replacement]) => text.replace(pattern, replacement), base64);
+  return encodeBase64Url(randomBytes(SEED_BYTES));
 }
 
 const pad = (value: number, width: number): string => String(value).padStart(width, PAD_CHAR);
