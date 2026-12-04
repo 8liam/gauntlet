@@ -20,12 +20,5 @@ export const PAD_CHAR = '0';
 export const DATE_SEPARATOR = '-';
 export const MONTH_OFFSET = 1;
 
-/** base64url alphabet swaps, and the padding to strip. */
-export const BASE64_TO_URL: readonly (readonly [RegExp, string])[] = [
-  [/\+/g, '-'],
-  [/\//g, '_'],
-  [/=+$/, ''],
-];
-
 /** A hidden iframe can report a 0 sized window, which the run-start schema rejects. */
 export const MIN_VIEWPORT_DIMENSION = 1;

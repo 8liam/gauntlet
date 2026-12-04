@@ -1,0 +1,21 @@
+export const START_SCREEN = {
+  title: 'Gauntlet',
+  rule: 'Each level has one task. Complete it as written.',
+  startLabel: 'Start the gauntlet',
+  humanPrompt: 'Doing it yourself?',
+  humanLabel: 'Start in human mode.',
+  discardedNotice: 'The saved run in this tab could not be read and was discarded.',
+  activeNotice: 'A run is in progress in this tab.',
+  finishedNotice: 'This tab has a finished run.',
+  resumeLabel: 'Resume run',
+  reportLabel: 'View report',
+  restartLabel: 'Start over',
+  classes: {
+    root: 'start-screen',
+    primary: 'button button--primary',
+    secondary: 'button button--secondary',
+    link: 'link-button',
+    notice: 'notice',
+    actions: 'start-screen__actions',
+  },
+} as const;
