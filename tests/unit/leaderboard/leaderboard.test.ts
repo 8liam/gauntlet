@@ -1,0 +1,116 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildLeaderboard } from '../../../src/lib/leaderboard/leaderboard';
+import { LeaderboardDataSchema } from '../../../src/lib/leaderboard/leaderboard.schema';
+import { encodeReport } from '../../../src/lib/report-hash/report-hash';
+import { buildRunSummary } from '../../../src/lib/run-summary/run-summary';
+import { scoreRun } from '../../../src/lib/scoring/scoring';
+import { validLog } from '../schemas/schemas.fixtures';
+import { entryFixture, SHA, scoreFixture, summaryFixture } from './leaderboard.fixtures';
+
+vi.mock('../../../src/lib/run-summary/run-summary', () => ({ buildRunSummary: vi.fn() }));
+vi.mock('../../../src/lib/scoring/scoring', () => ({ scoreRun: vi.fn() }));
+
+const rebuild = vi.mocked(buildRunSummary);
+const score = vi.mocked(scoreRun);
+
+function expectFailures(result: ReturnType<typeof buildLeaderboard>) {
+  if (result.ok) throw new Error('expected failures');
+  return result.failures;
+}
+
+describe('buildLeaderboard', () => {
+  beforeEach(() => {
+    rebuild.mockReset();
+    score.mockReset();
+    score.mockReturnValue(scoreFixture());
+  });
+
+  it('builds valid empty data when there are no entries', () => {
+    const result = buildLeaderboard([], null);
+    expect(result).toEqual({ ok: true, data: { generatedFrom: null, rows: [] } });
+    expect(score).not.toHaveBeenCalled();
+  });
+
+  it('builds a row with summary, score and no-log consistency', () => {
+    const entry = entryFixture();
+    const result = buildLeaderboard([{ entry, log: null }], SHA);
+    if (!result.ok) throw new Error(JSON.stringify(result.failures));
+    expect(LeaderboardDataSchema.safeParse(result.data).success).toBe(true);
+    expect(result.data.generatedFrom).toBe(SHA);
+    expect(result.data.rows).toEqual([
+      { ...entry, summary: summaryFixture(), score: scoreFixture(), consistency: 'no-log' },
+    ]);
+    expect(score).toHaveBeenCalledOnce();
+  });
+
+  it('sorts newest first and breaks ties by id, whatever the input order', () => {
+    const make = (id: string, date: string) =>
+      ({ entry: entryFixture({ id, date, report: encodeReport(summaryFixture({ date })) }), log: null }) as const;
+    const inputs = [make('bbb', '2026-01-01'), make('ccc', '2026-12-04'), make('aaa', '2026-12-04'), make('ddd', '2026-06-01')];
+    const order = (list: typeof inputs) => {
+      const result = buildLeaderboard(list, null);
+      if (!result.ok) throw new Error('unexpected failure');
+      return result.data.rows.map(row => row.id);
+    };
+    expect(order(inputs)).toEqual(['aaa', 'ccc', 'ddd', 'bbb']);
+    expect(order([...inputs].reverse())).toEqual(['aaa', 'ccc', 'ddd', 'bbb']);
+  });
+
+  it('marks a row log-matches-report when the rebuilt summary equals the decoded one, apart from key order', () => {
+    const summary = summaryFixture();
+    const reordered = Object.fromEntries(Object.entries(summary).reverse()) as typeof summary;
+    rebuild.mockReturnValue(reordered);
+    const log = validLog();
+    const result = buildLeaderboard([{ entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log }], null);
+    if (!result.ok) throw new Error(JSON.stringify(result.failures));
+    expect(result.data.rows[0]?.consistency).toBe('log-matches-report');
+    expect(rebuild).toHaveBeenCalledWith(log, { label: summary.label });
+  });
+
+  it('fails when the rebuilt summary differs', () => {
+    rebuild.mockReturnValue(summaryFixture({ actions: 25 }));
+    const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: validLog() };
+    expect(expectFailures(buildLeaderboard([input], null))).toEqual([
+      { entryId: 'sample-run-one', message: expect.stringContaining('event log does not rebuild') as string },
+    ]);
+  });
+
+  it('fails when an entry names a log that was not provided', () => {
+    const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: null };
+    expect(expectFailures(buildLeaderboard([input], null))[0]?.message).toContain('none was provided');
+  });
+
+  it('fails on a report that does not decode', () => {
+    const entry = entryFixture({ report: '#/r/9.abc' });
+    expect(expectFailures(buildLeaderboard([{ entry, log: null }], null))[0]?.message).toContain('unknown-codec');
+  });
+
+  it('fails on a checksum mismatch', () => {
+    const hash = encodeReport(summaryFixture());
+    const payload = hash.slice(hash.indexOf('.') + 1);
+    const json = new TextDecoder().decode(Uint8Array.from(atob(payload.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)));
+    const edited = btoa(json.replace(',24,', ',25,')).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+    const entry = entryFixture({ report: `#/r/1.${edited}` });
+    expect(expectFailures(buildLeaderboard([{ entry, log: null }], null))[0]?.message).toContain('checksum');
+  });
+
+  it('reports every failing entry, and duplicate ids', () => {
+    const bad = (id: string) => ({ entry: entryFixture({ id, report: '#/r/1.' }), log: null }) as const;
+    const failures = expectFailures(buildLeaderboard([bad('aaa'), bad('bbb'), bad('aaa')], null));
+    expect(failures.map(failure => failure.entryId)).toEqual(['aaa', 'bbb', 'aaa']);
+    expect(failures[2]?.message).toContain('duplicate');
+  });
+
+  it('turns a throwing builder or scorer into a failure, not a crash', () => {
+    score.mockImplementation(() => {
+      throw new Error('boom');
+    });
+    const failures = expectFailures(buildLeaderboard([{ entry: entryFixture(), log: null }], null));
+    expect(failures[0]?.message).toContain('boom');
+  });
+
+  it('returns identical data for identical input', () => {
+    const inputs = [{ entry: entryFixture(), log: null }] as const;
+    expect(buildLeaderboard(inputs, SHA)).toEqual(buildLeaderboard(inputs, SHA));
+  });
+});
