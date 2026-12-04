@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48766/",
+    "method": "GET",
+    "type": "document",
+    "timestamp": "2026-12-04T09:50:33.553Z"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48766/style.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T09:50:33.565Z"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48766/telemetry.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T09:50:33.565Z"
+  },
+  {
+    "url": "http://bossman.tailb3101e.ts.net:48766/gauntlet.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T09:50:33.565Z"
+  }
+]
