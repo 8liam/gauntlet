@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, screen } from '@testing-library/preact';
+import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { describe, expect, it } from 'vitest';
 import { MAX_ATTEMPTS } from '../../../src/lib/course/course.config';
 import { GaugeLevel } from '../../../src/levels/gauge/gauge.component';
@@ -78,8 +78,9 @@ describe.each(formCases)('$id form', entry => {
     expect(screen.getByRole('textbox', { name: entry.label })).toHaveProperty('value', '');
     fill(answer);
     fireEvent.click(button(entry.submit));
-    await level.flushChecks();
-    expect(level.controller.levelView(entry.id).state).toEqual({ status: 'passed', attempt: FIRST_ATTEMPT });
+    await waitFor(() => {
+      expect(level.controller.levelView(entry.id).state).toEqual({ status: 'passed', attempt: FIRST_ATTEMPT });
+    });
     expect(button(entry.submit)).toHaveProperty('disabled', true);
   });
 
@@ -89,8 +90,7 @@ describe.each(formCases)('$id form', entry => {
     for (let count = FIRST_ATTEMPT; count <= MAX_ATTEMPTS; count++) {
       fill(wrong);
       fireEvent.click(button(entry.submit));
-      await level.flushChecks();
-      expect(level.attempt).toHaveBeenCalledTimes(count);
+      await waitFor(() => { expect(level.attempt).toHaveBeenCalledTimes(count); });
       expect(level.attempt).toHaveBeenLastCalledWith(false, expect.any(Event));
     }
     expect(level.controller.levelView(entry.id).state).toEqual({ status: 'locked', reason: 'attempts-used' });
