@@ -23,7 +23,7 @@ const OUTCOMES: readonly Omit<LevelResult, 'level'>[] = [
 /** One c1 run with every result variant: passes on tries 1 to 3, fail, canary, skipped and not attempted. */
 export function variedSummary(label = ''): RunSummary {
   return {
-    course: 'c1', mode: 'agent', label, date: '2026-12-04',
+    course: 'c1', mode: 'human', label, date: '2026-12-04',
     levels: C1_LEVEL_IDS.map((level, index) => ({ level, ...(OUTCOMES[index] ?? OUTCOMES[0]) } as LevelResult)),
     untrusted: 4, actions: 170,
   };

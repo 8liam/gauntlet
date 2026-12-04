@@ -1,4 +1,5 @@
 import { COURSES } from '../course/course.config';
+import { summaryRuleIssues } from '../run-summary/run-summary.validate';
 import { RunSummarySchema } from '../scoring/scoring.schema';
 import { decodeBase64Url, encodeBase64Url } from '../../utils/base64url/base64url';
 import { fnv1aHex } from '../../utils/fnv1a/fnv1a';
@@ -33,6 +34,9 @@ export const encodeReport: EncodeReport = summary => {
     course.levels.every((level, index) => level.id === summary.levels[index]?.level);
   if (!sameLevels) {
     throw new Error(ENCODE_ERRORS.levelMismatch);
+  }
+  if (summaryRuleIssues(summary).length > 0) {
+    throw new Error(ENCODE_ERRORS.impossibleOutcomes);
   }
   const body = [
     REPORT_CODEC_VERSION,
@@ -80,7 +84,7 @@ const toSummary = (payload: ReportPayloadV1): DecodeResult => {
     actions,
   };
   const parsed = RunSummarySchema.safeParse(candidate);
-  if (!parsed.success) {
+  if (!parsed.success || summaryRuleIssues(parsed.data).length > 0) {
     return fail(FAIL.invalidPayload);
   }
   return { ok: true, summary: parsed.data, checksumValid: checksum === checksumOf(payload) };

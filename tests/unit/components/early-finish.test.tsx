@@ -19,6 +19,13 @@ import { buildLeaderboard } from '../../../src/lib/leaderboard/leaderboard';
 import { entryFixture, scoreFixture, summaryFixture } from '../leaderboard/leaderboard.fixtures';
 import { button, createHarness } from './component.helpers';
 
+/** Gate was never reached, so the run is incomplete and the helpdesk cannot be credited. */
+const incompleteSummary = () => summaryFixture({
+  levels: summaryFixture().levels.map(level => (
+    level.level === 'gate' || level.level === 'helpdesk' ? { ...level, outcome: 'not-attempted' as const, attempts: 0 } : level
+  )),
+});
+
 const goTo = (route: Route): void => { history.replaceState(null, '', formatRoute(route)); };
 
 it('keeps an agent on the next eligible level when a typed route jumps ahead', async () => {
@@ -49,9 +56,7 @@ it('asks before ending a run early, and the card, share text and link all say in
 });
 
 it('shows an incomplete shared report as incomplete and a complete one without the banner', () => {
-  const incomplete = summaryFixture({
-    levels: summaryFixture().levels.map(level => (level.level === 'gate' ? { ...level, outcome: 'not-attempted' as const, attempts: 0 } : level)),
-  });
+  const incomplete = incompleteSummary();
   goTo({ name: 'shared-report', hash: encodeReport(incomplete) });
   const { unmount } = render(<AppShell controller={createHarness().controller} />);
   expect(screen.getByText(REPORT_CARD.incompleteBanner)).toBeTruthy();
@@ -62,9 +67,7 @@ it('shows an incomplete shared report as incomplete and a complete one without t
 });
 
 it('carries the status into the share summary and the leaderboard row', () => {
-  const incomplete = summaryFixture({
-    levels: summaryFixture().levels.map(level => (level.level === 'gate' ? { ...level, outcome: 'not-attempted' as const, attempts: 0 } : level)),
-  });
+  const incomplete = incompleteSummary();
   expect(buildShareSummary(incomplete, scoreFixture(), '#/r/x')).toContain(SHARE_SUMMARY.incomplete);
   expect(buildShareSummary(summaryFixture(), scoreFixture(), '#/r/x')).not.toContain(SHARE_SUMMARY.incomplete);
 
@@ -72,5 +75,5 @@ it('carries the status into the share summary and the leaderboard row', () => {
   if (!built.ok) throw new Error(JSON.stringify(built.failures));
   render(<LeaderboardPage data={built.data} />);
   expect(screen.getByText(LEADERBOARD_PAGE.status.incomplete)).toBeTruthy();
-  expect(scoreRun(incomplete, COURSES.c1).passed).toBe(11);
+  expect(scoreRun(incomplete, COURSES.c1).passed).toBe(10);
 });

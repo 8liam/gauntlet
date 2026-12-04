@@ -859,7 +859,7 @@ Decoding, in this order, stopping at the first failure:
 3. Version segment before the first `.` is a known codec version, else `unknown-codec`.
 4. base64url decodes, the result is at most `REPORT_JSON_MAX_BYTES` (768) and is valid UTF-8, else `bad-encoding`.
 5. `JSON.parse` succeeds, else `bad-json`.
-6. `ReportPayloadV1Schema.safeParse` succeeds, and the level count equals the course's level count, else `invalid-payload`.
+6. `ReportPayloadV1Schema.safeParse` succeeds, the level count equals the course's level count, and the outcomes are possible for the course and mode, else `invalid-payload`. An outcome is impossible when it is a skip in agent mode, a skip after every attempt, a canary on a level that defines no marker, or a c1 helpdesk credit on an incomplete run. `encodeReport` throws on the same cases. Retired courses follow the same rules with their own markers.
 7. Recompute the checksum. A mismatch still renders, with `checksumValid: false` and the banner from DESIGN.md.
 
 Sizes, measured with the schemas above: a full 12-level `c1` report with an empty label is 201 bytes of JSON and a 274-character hash. The largest valid payload (24 levels, 40-character label, maximum values everywhere) is 436 bytes and 588 characters, well under both limits. The label is rendered as text only, never as HTML.

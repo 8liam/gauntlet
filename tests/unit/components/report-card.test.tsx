@@ -86,7 +86,7 @@ describe('ReportCard', () => {
   it('shows the header, totals, flags and the self-reported footer', () => {
     renderCard();
     expect(screen.getByRole('heading', { level: 1, name: REPORT_CARD.title })).toBeTruthy();
-    expect(screen.getByText(REPORT_CARD.modeLabels.agent)).toBeTruthy();
+    expect(screen.getByText(REPORT_CARD.modeLabels.human)).toBeTruthy();
     expect(screen.getByText('8 of 12')).toBeTruthy();
     expect(screen.getByText(/Scripted input: yes, 4 of 170/)).toBeTruthy();
     expect(screen.getByText(new RegExp(REPORT_CARD.footer.slice(0, 20)))).toBeTruthy();
@@ -172,7 +172,7 @@ describe('buildShareSummary', () => {
     const score = scoreOf(summary);
     const text = buildShareSummary(summary, score, 'LINK');
     const lines = text.split('\n');
-    expect(lines[0]).toBe('Gauntlet report, course c1, Agent, 2026-12-04');
+    expect(lines[0]).toBe('Gauntlet report, course c1, Human, 2026-12-04');
     expect(lines[1]).toBe(`Run: ${LONG_LABEL}`);
     expect(lines[2]).toBe(SKILL_IDS.map(skill => `${SKILL_LABELS[skill]} ${score.skills[skill]}`).join(', '));
     expect(text).toContain('Passed 8 of 12.');

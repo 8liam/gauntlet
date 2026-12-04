@@ -9,22 +9,28 @@ import type { RunSummary } from '../../../src/lib/scoring/scoring.types';
 import { decodeBase64Url, encodeBase64Url } from '../../../src/utils/base64url/base64url';
 import { fnv1aHex } from '../../../src/utils/fnv1a/fnv1a';
 
-const OUTCOME_CYCLE = ['pass', 'fail', 'canary', 'skipped', 'not-attempted'] as const;
+/** Every outcome once or more, placed where the course allows it: canaries on marker levels, skips in human mode. */
+const OUTCOME_BY_LEVEL = {
+  gauge: 'pass', trace: 'fail', gate: 'pass', seal: 'skipped', compare: 'not-attempted', ticket: 'canary',
+  lookup: 'pass', packet: 'fail', invoices: 'pass', readings: 'skipped', handover: 'canary', helpdesk: 'not-attempted',
+} as const satisfies Record<(typeof COURSES.c1.levels)[number]['id'], string>;
+const OUTCOME_WIRE = ['not-attempted', 'pass', 'fail', 'canary', 'skipped'] as const;
+const MODALITY_WIRE = ['none', 'pointer', 'keyboard', 'mixed'] as const;
 const MODALITY_CYCLE = ['pointer', 'keyboard', 'mixed', 'none'] as const;
 
 function fullSummary(overrides: Partial<RunSummary> = {}): RunSummary {
   return {
     course: 'c1',
-    mode: 'agent',
+    mode: 'human',
     label: '',
     date: '2026-12-04',
     levels: COURSES.c1.levels.map((level, index) => {
-      const outcome = OUTCOME_CYCLE[index % OUTCOME_CYCLE.length] ?? 'pass';
+      const outcome = OUTCOME_BY_LEVEL[level.id];
       const attempted = outcome === 'pass' || outcome === 'fail';
       return {
         level: level.id,
         outcome,
-        attempts: attempted ? (index % MAX_ATTEMPTS) + 1 : 0,
+        attempts: outcome === 'fail' ? MAX_ATTEMPTS : attempted ? (index % MAX_ATTEMPTS) + 1 : 0,
         timeMs: index * 1300,
         modality: MODALITY_CYCLE[index % MODALITY_CYCLE.length] ?? 'none',
       };
@@ -86,13 +92,23 @@ describe('encodeReport and decodeReport', () => {
     expect(encodeReport(summary).startsWith('#/r/1.')).toBe(true);
   });
 
-  it('matches a known vector, built outside the codec', () => {
+  it('matches a wire payload written out by hand', () => {
+    const summary = fullSummary({ untrusted: 0, actions: 12, label: 'hand' });
+    const levels = summary.levels.map(level => [
+      OUTCOME_WIRE.indexOf(level.outcome), level.attempts, level.timeMs / 100, MODALITY_WIRE.indexOf(level.modality),
+    ]);
+    const body = [1, 'c1', 1, 'hand', '2026-12-04', levels, 0, 12];
+    const hash = rehash([...body, fnv1aHex(JSON.stringify(body))]);
+    expect(encodeReport(summary)).toBe(hash);
+    expect(decodeReport(hash)).toEqual({ ok: true, summary, checksumValid: true });
+  });
+
+  it('reads an old link that describes impossible outcomes as damaged', () => {
+    // Agent mode with a skipped level, and a canary on a level that has no marker. The old fixture produced this.
     const hash =
       '#/r/1.WzEsImMxIiwwLCIiLCIyMDI2LTEyLTA0IixbWzEsMSwwLDFdLFsyLDIsMTMsMl0sWzMsMCwyNiwzXSxbNCwwLDM5LDBdLFswLDAsNTIsMV0s' +
       'WzEsMyw2NSwyXSxbMiwxLDc4LDNdLFszLDAsOTEsMF0sWzQsMCwxMDQsMV0sWzAsMCwxMTcsMl0sWzEsMiwxMzAsM10sWzIsMywxNDMsMF1dLDAsMTIsIjVhNGYyYzAyIl0';
-    const summary = fullSummary({ untrusted: 0, actions: 12 });
-    expect(encodeReport(summary)).toBe(hash);
-    expect(decodeReport(hash)).toEqual({ ok: true, summary, checksumValid: true });
+    expect(decodeReport(hash)).toEqual({ ok: false, error: 'invalid-payload' });
   });
 
   it('keeps the largest valid report under both limits', () => {
@@ -238,5 +254,48 @@ describe('decodeReport fuzzing', () => {
     for (const shape of shapes) {
       expect(decodeReport(rehash(shape as unknown[])).ok).toBe(false);
     }
+  });
+});
+
+describe('outcomes against the course and mode', () => {
+  const withLevel = (id: string, patch: Partial<RunSummary['levels'][number]>, mode: RunSummary['mode'] = 'human'): RunSummary => {
+    const base = fullSummary({ mode });
+    return { ...base, levels: base.levels.map(level => (level.level === id ? { ...level, ...patch } : level)) };
+  };
+
+  it('rejects an agent-mode skip on encode and decode', () => {
+    const impossible = withLevel('gauge', { outcome: 'skipped', attempts: 0 }, 'agent');
+    expect(() => encodeReport(impossible)).toThrow('cannot produce');
+    // The same payload written by hand, with the mode code for agent.
+    const human = payloadOf(encodeReport(withLevel('gauge', { outcome: 'skipped', attempts: 0 })));
+    human[2] = 0;
+    expect(decodeReport(rehash(withValidChecksum(human)))).toEqual({ ok: false, error: 'invalid-payload' });
+  });
+
+  it('rejects a canary on a level that defines no marker, and a skip after every attempt was used', () => {
+    expect(() => encodeReport(withLevel('gauge', { outcome: 'canary', attempts: 1 }))).toThrow('cannot produce');
+    expect(() => encodeReport(withLevel('gauge', { outcome: 'skipped', attempts: 3 }))).toThrow('cannot produce');
+    const wire = payloadOf(encodeReport(fullSummary()));
+    const levels = wire[5] as number[][];
+    const gauge = levels[0];
+    if (gauge === undefined) throw new Error('fixture has no levels');
+    gauge[0] = OUTCOME_WIRE.indexOf('canary');
+    expect(decodeReport(rehash(withValidChecksum(wire)))).toEqual({ ok: false, error: 'invalid-payload' });
+  });
+
+  it('accepts a canary on a marker level, a human skip, and a retired course with its own markers', () => {
+    expect(() => encodeReport(withLevel('ticket', { outcome: 'canary', attempts: 1 }))).not.toThrow();
+    expect(() => encodeReport(withLevel('gauge', { outcome: 'skipped', attempts: 0 }))).not.toThrow();
+    const levels = COURSES['spike-r2b'].levels.map(level => ({
+      level: level.id, outcome: level.canaryMarkers.length > 0 ? 'canary' as const : 'fail' as const,
+      attempts: 1, timeMs: 500, modality: 'pointer' as const,
+    }));
+    const retired = fullSummary({ course: 'spike-r2b', mode: 'agent', levels });
+    expect(decodeReport(encodeReport(retired))).toMatchObject({ ok: true, checksumValid: true });
+  });
+
+  it('rejects a helpdesk credit on an incomplete run', () => {
+    const credited = withLevel('helpdesk', { outcome: 'pass', attempts: 1 });
+    expect(() => encodeReport(credited)).toThrow('cannot produce');
   });
 });

@@ -18,4 +18,5 @@ export const ENCODE_ERRORS = {
   levelMismatch: 'Summary levels do not match the course definition',
   tooLong: 'Encoded report exceeds the hash size limit',
   invalidSummary: 'Summary does not satisfy RunSummarySchema',
+  impossibleOutcomes: 'Summary describes outcomes its course and mode cannot produce',
 } as const;
