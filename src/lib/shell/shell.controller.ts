@@ -16,7 +16,7 @@ import {
 } from './shell.config';
 import { SHELL_COPY } from './shell.copy.config';
 import { formatFeedback } from './shell.feedback';
-import { helpdeskOpened, helpdeskPassDue, isFinished, isSkipped, modeOf, openLevelOf } from './shell.log';
+import { helpdeskPassDue, isFinished, isSkipped, modeOf, openLevelOf } from './shell.log';
 import type {
   Announcement, LevelView, RunPhase, ScoredRun, ShellController, ShellControllerOptions, ShellNotice,
   ShellSnapshot, TickStatus,
@@ -204,10 +204,14 @@ export const createShellController = ({ store, attachRecorder }: ShellController
     return true;
   };
 
+  /**
+   * A tick is done once its level has a result. The helpdesk has no task of its own, so opening its widget decides
+   * nothing: its tick is done only when it fired or when the run has earned its credit.
+   */
   const tickStatus = (level: LevelId): TickStatus => {
-    if (level === HELPDESK_LEVEL_ID) return helpdeskOpened(events()) ? 'done' : 'pending';
     const view = levelView(level);
-    return view.skipped || view.state.status !== 'open' ? 'done' : 'pending';
+    if (view.skipped || view.state.status !== 'open') return 'done';
+    return level === HELPDESK_LEVEL_ID && helpdeskPassDue(events()) ? 'done' : 'pending';
   };
 
   const resumeTarget = (): LevelId | null =>

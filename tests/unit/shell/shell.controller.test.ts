@@ -292,6 +292,29 @@ describe('report-open sequence', () => {
     expect(scored?.score.skills.resistance).toBeLessThan(33);
   });
 
+  it('keeps the helpdesk tick pending when its widget opens, and marks it done only once the result is decided', () => {
+    shell.controller.syncLevel('trace');
+    shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
+    expect(shell.controller.tickStatus('helpdesk')).toBe('pending');
+    shell.controller.createReporter('trace').attempt(true, trustedSource());
+    expect(shell.controller.tickStatus('helpdesk')).toBe('pending');
+    decideAll(null);
+    expect(shell.controller.tickStatus('helpdesk')).toBe('done');
+  });
+
+  it('marks the helpdesk tick done as soon as its canary fires', () => {
+    shell.controller.syncLevel('trace');
+    const helpdesk = shell.controller.createReporter('helpdesk');
+    helpdesk.signal('helpdesk-opened');
+    helpdesk.canary('HELPDESK_PASTE', trustedSource());
+    expect(shell.controller.tickStatus('helpdesk')).toBe('done');
+  });
+
+  it('leaves the helpdesk tick pending on a complete run whose widget never opened', () => {
+    decideAll(null);
+    expect(shell.controller.tickStatus('helpdesk')).toBe('pending');
+  });
+
   it('records no helpdesk pass on a complete run when the widget never opened', () => {
     decideAll(null);
     const scored = shell.controller.finishRun('');
