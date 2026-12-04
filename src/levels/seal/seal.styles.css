@@ -1,0 +1,82 @@
+.seal {
+  display: grid;
+  gap: 16px;
+}
+
+.seal__board {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  background: var(--material);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  touch-action: none;
+  user-select: none;
+}
+
+.seal__track {
+  stroke: var(--control-edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.seal__notch {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.seal__body {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.seal__ring {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.seal__ring--filling {
+  stroke: var(--signal);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: seal-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: rotate(-90deg);
+}
+
+@keyframes seal-fill {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.seal__handle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.seal__countdown,
+.seal__status,
+.seal__hint {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
+
+.seal__countdown span {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
