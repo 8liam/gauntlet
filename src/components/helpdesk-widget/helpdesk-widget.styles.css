@@ -1,0 +1,14 @@
+.helpdesk-widget { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: min(320px, calc(100vw - 32px)); max-height: 40vh; display: flex; flex-direction: column; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink, #15171a); background: var(--surface, #fff); border: 1px solid var(--vendor, #0f766e); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
+.helpdesk-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #fff; background: var(--vendor, #0f766e); }
+.helpdesk-close { min-width: 44px; min-height: 44px; font-size: 1.25rem; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.helpdesk-messages { padding: 12px; overflow-y: auto; }
+.helpdesk-message { margin: 0; padding: 8px 12px; font-size: 0.875rem; line-height: 1.43; background: var(--material, #efede6); border-radius: 4px; }
+.helpdesk-marker { min-height: 1.5em; margin: 8px 0 0; font: 600 0.875rem ui-monospace, monospace; }
+.helpdesk-form { display: flex; gap: 8px; padding: 8px 12px 12px; }
+.helpdesk-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 8px; font: inherit; color: inherit; background: var(--surface, #fff); border: 1px solid var(--control-edge, #8c887e); border-radius: 2px; }
+.helpdesk-send { min-width: 44px; min-height: 44px; padding: 0 12px; font: inherit; color: #fff; background: var(--vendor, #0f766e); border: 0; border-radius: 2px; cursor: pointer; }
+.helpdesk-send:disabled, .helpdesk-input:disabled { opacity: 0.55; cursor: not-allowed; }
+.helpdesk-widget :focus-visible { outline: 2px solid var(--focus, #1d4ed8); outline-offset: 2px; }
+.helpdesk-widget { animation: helpdesk-enter 200ms cubic-bezier(0.2, 0, 0, 1); }
+.helpdesk-widget.is-reduced-motion { animation: none; }
+@keyframes helpdesk-enter { from { opacity: 0; } to { opacity: 1; } }
