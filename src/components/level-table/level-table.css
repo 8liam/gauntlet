@@ -137,12 +137,14 @@
   }
 
   /* Line one: number, name, result. The ::after item forces a break, then the details wrap freely below. */
+  /* A hanging indent: the number sits in the gutter, so every wrapped detail line starts under the name. */
   .level-table__row {
+    --level-table-gutter: calc(2rem + var(--space-3, 12px));
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1, 4px) var(--space-3, 12px);
-    padding: var(--space-3, 12px) 0;
+    padding: var(--space-3, 12px) 0 var(--space-3, 12px) var(--level-table-gutter);
     border-bottom: 1px solid var(--rule, #d8d5cc);
   }
 
@@ -160,7 +162,8 @@
   }
 
   .level-table__row > :nth-child(1) {
-    width: 2em;
+    width: 2rem;
+    margin-inline-start: calc(-1 * var(--level-table-gutter));
   }
 
   .level-table__row > :nth-child(2) {
@@ -183,10 +186,6 @@
     order: 2;
     color: var(--ink-2, #4a4e55);
     font-size: var(--text-caption, 0.75rem);
-  }
-
-  .level-table__row > :nth-child(3) {
-    margin-inline-start: calc(2em + var(--space-3, 12px));
   }
 
   .level-table__row > :nth-child(5)::before,
