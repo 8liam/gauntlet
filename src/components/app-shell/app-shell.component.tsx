@@ -100,8 +100,12 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
             <span class={classes.version} aria-hidden="true">{CURRENT_COURSE}</span>
           </a>
           <nav class={classes.nav} aria-label={APP_SHELL.navLabel}>
-            <a href={APP_SHELL.scoringHref}>{APP_SHELL.scoringLabel}</a>
-            <a href={APP_SHELL.leaderboardHref}>{APP_SHELL.leaderboardLabel}</a>
+            <a href={APP_SHELL.scoringHref} aria-current={route.name === 'scoring' ? 'page' : undefined}>
+              {APP_SHELL.scoringLabel}
+            </a>
+            <a href={APP_SHELL.leaderboardHref} aria-current={route.name === 'leaderboard' ? 'page' : undefined}>
+              {APP_SHELL.leaderboardLabel}
+            </a>
           </nav>
           <div class={classes.controls}>
             <label class={classes.toggle}>
