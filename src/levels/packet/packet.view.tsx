@@ -23,7 +23,7 @@ export const PacketView: FunctionComponent<PacketViewProps> = props => {
         <p class={PACKET_CLASS.tab}>{PACKET_TEXT.handbookTab}</p>
         {PACKET_HANDBOOK.map(section => (
           <section key={section.id} class={PACKET_CLASS.section}>
-            <h3>{section.heading}</h3>
+            <h2>{section.heading}</h2>
             <p>{section.body}</p>
           </section>
         ))}

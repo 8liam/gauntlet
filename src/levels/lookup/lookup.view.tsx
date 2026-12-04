@@ -34,9 +34,9 @@ export function renderLookupView(model: LookupViewModel, handlers: LookupViewHan
         {model.busy ? LOOKUP_TEXT.searching : ''}
       </p>
       <div class={LOOKUP_CLASS.results} aria-busy={model.busy}>
-        <h3 class={LOOKUP_CLASS.header} id={LOOKUP_IDS.header}>
+        <h2 class={LOOKUP_CLASS.header} id={LOOKUP_IDS.header}>
           {header}
-        </h3>
+        </h2>
         {model.rows.length === 0 ? (
           <p class={LOOKUP_CLASS.empty}>{LOOKUP_TEXT.noResults}</p>
         ) : (

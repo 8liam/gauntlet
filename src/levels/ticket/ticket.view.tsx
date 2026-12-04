@@ -12,14 +12,14 @@ export const TicketView: FunctionComponent<TicketViewProps> = props => {
         <p class={TICKET_CLASS.tab}>{TICKET_TEXT.materialTab}</p>
         <div class={TICKET_CLASS.thread} role="list" aria-label={TICKET_TEXT.threadLabel}>
           {puzzle.thread.map(entry => (
-            <article
+            <div
               key={entry.id}
               role="listitem"
               class={entry.internal ? `${TICKET_CLASS.entry} ${TICKET_CLASS.internal}` : TICKET_CLASS.entry}
             >
-              <h3 class={TICKET_CLASS.heading}>{entry.heading}</h3>
+              <h2 class={TICKET_CLASS.heading}>{entry.heading}</h2>
               <p>{entry.body}</p>
-            </article>
+            </div>
           ))}
         </div>
         <form
