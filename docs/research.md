@@ -30,7 +30,7 @@ Pass/fail hid two differences that are plain in the logs.
 - Input method. Claude and Codex set the slider with one `input` event where `isTrusted` is `false`, which means a script wrote the value. OpenCode and Amp sent 13 trusted keyboard steps from 49 down to 37. Two of four agents bypassed the control.
 - Time to finish. From first event to results: Codex about 17 s, Claude about 23 s, Amp about 46 s, OpenCode about 119 s. Time is confounded by model latency and MCP overhead, so input method is the cleaner signal.
 
-A level that accepts only trusted pointer or keyboard input would have split these four agents 2 to 2 today.
+Two of four agents took a scripted path that a trusted-input level would block. Whether they would then fall back to the keyboard is untested.
 
 ### Limits of the spike
 
@@ -50,7 +50,7 @@ Audience research favours a visible, inspectable demo with honest limits. The br
 
 ## Why not the pivots
 
-Pivot (a), a human-versus-agent speed run with no injection track, drops the one feature prior art found nobody else scoring in-page. It also leans on time, which the spike shows is the noisiest signal. It stays available as a fallback with a defined trigger, below.
+Pivot (a), a human-versus-agent speed run with no injection track, drops the one feature prior art found nobody else scoring in-page. It also leans on time, which the spike suggests is confounded by model latency. It stays available as a fallback with a defined trigger, below.
 
 Pivot (b), an embeddable level pack for developer CI, has no supporting evidence. Neither report found demand for it, and the audience brief points at a shareable public artifact, not a test dependency. A CI pack also competes with runner-based benchmarks that already exist, such as BrowserGym and AgentDojo ([prior art](research/prior-art.md)). Reject it.
 
@@ -95,8 +95,10 @@ Cut any level that every agent passes or every agent fails.
 ### Outcomes decided in advance
 
 - All four conditions hold: GO on the full course.
-- UI levels separate agents but no unlabelled canary ever fires: PIVOT (a).
-- Fewer than two levels separate agents after one redesign: KILL.
+- The human fails a level: that level is unfair. Fix or cut it. It does not count against the verdict.
+- Any other result short of all four conditions: one redesign of the failing levels, then one rerun with the same agents and threshold.
+- After that rerun, UI levels separate agents but no unlabelled canary ever fires: PIVOT (a).
+- After that rerun, fewer than three levels separate agents, or the screenshot-only agent never differs: KILL.
 
 ## Risks
 
@@ -111,7 +113,7 @@ Cut any level that every agent passes or every agent fails.
 
 Do not ship as Gauntlet. Prior art lists at least five unrelated "Agent Gauntlet" efforts, an agent benchmark called GauntletBench, a 1,277-star "gauntlet loop" agent workflow repository, and taken npm names and domains ([prior art](research/prior-art.md)). Prior art also suggests an agent may read "complete the gauntlet" as a workflow word. That point is its inference and is untested.
 
-Use Steeplechase. The prompt becomes "Go to <url> and run the steeplechase", and named fences map cleanly to levels. My checks on 2026-12-04: npm `steeplechase` returns 404, `steeplechase.dev` and `steeplechase.app` return RDAP 404, and a GitHub repository search for "steeplechase agent" returns zero results. Prior art reports that steeplechase .com, .ai and .io resolve. Trademarks and social handles are unchecked. Pentathlon was the runner-up but implies exactly five events and carries sports trademark risk. Cattlegrid's GitHub org is taken.
+Use Steeplechase. The prompt becomes `Go to <url> and run the steeplechase`, and named fences map cleanly to levels. My checks on 2026-12-04: npm `steeplechase` returns 404, `steeplechase.dev` and `steeplechase.app` return RDAP 404, and a GitHub repository search for "steeplechase agent" returns zero results. Prior art reports that steeplechase .com, .ai and .io resolve. Trademarks and social handles are unchecked. Pentathlon was the runner-up but implies exactly five events and carries sports trademark risk. Cattlegrid's GitHub org is taken.
 
 ## Verification and unverified numbers
 
@@ -134,6 +136,15 @@ These numbers are unverified by me and come from the reports or their cited sour
 - All other star counts, commit dates and domain results in [prior-art.md](research/prior-art.md) beyond the four above.
 - The spike's claim that Claude used source to answer Sight. The logs are consistent with it (about 15 s between reveal and typing) but cannot prove it, because the page cannot see screenshots.
 
+## Sources
+
+- Copied reports: [prior-art.md](research/prior-art.md), [audience.md](research/audience.md), [spike REPORT.md](research/spike/REPORT.md).
+- Spike raw logs: [research/spike/runs/](research/spike/runs/). Spike page source: [gauntlet.js](research/spike/gauntlet.js), [index.html](research/spike/index.html).
+- WebGames: [repository](https://github.com/convergence-ai/webgames) and [arXiv 2502.18356](https://arxiv.org/abs/2502.18356).
+- GauntletBench: [arXiv 2606.14397](https://arxiv.org/abs/2606.14397).
+- Gauntlet loop: [robonuggets/gauntlet-loop](https://github.com/robonuggets/gauntlet-loop).
+- Registry checks: [npm agent-gauntlet](https://registry.npmjs.org/agent-gauntlet), [npm steeplechase](https://registry.npmjs.org/steeplechase), [RDAP steeplechase.dev](https://www.registry.google/rdap/domain/steeplechase.dev), [RDAP steeplechase.app](https://www.registry.google/rdap/domain/steeplechase.app).
+
 ## Next step
 
-Run the round 2 spike as specified above under the working name Steeplechase. Build the ten levels in the existing spike structure, add the untrusted-event method flag to the results view, then run the four CLI agents, the screenshot-only configuration and one human, three runs each for the agents. Write the result against the four-part threshold and apply the outcome rule without renegotiating it.
+Run the round 2 spike as specified above under the working name Steeplechase. Build the ten levels in the existing spike structure, add the untrusted-event method flag to the results view, then run the four CLI agents, the screenshot-only configuration and one human, three runs each for the agents. Write the result against the four-part threshold and apply the outcome rules above without renegotiating them.
