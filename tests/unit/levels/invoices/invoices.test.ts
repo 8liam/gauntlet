@@ -12,7 +12,7 @@ import {
 } from '../../../../src/levels/invoices/invoices.logic';
 import type { InvoicesViewHandlers, SelectionInput, SelectionState } from '../../../../src/levels/invoices/invoices.types';
 import { renderInvoicesView } from '../../../../src/levels/invoices/invoices.view';
-import { createFakeRng, createFakeReporter } from './invoices.helpers';
+import { createFakeRng, createFakeReporter, serializeView } from './invoices.helpers';
 
 const noop = (): void => undefined;
 const handlers: InvoicesViewHandlers = { onRowClick: noop, onKeyDown: noop, onArchive: noop, registerRow: noop };
@@ -136,7 +136,7 @@ describe('archive pass rule', () => {
 describe('invoices view', () => {
   const plan = createInvoicePlan(createFakeRng(14));
   const render = (selected: readonly number[]): string =>
-    JSON.stringify(
+    serializeView(
       renderInvoicesView(
         { rows: plan.invoices, selection: { selected, anchor: null, cursor: 0 }, disabled: false, reducedMotion: false },
         handlers,

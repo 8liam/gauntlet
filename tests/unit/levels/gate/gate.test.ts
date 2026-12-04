@@ -8,7 +8,7 @@ import {
 import type { GatePhase } from '../../../../src/levels/gate/gate.types';
 import { renderGateView } from '../../../../src/levels/gate/gate.view';
 import levelModule from '../../../../src/levels/gate/gate.level';
-import { createFakeRng, createFakeReporter } from './gate.helpers';
+import { createFakeRng, createFakeReporter, serializeView } from './gate.helpers';
 
 const noop = (): void => undefined;
 
@@ -124,7 +124,7 @@ describe('gate view', () => {
 
   it('always names the seal state in text', () => {
     for (const phase of GATE_PHASES) {
-      const html = JSON.stringify(renderGateView({ phase, disabled: false, reducedMotion: false }, noop));
+      const html = serializeView(renderGateView({ phase, disabled: false, reducedMotion: false }, noop));
       expect(sealLabels.filter(label => html.includes(label))).toHaveLength(1);
       expect(html.includes(GATE_TEXT.sealLabel.green)).toBe(phase === 'green');
     }
@@ -132,7 +132,7 @@ describe('gate view', () => {
 
   it('leaks no timing number and disables when not open', () => {
     const plan = createGatePlan(createFakeRng(3));
-    const view = JSON.stringify(renderGateView({ phase: 'waiting', disabled: true, reducedMotion: true }, noop));
+    const view = serializeView(renderGateView({ phase: 'waiting', disabled: true, reducedMotion: true }, noop));
     expect(view).not.toContain(String(plan.greenAtMs));
     expect(view).toContain('"disabled":true');
   });

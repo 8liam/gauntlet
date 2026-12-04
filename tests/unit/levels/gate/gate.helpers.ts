@@ -57,3 +57,8 @@ export function createFakeReporter(): FakeReporter {
       Promise.resolve({ matches: (candidate: string) => Promise.resolve(candidate === answer) }),
   };
 }
+
+/** Serialises a vnode tree without Preact's internal bookkeeping (counters, source locations). */
+export function serializeView(view: unknown): string {
+  return JSON.stringify(view, (key: string, value: unknown) => (key.startsWith('__') ? undefined : value));
+}

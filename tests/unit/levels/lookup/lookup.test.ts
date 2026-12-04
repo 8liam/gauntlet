@@ -13,7 +13,7 @@ import {
 } from '../../../../src/levels/lookup/lookup.logic';
 import type { LookupList, LookupViewHandlers, LookupViewModel } from '../../../../src/levels/lookup/lookup.types';
 import { renderLookupView } from '../../../../src/levels/lookup/lookup.view';
-import { createFakeRng, createFakeReporter } from './lookup.helpers';
+import { createFakeRng, createFakeReporter, serializeView } from './lookup.helpers';
 
 const noop = (): void => undefined;
 const handlers: LookupViewHandlers = { onInput: noop, onSubmit: noop, onOpen: noop };
@@ -177,7 +177,7 @@ describe('lookup view', () => {
     target: plan.target, query: '', busy: false, list: { kind: 'recent' }, rows: plan.recent,
     disabled: false, openedCode: null, reducedMotion: false, ...patch,
   });
-  const render = (patch: Partial<LookupViewModel>): string => JSON.stringify(renderLookupView(model(patch), handlers));
+  const render = (patch: Partial<LookupViewModel>): string => serializeView(renderLookupView(model(patch), handlers));
 
   it('marks neither the target row nor the decoy row', () => {
     const html = render({ list: { kind: 'results', query: plan.target }, rows: searchCatalog(plan, plan.target) });
