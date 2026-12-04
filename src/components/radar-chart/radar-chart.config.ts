@@ -1,19 +1,19 @@
 import type { RadarFrame, RadarLabelMetrics } from '../../utils/radar-geometry/radar-geometry.types';
 import { SKILL_SCORE_MAX } from '../../lib/course/course.config';
 
-export const RADAR_FRAME = { cx: 220, cy: 200, radius: 120, max: SKILL_SCORE_MAX } as const satisfies RadarFrame;
+export const RADAR_FRAME = { cx: 230, cy: 200, radius: 120, max: SKILL_SCORE_MAX } as const satisfies RadarFrame;
 
 export const RADAR_LABELS = {
   gap: 18,
-  nameSize: 13,
-  scoreSize: 24,
+  nameSize: 15,
+  scoreSize: 26,
   lineGap: 4,
   topFraction: -0.8,
   bottomFraction: 0.5,
 } as const satisfies RadarLabelMetrics;
 
 export const RADAR_CHART = {
-  viewBox: '0 0 440 400',
+  viewBox: '0 0 460 400',
   rings: [0.25, 0.5, 0.75, 1],
   vertexRadius: 3.5,
   title: 'Skill scores',

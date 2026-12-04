@@ -136,16 +136,21 @@
     display: block;
   }
 
+  /* Line one: number, name, result. The ::after item forces a break, then the details wrap freely below. */
   .level-table__row {
-    display: grid;
-    grid-template-columns: 2.25em repeat(3, minmax(0, 1fr)) auto;
-    grid-template-areas:
-      'num name name name result'
-      '. skill tries time input';
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-1, 4px) var(--space-2, 8px);
+    gap: var(--space-1, 4px) var(--space-3, 12px);
     padding: var(--space-3, 12px) 0;
     border-bottom: 1px solid var(--rule, #d8d5cc);
+  }
+
+  .level-table__row::after {
+    content: '';
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
   }
 
   .level-table__table .level-table__row > * {
@@ -155,43 +160,33 @@
   }
 
   .level-table__row > :nth-child(1) {
-    grid-area: num;
-    width: auto;
+    width: 2em;
   }
 
   .level-table__row > :nth-child(2) {
-    grid-area: name;
+    flex: 1 1 auto;
     font-size: var(--text-body, 1rem);
   }
 
-  .level-table__row > :nth-child(3) {
-    grid-area: skill;
-  }
-
   .level-table__row > :nth-child(4) {
-    grid-area: result;
-    justify-self: end;
+    max-width: 100%;
   }
 
-  .level-table__row > :nth-child(5) {
-    grid-area: tries;
-  }
-
-  .level-table__row > :nth-child(6) {
-    grid-area: time;
-  }
-
-  .level-table__row > :nth-child(7) {
-    grid-area: input;
-    justify-self: end;
+  .level-table__result {
+    white-space: normal;
   }
 
   .level-table__row > :nth-child(3),
   .level-table__row > :nth-child(5),
   .level-table__row > :nth-child(6),
   .level-table__row > :nth-child(7) {
+    order: 2;
     color: var(--ink-2, #4a4e55);
     font-size: var(--text-caption, 0.75rem);
+  }
+
+  .level-table__row > :nth-child(3) {
+    margin-inline-start: calc(2em + var(--space-3, 12px));
   }
 
   .level-table__row > :nth-child(5)::before,

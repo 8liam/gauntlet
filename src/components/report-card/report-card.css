@@ -272,6 +272,7 @@
       'chart share'
       'levels levels'
       'footer footer';
+    grid-template-rows: auto auto 1fr auto auto;
     column-gap: var(--space-7, 48px);
     padding: var(--space-6, 32px) var(--space-7, 48px);
   }
@@ -291,8 +292,11 @@
     grid-column: 1;
   }
 
-  .report-card__run-name,
   .report-card__run-name-value {
+    grid-column: 1;
+  }
+
+  .report-card__run-name {
     grid-column: 2;
     grid-row: 2 / 4;
     align-self: end;
