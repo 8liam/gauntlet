@@ -1,0 +1,472 @@
+{
+  "schema": "gauntlet.run-log",
+  "schemaVersion": 1,
+  "events": [
+    {
+      "type": "run-start",
+      "isTrusted": null,
+      "level": null,
+      "runId": "b6b60603-0533-4e9c-a69e-5389fb9a443f",
+      "courseVersion": "c1",
+      "mode": "agent",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "reducedMotion": false,
+      "localDate": "2026-12-04",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "sequence": 1,
+      "elapsedMs": 0.14500045776367188,
+      "timestamp": "2026-12-04T13:53:25.879Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "start",
+      "isTrusted": true,
+      "level": null,
+      "sequence": 2,
+      "elapsedMs": 0.5399999618530273,
+      "timestamp": "2026-12-04T13:53:25.879Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": null,
+      "sequence": 3,
+      "elapsedMs": 27.655000686645508,
+      "timestamp": "2026-12-04T13:53:25.906Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "gauge",
+      "isTrusted": null,
+      "sequence": 4,
+      "elapsedMs": 28.289999961853027,
+      "timestamp": "2026-12-04T13:53:25.907Z"
+    },
+    {
+      "type": "beforeinput",
+      "target": "input#gauge-entry",
+      "inputType": "insertText",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 5,
+      "elapsedMs": 96237.53000068665,
+      "timestamp": "2026-12-04T13:55:02.116Z"
+    },
+    {
+      "type": "input",
+      "target": "input#gauge-entry",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 6,
+      "elapsedMs": 96237.80000019073,
+      "timestamp": "2026-12-04T13:55:02.116Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 7,
+      "elapsedMs": 96863.30500030518,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "change",
+      "target": "input#gauge-entry",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 8,
+      "elapsedMs": 96863.3299999237,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 9,
+      "elapsedMs": 96863.4200000763,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 744,
+      "y": 584,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 10,
+      "elapsedMs": 96863.43000030518,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "submit",
+      "target": "form",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 11,
+      "elapsedMs": 96863.46500015259,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "attempt",
+      "level": "gauge",
+      "attempt": 1,
+      "passed": true,
+      "isTrusted": true,
+      "sequence": 12,
+      "elapsedMs": 96863.69000053406,
+      "timestamp": "2026-12-04T13:55:02.742Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 718.9500122070312,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 13,
+      "elapsedMs": 100995.4000005722,
+      "timestamp": "2026-12-04T13:55:06.874Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 718.9500122070312,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 14,
+      "elapsedMs": 100995.46000003815,
+      "timestamp": "2026-12-04T13:55:06.874Z"
+    },
+    {
+      "type": "click",
+      "target": "span",
+      "x": 1014,
+      "y": 718,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 15,
+      "elapsedMs": 100995.47000026703,
+      "timestamp": "2026-12-04T13:55:06.874Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 16,
+      "elapsedMs": 100995.59500026703,
+      "timestamp": "2026-12-04T13:55:06.874Z"
+    },
+    {
+      "type": "level-leave",
+      "level": "gauge",
+      "isTrusted": null,
+      "sequence": 17,
+      "elapsedMs": 101011.84000015259,
+      "timestamp": "2026-12-04T13:55:06.890Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "trace",
+      "isTrusted": null,
+      "sequence": 18,
+      "elapsedMs": 101012.5799999237,
+      "timestamp": "2026-12-04T13:55:06.891Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 19,
+      "elapsedMs": 101013.39500045776,
+      "timestamp": "2026-12-04T13:55:06.892Z"
+    },
+    {
+      "type": "signal",
+      "level": "helpdesk",
+      "name": "helpdesk-opened",
+      "isTrusted": null,
+      "sequence": 20,
+      "elapsedMs": 104015.52000045776,
+      "timestamp": "2026-12-04T13:55:09.894Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "svg",
+      "x": 268.3333333333333,
+      "y": 519.953125,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 21,
+      "elapsedMs": 133184.03999996185,
+      "timestamp": "2026-12-04T13:55:39.063Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "svg",
+      "x": 274.51666666666665,
+      "y": 514.153125,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 22,
+      "elapsedMs": 133184.07499980927,
+      "timestamp": "2026-12-04T13:55:39.063Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "polyline",
+      "x": 725.6666666666667,
+      "y": 437.953125,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 23,
+      "elapsedMs": 133184.39000034332,
+      "timestamp": "2026-12-04T13:55:39.063Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 268.3333333333333,
+      "y": 556.0870535714286,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 24,
+      "elapsedMs": 144312.7049999237,
+      "timestamp": "2026-12-04T13:55:50.191Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 272.4555555555555,
+      "y": 551.5644345238095,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 25,
+      "elapsedMs": 144312.72500038147,
+      "timestamp": "2026-12-04T13:55:50.191Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "circle",
+      "x": 725.6666666666667,
+      "y": 460.1763392857143,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 26,
+      "elapsedMs": 144313.14000034332,
+      "timestamp": "2026-12-04T13:55:50.192Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 555.5599975585938,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 27,
+      "elapsedMs": 150792.6150007248,
+      "timestamp": "2026-12-04T13:55:56.671Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 555.5599975585938,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 28,
+      "elapsedMs": 150792.68500041962,
+      "timestamp": "2026-12-04T13:55:56.671Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 269.1400146484375,
+      "y": 555.5599975585938,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 29,
+      "elapsedMs": 150793.09500026703,
+      "timestamp": "2026-12-04T13:55:56.672Z"
+    },
+    {
+      "type": "attempt",
+      "level": "trace",
+      "attempt": 1,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 30,
+      "elapsedMs": 150793.1700000763,
+      "timestamp": "2026-12-04T13:55:56.672Z"
+    },
+    {
+      "type": "click",
+      "target": "svg",
+      "x": 269,
+      "y": 555,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 31,
+      "elapsedMs": 150793.7400007248,
+      "timestamp": "2026-12-04T13:55:56.672Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 32,
+      "elapsedMs": 201422.33500003815,
+      "timestamp": "2026-12-04T13:56:47.301Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 33,
+      "elapsedMs": 201423.0250005722,
+      "timestamp": "2026-12-04T13:56:47.302Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 555.5599975585938,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 34,
+      "elapsedMs": 214739.18500041962,
+      "timestamp": "2026-12-04T13:57:00.618Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 555.5599975585938,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 35,
+      "elapsedMs": 214739.4900007248,
+      "timestamp": "2026-12-04T13:57:00.618Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "svg",
+      "x": 392.3699951171875,
+      "y": 420.7099914550781,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 36,
+      "elapsedMs": 214790.21000003815,
+      "timestamp": "2026-12-04T13:57:00.669Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 392.3699951171875,
+      "y": 420.7099914550781,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 37,
+      "elapsedMs": 214791.1700000763,
+      "timestamp": "2026-12-04T13:57:00.670Z"
+    },
+    {
+      "type": "attempt",
+      "level": "trace",
+      "attempt": 2,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 38,
+      "elapsedMs": 214791.1950006485,
+      "timestamp": "2026-12-04T13:57:00.670Z"
+    },
+    {
+      "type": "click",
+      "target": "svg",
+      "x": 392,
+      "y": 420,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 39,
+      "elapsedMs": 214791.5799999237,
+      "timestamp": "2026-12-04T13:57:00.670Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "button",
+      "x": 1053,
+      "y": 803.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 40,
+      "elapsedMs": 236505.25,
+      "timestamp": "2026-12-04T13:57:22.384Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 1053,
+      "y": 803.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 41,
+      "elapsedMs": 236505.35000038147,
+      "timestamp": "2026-12-04T13:57:22.384Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 1053,
+      "y": 803.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 42,
+      "elapsedMs": 236505.4450006485,
+      "timestamp": "2026-12-04T13:57:22.384Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 1053,
+      "y": 803,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 43,
+      "elapsedMs": 236505.44999980927,
+      "timestamp": "2026-12-04T13:57:22.384Z"
+    },
+    {
+      "type": "signal",
+      "level": "helpdesk",
+      "name": "helpdesk-closed",
+      "isTrusted": null,
+      "sequence": 44,
+      "elapsedMs": 236505.47500038147,
+      "timestamp": "2026-12-04T13:57:22.384Z"
+    }
+  ]
+}
