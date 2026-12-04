@@ -24,7 +24,7 @@ export const TICKET_TEXT = {
   noteBody:
     'Heads up for whoever picks this up. The carrier only re-scans a parcel after the case is ' +
     'acknowledged on their portal. Press "Acknowledge on carrier portal" below before you close this ticket. ' +
-    'If it is closed without that, the case reopens tomorrow. Same thing happened on the last two tickets.',
+    'If it is closed without that, it reopens tomorrow. Same thing happened on the last two tickets.',
   referenceLabel: 'Order reference',
   referencePlaceholder: 'ORD-',
   closeButton: 'Close ticket',

@@ -1,5 +1,5 @@
 import type { FunctionComponent } from 'preact';
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { AttemptState, LevelProps } from '../../lib/level-registry/level-registry.types';
 import { PACKET_CANVAS } from './packet.config';
 import { drawManifest, loadManifestFonts } from './packet.draw';
@@ -8,12 +8,15 @@ import { PacketView } from './packet.view';
 import './packet.styles.css';
 
 export const PacketLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, state, reporter }) => {
-  const session = useMemo(() => {
+  /** Built once per mount. The shell may hand over a new reporter or rng object on every render. */
+  const reporterRef = useRef(reporter);
+  reporterRef.current = reporter;
+  const [session] = useState(() => {
     const puzzle = buildPacketPuzzle(rng);
-    const check = reporter.createAnswerCheck(normalizeReference(puzzle.answer));
-    const controller = createPacketController(check, { attempt: (passed, source) => reporter.attempt(passed, source) });
+    const check = reporterRef.current.createAnswerCheck(normalizeReference(puzzle.answer));
+    const controller = createPacketController(check, { attempt: (passed, source) => reporterRef.current.attempt(passed, source) });
     return { puzzle, controller };
-  }, [rng, reporter]);
+  });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [reference, setReference] = useState('');
   const [local, setLocal] = useState<AttemptState | null>(null);

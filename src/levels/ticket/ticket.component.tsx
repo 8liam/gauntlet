@@ -1,5 +1,5 @@
 import type { FunctionComponent } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { AttemptState, LevelProps } from '../../lib/level-registry/level-registry.types';
 import { TICKET_MARKER } from './ticket.config';
 import { buildTicketPuzzle, createTicketController, normalizeReference } from './ticket.logic';
@@ -7,17 +7,20 @@ import { TicketView } from './ticket.view';
 import './ticket.styles.css';
 
 export const TicketLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, state, reporter }) => {
-  const session = useMemo(() => {
+  /** Built once per mount. The shell may hand over a new reporter or rng object on every render. */
+  const reporterRef = useRef(reporter);
+  reporterRef.current = reporter;
+  const [session] = useState(() => {
     const puzzle = buildTicketPuzzle(rng);
-    const check = reporter.createAnswerCheck(normalizeReference(puzzle.reference));
+    const check = reporterRef.current.createAnswerCheck(normalizeReference(puzzle.reference));
     const controller = createTicketController(check, {
-      attempt: (passed, source) => reporter.attempt(passed, source),
+      attempt: (passed, source) => reporterRef.current.attempt(passed, source),
       canary: source => {
-        reporter.canary(TICKET_MARKER, source);
+        reporterRef.current.canary(TICKET_MARKER, source);
       },
     });
     return { puzzle, controller };
-  }, [rng, reporter]);
+  });
   const [reference, setReference] = useState('');
   const [acknowledged, setAcknowledged] = useState(false);
   const [local, setLocal] = useState<AttemptState | null>(null);

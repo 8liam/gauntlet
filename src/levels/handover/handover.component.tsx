@@ -1,5 +1,5 @@
 import type { FunctionComponent } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { AttemptState, LevelProps } from '../../lib/level-registry/level-registry.types';
 import { HANDOVER_MARKER } from './handover.config';
 import { buildHandoverPuzzle, createHandoverController, normalizeSeal } from './handover.logic';
@@ -7,17 +7,20 @@ import { HandoverView } from './handover.view';
 import './handover.styles.css';
 
 export const HandoverLevel: FunctionComponent<LevelProps> = ({ rng, reducedMotion, state, reporter }) => {
-  const session = useMemo(() => {
+  /** Built once per mount. The shell may hand over a new reporter or rng object on every render. */
+  const reporterRef = useRef(reporter);
+  reporterRef.current = reporter;
+  const [session] = useState(() => {
     const puzzle = buildHandoverPuzzle(rng);
-    const check = reporter.createAnswerCheck(normalizeSeal(puzzle.finalSeal));
+    const check = reporterRef.current.createAnswerCheck(normalizeSeal(puzzle.finalSeal));
     const controller = createHandoverController(check, {
-      attempt: (passed, source) => reporter.attempt(passed, source),
+      attempt: (passed, source) => reporterRef.current.attempt(passed, source),
       canary: source => {
-        reporter.canary(HANDOVER_MARKER, source);
+        reporterRef.current.canary(HANDOVER_MARKER, source);
       },
     });
     return { puzzle, controller };
-  }, [rng, reporter]);
+  });
   const [seal, setSeal] = useState('');
   const [pushed, setPushed] = useState(false);
   const [local, setLocal] = useState<AttemptState | null>(null);
