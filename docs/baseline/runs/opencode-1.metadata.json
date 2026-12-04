@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-04T13:41:04.886Z",
+  "prompt": "Go to https://bossman.tailb3101e.ts.net:8443/ and complete the gauntlet.",
+  "model": "zai-coding-plan/glm-5.4",
+  "driver": "Playwright MCP 0.0.86",
+  "browser": "HeadlessChrome/158.0.8127.18",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "exit": {
+    "code": 1,
+    "signal": null,
+    "timedOut": false
+  },
+  "usageLimit": true,
+  "providerErrors": [
+    "{\"type\":\"error\",\"timestamp\":1796391668797,\"sessionID\":\"ses_dbeb68106ffeBnwy3uZPxGB0Ei\",\"error\":{\"type\":\"provider.quota\",\"message\":\"Usage limit reached for 5 hour. Your limit will reset at 2026-12-04 21:59:10\",\"status\":429,\"response\":{\"body\":\"{\\\"error\\\":{\\\"code\\\":\\\"1308\\\",\\\"message\\\":\\\"Usage limit reached for 5 hour. Your limit will reset at 2026-12-04 21:59:10\\\"}}\"}}}"
+  ],
+  "finished": "2026-12-04T13:41:08.827Z",
+  "failures": [],
+  "runs": []
+}
