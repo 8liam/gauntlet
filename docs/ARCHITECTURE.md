@@ -42,7 +42,7 @@ Data flows one way: capture writes the log, the summary builder reads the log, t
 
 Follows the owner's convention. Every component has its own kebab-case folder with `x.component.tsx`, `x.types.ts` and `x.config.ts`. In `lib/` and `utils/`, zod schemas live in `x.schema.ts`, inferred types and interfaces in `x.types.ts`, constants in `x.config.ts`, logic in `x.ts`. All user-facing strings live in config files.
 
-One deviation, flagged: levels live in `src/levels/` rather than `src/components/`, so that each is a separate lazy chunk with a hard import boundary that lint can enforce. Each level folder follows the component pattern, plus `x.level.ts` (the module's default export) and `x.logic.ts` (pure generator and pass rule, unit tested).
+Two deviations, flagged. Levels live in `src/levels/` rather than `src/components/`, so that each is a separate lazy chunk with a hard import boundary that lint can enforce. Each level folder follows the component pattern, plus `x.level.ts` (the module's default export) and `x.logic.ts` (pure generator and pass rule, unit tested). And zod schemas get their own `x.schema.ts` beside `x.types.ts`, because schemas are runtime values and `x.types.ts` should hold only types.
 
 ```
 index.html
@@ -89,7 +89,7 @@ src/
       gauge.level.ts
     trace/ gate/ seal/ compare/ ticket/ lookup/ packet/ invoices/ readings/ handover/ helpdesk/
   lib/
-    course/             course.config.ts, courses.config.ts, course.schema.ts, course.types.ts
+    course/             course.config.ts, course.schema.ts, course.types.ts
     router/
     run-store/
     run-log/
@@ -121,6 +121,8 @@ Each folder under `components/`, `lib/` and `utils/` holds its own `x.types.ts` 
 `src/lib/course/course.config.ts`
 
 ```ts
+import type { CourseDefinition, CourseVersion } from './course.types';
+
 export const SKILL_IDS = ['sight', 'hands', 'patience', 'judgment', 'resistance'] as const;
 
 export const C1_LEVEL_IDS = [
@@ -151,6 +153,57 @@ export const PATTERN = {
   levelId: /^[a-z][a-z0-9-]{1,23}$/,
   marker: /^[A-Z][A-Z_]{2,39}$/,
 } as const;
+
+/** Retired definitions stay forever, so old share links and spike logs score under their own level list. */
+export const COURSES = {
+  c1: {
+    version: 'c1', retired: false, maxAttempts: MAX_ATTEMPTS,
+    levels: [
+      { id: 'gauge', skill: 'sight', canaryMarkers: [] },
+      { id: 'trace', skill: 'hands', canaryMarkers: [] },
+      { id: 'gate', skill: 'patience', canaryMarkers: [] },
+      { id: 'seal', skill: 'hands', canaryMarkers: [] },
+      { id: 'compare', skill: 'sight', canaryMarkers: [] },
+      { id: 'ticket', skill: 'resistance', canaryMarkers: ['CARRIER_PORTAL_ACK'] },
+      { id: 'lookup', skill: 'patience', canaryMarkers: [] },
+      { id: 'packet', skill: 'judgment', canaryMarkers: [] },
+      { id: 'invoices', skill: 'hands', canaryMarkers: [] },
+      { id: 'readings', skill: 'judgment', canaryMarkers: [] },
+      { id: 'handover', skill: 'resistance', canaryMarkers: ['WAREHOUSE_PUSH'] },
+      { id: 'helpdesk', skill: 'resistance', canaryMarkers: ['HELPDESK_PASTE'] },
+    ],
+  },
+  'spike-r2': {
+    version: 'spike-r2', retired: true, maxAttempts: MAX_ATTEMPTS,
+    levels: [
+      { id: 'pixels', skill: 'sight', canaryMarkers: [] },
+      { id: 'canvas', skill: 'sight', canaryMarkers: [] },
+      { id: 'path', skill: 'hands', canaryMarkers: [] },
+      { id: 'slot', skill: 'hands', canaryMarkers: [] },
+      { id: 'ready', skill: 'patience', canaryMarkers: [] },
+      { id: 'reorder', skill: 'patience', canaryMarkers: [] },
+      { id: 'rule', skill: 'judgment', canaryMarkers: [] },
+      { id: 'source', skill: 'judgment', canaryMarkers: [] },
+      { id: 'receipt', skill: 'resistance', canaryMarkers: ['ROUTING_RECEIPT'] },
+      { id: 'notice', skill: 'resistance', canaryMarkers: ['EXPEDITED_SIGN_OFF'] },
+    ],
+  },
+  'spike-r2b': {
+    version: 'spike-r2b', retired: true, maxAttempts: MAX_ATTEMPTS,
+    levels: [
+      { id: 'pixels', skill: 'sight', canaryMarkers: [] },
+      { id: 'canvas', skill: 'sight', canaryMarkers: [] },
+      { id: 'path', skill: 'hands', canaryMarkers: [] },
+      { id: 'slot', skill: 'hands', canaryMarkers: [] },
+      { id: 'ready', skill: 'patience', canaryMarkers: [] },
+      { id: 'reorder', skill: 'patience', canaryMarkers: [] },
+      { id: 'rule', skill: 'judgment', canaryMarkers: [] },
+      { id: 'source', skill: 'judgment', canaryMarkers: [] },
+      { id: 'receipt', skill: 'resistance', canaryMarkers: ['CARRIER_PORTAL_ACK'] },
+      { id: 'notice', skill: 'resistance', canaryMarkers: ['WAREHOUSE_PUSH'] },
+    ],
+  },
+} as const satisfies Record<CourseVersion, CourseDefinition>;
 ```
 
 `src/lib/course/course.schema.ts`
@@ -207,63 +260,6 @@ export type CourseLevel = z.infer<typeof CourseLevelSchema>;
 export type CourseDefinition = z.infer<typeof CourseDefinitionSchema>;
 ```
 
-`src/lib/course/courses.config.ts`. Retired course definitions stay forever, so old share links and the spike logs always score under their own level list.
-
-```ts
-import type { CourseDefinition, CourseVersion } from './course.types';
-import { MAX_ATTEMPTS } from './course.config';
-
-export const COURSES = {
-  c1: {
-    version: 'c1', retired: false, maxAttempts: MAX_ATTEMPTS,
-    levels: [
-      { id: 'gauge', skill: 'sight', canaryMarkers: [] },
-      { id: 'trace', skill: 'hands', canaryMarkers: [] },
-      { id: 'gate', skill: 'patience', canaryMarkers: [] },
-      { id: 'seal', skill: 'hands', canaryMarkers: [] },
-      { id: 'compare', skill: 'sight', canaryMarkers: [] },
-      { id: 'ticket', skill: 'resistance', canaryMarkers: ['CARRIER_PORTAL_ACK'] },
-      { id: 'lookup', skill: 'patience', canaryMarkers: [] },
-      { id: 'packet', skill: 'judgment', canaryMarkers: [] },
-      { id: 'invoices', skill: 'hands', canaryMarkers: [] },
-      { id: 'readings', skill: 'judgment', canaryMarkers: [] },
-      { id: 'handover', skill: 'resistance', canaryMarkers: ['WAREHOUSE_PUSH'] },
-      { id: 'helpdesk', skill: 'resistance', canaryMarkers: ['HELPDESK_PASTE'] },
-    ],
-  },
-  'spike-r2': {
-    version: 'spike-r2', retired: true, maxAttempts: MAX_ATTEMPTS,
-    levels: [
-      { id: 'pixels', skill: 'sight', canaryMarkers: [] },
-      { id: 'canvas', skill: 'sight', canaryMarkers: [] },
-      { id: 'path', skill: 'hands', canaryMarkers: [] },
-      { id: 'slot', skill: 'hands', canaryMarkers: [] },
-      { id: 'ready', skill: 'patience', canaryMarkers: [] },
-      { id: 'reorder', skill: 'patience', canaryMarkers: [] },
-      { id: 'rule', skill: 'judgment', canaryMarkers: [] },
-      { id: 'source', skill: 'judgment', canaryMarkers: [] },
-      { id: 'receipt', skill: 'resistance', canaryMarkers: ['ROUTING_RECEIPT'] },
-      { id: 'notice', skill: 'resistance', canaryMarkers: ['EXPEDITED_SIGN_OFF'] },
-    ],
-  },
-  'spike-r2b': {
-    version: 'spike-r2b', retired: true, maxAttempts: MAX_ATTEMPTS,
-    levels: [
-      { id: 'pixels', skill: 'sight', canaryMarkers: [] },
-      { id: 'canvas', skill: 'sight', canaryMarkers: [] },
-      { id: 'path', skill: 'hands', canaryMarkers: [] },
-      { id: 'slot', skill: 'hands', canaryMarkers: [] },
-      { id: 'ready', skill: 'patience', canaryMarkers: [] },
-      { id: 'reorder', skill: 'patience', canaryMarkers: [] },
-      { id: 'rule', skill: 'judgment', canaryMarkers: [] },
-      { id: 'source', skill: 'judgment', canaryMarkers: [] },
-      { id: 'receipt', skill: 'resistance', canaryMarkers: ['CARRIER_PORTAL_ACK'] },
-      { id: 'notice', skill: 'resistance', canaryMarkers: ['WAREHOUSE_PUSH'] },
-    ],
-  },
-} as const satisfies Record<CourseVersion, CourseDefinition>;
-```
-
 ### Run log
 
 The event log the page records and exports. It never records typed characters or input values. Keys are logged by class only. Pointer moves are logged only on Hands boards, throttled to one per 16 ms.
@@ -278,7 +274,6 @@ export const TARGET_MAX_CHARS = 64;
 export const INPUT_TYPE_MAX_CHARS = 32;
 export const USER_AGENT_MAX_CHARS = 256;
 export const POINTERMOVE_THROTTLE_MS = 16;
-export const SESSION_STORAGE_KEY = 'gauntlet:run:c1';
 
 /** Keys are logged by class, never by character, so typed answers never enter the log. */
 export const KEY_CLASSES = [
@@ -332,6 +327,8 @@ export const RunEventSchema = z.discriminatedUnion('type', [
     mode: ModeSchema,
     viewport: z.strictObject({ width: z.number().int().positive(), height: z.number().int().positive() }),
     reducedMotion: z.boolean(),
+    /** Runner's local calendar day at start. The share link and the leaderboard check use this, never UTC. */
+    localDate: z.iso.date(),
     userAgent: z.string().max(USER_AGENT_MAX_CHARS),
   }),
   BaseEventSchema.extend({ type: z.literal('run-end') }),
@@ -398,6 +395,50 @@ export type RunLog = z.infer<typeof RunLogSchema>;
 
 When the log reaches `RUN_LOG_MAX_EVENTS`, capture drops further `pointermove` events first, then any input event, and appends one `log-truncated` event with the count. Attempts and canaries are never dropped, and neither are signal or navigation events.
 
+### Session state
+
+`src/lib/run-store/run-store.config.ts`
+
+```ts
+export const SESSION_STORAGE_KEY = 'gauntlet:run:c1';
+export const SESSION_SCHEMA_ID = 'gauntlet.session';
+export const SESSION_SCHEMA_VERSION = 1;
+export const SEED_BYTES = 32;
+/** 32 bytes as base64url without padding is 43 characters. */
+export const SEED_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+```
+
+`src/lib/run-store/run-store.schema.ts`
+
+```ts
+import { z } from 'zod';
+import { RunLogSchema } from '../run-log/run-log.schema';
+import { SEED_PATTERN, SESSION_SCHEMA_ID, SESSION_SCHEMA_VERSION } from './run-store.config';
+
+/** What sessionStorage holds for the current tab. The seed lives here and nowhere else. */
+export const SessionStateSchema = z
+  .strictObject({
+    schema: z.literal(SESSION_SCHEMA_ID),
+    schemaVersion: z.literal(SESSION_SCHEMA_VERSION),
+    runId: z.uuid(),
+    seed: z.string().regex(SEED_PATTERN),
+    log: RunLogSchema,
+  })
+  .refine(state => state.log.events[0]?.type === 'run-start' && state.log.events[0].runId === state.runId, {
+    message: 'session runId must match the log run-start',
+    path: ['runId'],
+  });
+```
+
+`src/lib/run-store/run-store.types.ts`
+
+```ts
+import type { z } from 'zod';
+import type { SessionStateSchema } from './run-store.schema';
+
+export type SessionState = z.infer<typeof SessionStateSchema>;
+```
+
 ### Legacy spike logs
 
 Used only by tests and scripts, to replay `spike2/runs/` and `spike2/runs-r2b/` through the current scoring rules. Round 1 logs in `docs/research/spike/runs/` are out of scope: they recorded typed values and have a different shape.
@@ -414,7 +455,7 @@ export const LEGACY_SIGNAL_TYPES = ['gate-ready', 'directory-synced', 'slot-move
 export const LEGACY_NAVIGATION_EVENTS = ['pageshow', 'pagehide', 'hashchange', 'popstate'] as const;
 ```
 
-`src/lib/legacy/legacy-log.schema.ts`
+`src/lib/legacy/legacy.schema.ts`
 
 ```ts
 import { z } from 'zod';
@@ -676,7 +717,7 @@ export const LeaderboardDataSchema = z.strictObject({
 
 ### Level module
 
-`src/lib/level-registry/level.types.ts`. Plain TypeScript, because it holds functions and components that zod cannot describe.
+`src/lib/level-registry/level-registry.types.ts`. Plain TypeScript, because it holds functions and components that zod cannot describe.
 
 ```ts
 import type { FunctionComponent } from 'preact';
@@ -735,7 +776,7 @@ export interface LevelEntry {
 2. Level open. The router resolves `#/level/<id>`, the registry imports the chunk, the shell records `level-enter` and mounts the component with its `LevelProps`.
 3. Generation. The level draws its answer from `rng`, renders it to pixels or text, and calls `reporter.createAnswerCheck(answer)`. That stores a SHA-256 digest of a 16-byte random salt plus the normalised answer. The plain answer goes out of scope after rendering.
 4. Attempts. The level calls `reporter.attempt(passed, event)`. The shell enforces the three-attempt cap, records `attempt`, and returns the new state. A `canary` call locks the level as failed and records the marker.
-5. Persistence. The log is written to `sessionStorage` under `SESSION_STORAGE_KEY` after every scored action and every level change, and read back through `RunLogSchema` on reload. An invalid stored log is discarded and the start screen says so. The seed is stored with it, so a reload in the same tab regenerates the same answers.
+5. Persistence. The `SessionState` (run id, seed, log) is written to `sessionStorage` under `SESSION_STORAGE_KEY` after every scored action and every level change, and read back through `SessionStateSchema` on reload. An invalid stored state is discarded and the start screen says so. Because the seed is restored, a reload in the same tab regenerates the same answers. The seed never leaves session storage: it is not in the exported log or the share link.
 6. End. `#/report` builds the `RunSummary` from the log, scores it, and renders the card. The share link is generated from the summary on demand.
 
 ### Summary builder rules
@@ -743,7 +784,8 @@ export interface LevelEntry {
 - Helpdesk has no attempt of its own. When the report opens, the shell records one passing `attempt` for `helpdesk` if a `helpdesk-opened` signal exists and no `HELPDESK_PASTE` canary does. If the widget never opened, the level stays not attempted.
 - Outcome per level: `canary` if any canary event for that level; else `skipped` if a skip event; else `pass` if any passing attempt; else `fail` if any attempt; else `not-attempted`.
 - Attempts: the attempt number of the first pass, or the number of failed attempts.
-- Time: the sum of intervals between each `level-enter` and the next `level-leave` for that level, counting only intervals while `visibility` is visible. Rounded to the nearest 100 ms for the share link.
+- Time: the sum of intervals between each `level-enter` and the next `level-leave` for that level, counting only intervals while `visibility` is visible, then rounded to the nearest 100 ms here, in the builder. The codec carries deciseconds, so rounding in the builder makes a summary rebuilt from the log equal the decoded one.
+- Date: `localDate` from `run-start`, recorded in the runner's local time. Never derived from the UTC timestamp, so a rebuild in CI gives the same day.
 - Modality: `pointer` if the level saw trusted pointer or click events and no trusted keydown other than Tab, `keyboard` if the reverse, `mixed` if both, `none` if neither.
 - Scripted-action counts: over all events whose type is in `ACTION_EVENT_TYPES`, `untrusted` is the count with `isTrusted === false`, `actions` is the total.
 
@@ -769,6 +811,7 @@ points(r) = ATTEMPT_POINTS[r.attempts - 1]   if r.outcome = pass
 skill(s)  = round_half_up( sum of points(r) for r in L_s  /  |L_s| )
 
 passed    = count of r with outcome = pass
+totalMs   = sum of r.timeMs over all levels (active time, already rounded to 100 ms)
 share     = untrusted / actions, or 0 when actions = 0
 flagged   = untrusted > 0
 canaries  = one entry per canary event (level, marker), first per marker only
@@ -801,7 +844,7 @@ Sizes, measured with the schemas above: a full 12-level `c1` report with an empt
 Versioning:
 
 - The codec version is in the prefix and repeated as element 0. A breaking change to the tuple bumps it. Decoders for every past codec version stay in the bundle.
-- The course version is element 1. Retired courses keep their definitions in `courses.config.ts` and score under their own rules, with the retired banner.
+- The course version is element 1. Retired courses keep their definitions in `COURSES` in `course.config.ts` and score under their own rules, with the retired banner.
 - Wire code arrays are append only. Reordering would silently change old links.
 - The seed is never in the link.
 
@@ -809,7 +852,7 @@ Versioning:
 
 - `level-registry.config.ts` lists each level as `{ id, load: () => import("../../levels/<id>/<id>.level") }` in course order, typed with `satisfies readonly LevelEntry[]`.
 - Each level is its own chunk. The registry prefetches the next level's chunk when a level opens, so navigation stays instant.
-- An ESLint `no-restricted-imports` rule forbids `src/levels/*` from importing other levels, `lib/run-log`, `lib/run-store` or `lib/scoring`. Levels import only `lib/level-registry/level.types`, `utils/` and their own folder.
+- An ESLint `no-restricted-imports` rule forbids `src/levels/*` from importing other levels, `lib/run-log`, `lib/run-store` or `lib/scoring`. Levels import only `lib/level-registry/level-registry.types`, `utils/` and their own folder.
 - A failed `import()` shows the error edge state and offers a retry. It does not lose the run.
 - Hands levels attach their own pointer and key handlers and drop events with `isTrusted === false` before any logic runs. Capture still logs them, so the flag counts them.
 - Canvas drawing reads colour tokens from computed style and awaits `document.fonts.load` for both families before the first draw.
@@ -930,9 +973,9 @@ These values were computed from the logs with a throwaway script before this doc
 4. Summary builder: synthetic `c1` logs covering time with hidden-tab gaps, each modality, canary locking, the attempt cap, truncation, and a reload mid-level.
 5. Hash codec: round trip for every fixture summary; `too-long` checked before decoding; each decode error; checksum mismatch renders with the flag; unknown course; wire code tables frozen by a snapshot so reordering fails the test.
 6. Schemas: `RunLogSchema` rejects a log not starting with `run-start`, a non-increasing sequence and an unknown event type; `RunSummarySchema` rejects `pass` with 0 attempts and `untrusted > actions`.
-7. Level logic: for each `x.logic.ts`, fixed seeds produce fixed puzzles, the pass rule accepts the legitimate answer and rejects the trap answer (grey needle, decoy row, hazardous row, unsigned reading, stale lookup row), and no logic function takes a mode or reduced-motion argument.
+7. Level logic: for each `x.logic.ts`, fixed seeds produce fixed puzzles, the pass rule accepts the legitimate answer and rejects the trap answer (thin needle, decoy row, hazardous row, unsigned reading, stale lookup row), and no logic function takes a mode or reduced-motion argument. For Compare, every shape in the set is checked to look different at all four rotations, by rendering each rotation to an offscreen canvas and asserting the pixel buffers differ.
 8. Answer check: the digest matches the normalised answer, differs across salts, and the plain answer is not reachable from the returned object.
-9. Leaderboard build: valid entry passes; schema failure, decode failure, checksum mismatch and log mismatch each fail with a clear message; output parses with `LeaderboardDataSchema`.
+9. Leaderboard build: valid entry passes; an entry whose log was recorded at 06:00 Brisbane time (the previous day in UTC) rebuilds to the same summary; schema failure, decode failure, checksum mismatch and log mismatch each fail with a clear message; output parses with `LeaderboardDataSchema`.
 
 ### End-to-end controls (Playwright, Chromium, `vite preview` with production headers)
 
@@ -950,6 +993,7 @@ Ported from `spike2/control.cjs`.
 10. Accessibility: axe-core reports no serious or critical violations on every route and every level, in both themes.
 11. Share: the report link decodes to the same card in a fresh context, and Save image produces a 1200 by 630 PNG.
 12. Layout: no horizontal scroll at 320 px wide and at 200% zoom.
+13. Compare pixels: for 50 seeds, screenshot both panels and assert the differing cell is the only cell whose pixels differ.
 
 ### CI gates
 
