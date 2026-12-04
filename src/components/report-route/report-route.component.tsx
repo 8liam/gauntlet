@@ -9,6 +9,7 @@ import { EdgeState } from '../edge-state/edge-state.component';
 import { ReportCard } from '../report-card/report-card.component';
 import { REPORT_ROUTE } from './report-route.config';
 import type { ReportRouteProps } from './report-route.types';
+import './report-route.css';
 
 function linkBase(): string {
   return window.location.href.split(REPORT_ROUTE.hashSeparator)[0] ?? '';
@@ -32,13 +33,35 @@ const LiveReport: FunctionComponent<Omit<ReportRouteProps, 'source'>> = ({ contr
   const snapshot = useShellSnapshot(controller);
   const [scored, setScored] = useState<ScoredRun | null>(null);
 
-  // Opening the report ends the run. finishRun does that once, then only rebuilds the summary.
+  // A finished or complete run is scored once here. An unfinished run waits for the runner to end it early.
   useEffect(() => {
     setScored(controller.finishRun(REPORT_ROUTE.noLabel));
   }, [controller]);
 
-  if (snapshot.phase === 'none' || scored === null) {
+  if (snapshot.phase === 'none') {
     return <EdgeState routeHeading message={REPORT_ROUTE.noRun} action={startAction(onNavigate)} />;
+  }
+  if (scored === null) {
+    if (controller.canFinish()) return null;
+    const target = controller.resumeTarget();
+    return (
+      <div class="report-route__unfinished">
+        <EdgeState
+          routeHeading
+          message={REPORT_ROUTE.unfinished.replace(REPORT_ROUTE.countToken, String(controller.remainingLevels()))}
+          action={{
+            label: REPORT_ROUTE.backLabel,
+            onClick: () => { onNavigate(target === null ? { name: 'start' } : { name: 'level', levelId: target }); },
+          }}
+        />
+        <button
+          type="button" class="button button--secondary"
+          onClick={() => { setScored(controller.endRunEarly(REPORT_ROUTE.noLabel)); }}
+        >
+          {REPORT_ROUTE.endEarlyLabel}
+        </button>
+      </div>
+    );
   }
   return (
     <ReportCard

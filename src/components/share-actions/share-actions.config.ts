@@ -37,6 +37,7 @@ export const SHARE_ACTIONS = {
 export const SHARE_SUMMARY = {
   heading: 'Gauntlet report, course {course}, {mode}, {date}',
   label: 'Run: {label}',
+  incomplete: 'Incomplete run: it ended before every level had a result.',
   skillSeparator: ', ',
   passed: 'Passed {passed} of {total}. Total time {time}.',
   canariesNone: 'Canaries: none fired.',

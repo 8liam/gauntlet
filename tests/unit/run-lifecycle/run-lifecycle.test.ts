@@ -150,7 +150,7 @@ describe('logs the real shell writes', () => {
     shell.controller.syncLevel('trace');
     shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
     shell.controller.createReporter('trace').attempt(true, trustedSource());
-    shell.controller.finishRun('');
+    shell.controller.endRunEarly('');
     check();
   });
 
@@ -164,7 +164,7 @@ describe('logs the real shell writes', () => {
     helpdesk.signal('helpdesk-closed');
     shell.controller.syncLevel('invoices');
     helpdesk.canary('HELPDESK_PASTE', trustedSource());
-    shell.controller.finishRun('');
+    shell.controller.endRunEarly('');
     check();
   });
 
@@ -178,7 +178,7 @@ describe('logs the real shell writes', () => {
     reloaded.controller.boot();
     reloaded.controller.syncLevel('ticket');
     reloaded.controller.createReporter('ticket');
-    reloaded.controller.finishRun('');
+    reloaded.controller.endRunEarly('');
     check(reloaded);
   });
 });

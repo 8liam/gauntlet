@@ -27,6 +27,7 @@ it('saves a log whose action count equals the card and has nothing after run-end
   render(<AppShell controller={controller} />);
   fireEvent.click(button(START_SCREEN.startLabel));
   await act(() => { window.location.hash = formatRoute({ name: 'report' }); });
+  fireEvent.click(await screen.findByRole('button', { name: REPORT_ROUTE.endEarlyLabel }));
   await screen.findByRole('button', { name: REPORT_ROUTE.saveLogLabel });
   const scored = controller.finishRun('');
   expect(scored).not.toBeNull();

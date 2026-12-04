@@ -21,6 +21,11 @@ export const SCORING_PAGE = {
       pointsLast: ' and ',
       meanDigits: 1,
     },
+    incomplete: {
+      heading: 'Incomplete runs',
+      body:
+        'A run is complete when every level with a task has a result: a pass, three failed attempts, a canary or a skip. An agent run can only open the next level in order. Ending early is a separate action, called End run early. Levels without a result then score 0, and the report, the share link and the leaderboard row all show the run as incomplete.',
+    },
     overall: {
       heading: 'No overall score',
       body:

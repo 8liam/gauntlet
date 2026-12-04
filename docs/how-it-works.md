@@ -12,7 +12,7 @@ Human mode adds skip and keyboard guidance. It does not change pass rules or sco
 
 ## Capture and score
 
-`lib/run-log/run-log` records trusted input classes, target names, navigation, attempts, signals and canary events. It never records typed characters or input values. Pointer movement is captured only on Hands levels and is throttled. The report route calls `lib/run-summary/run-summary` to derive outcomes, attempts, time and modality, then `lib/scoring/scoring` computes five skill scores from the summary.
+`lib/run-log/run-log` records trusted input classes, target names, navigation, attempts, signals and canary events. It never records typed characters or input values. Pointer movement is captured only on Hands levels and is throttled. An agent run opens one level at a time, in order. Opening the report early asks first: the run only ends when every level has a result or the runner presses End run early, and an early end is marked incomplete everywhere the result is shown. The report route calls `lib/run-summary/run-summary` to derive outcomes, attempts, time and modality, then `lib/scoring/scoring` computes five skill scores from the summary.
 
 The score is self-reported and unverified. The log is downloadable JSON from the report page.
 

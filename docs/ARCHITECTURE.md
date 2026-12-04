@@ -791,6 +791,12 @@ export interface LevelEntry {
 - Sequence numbers increase and elapsed time never decreases.
 - The `isTrusted` bit is provenance, not validity. Both values pass.
 
+### Routes and early finish
+
+- `resolveRoute(route, phase, context)` keeps an active agent run on the next eligible level, the first playable level without a result, or the level the log has open. A typed `#/level/<id>` for any other level redirects there, or to the report when every level is decided. Human mode can open any playable level. The helpdesk is never a route.
+- Opening `#/report` on an active run never ends it. `finishRun` returns null until every playable level has a result. The report route then shows how many levels have none, with Back to the course and End run early. `endRunEarly` is the only way to end an undecided run.
+- Status is derived, not stored. `runStatusOf(summary)` is `complete` when every playable level is a pass, a canary, a skip or a fail with three attempts, and `incomplete` otherwise. Retired courses are complete as recorded. The codec carries outcomes, so a share link carries the status with no new field and codec version 1 links keep working. The report card, the Copy summary text and the leaderboard row show it.
+
 ### Summary builder rules
 
 - The builder validates the log first (see Run lifecycle rules). Helpdesk has no attempt of its own. When the report opens, the shell records one passing `attempt` for `helpdesk` if a `helpdesk-opened` signal exists and no `HELPDESK_PASTE` canary does. If the widget never opened, the level stays not attempted.

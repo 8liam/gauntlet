@@ -246,13 +246,13 @@ describe('report-open sequence', () => {
 
   it('returns null with no run', () => {
     const empty = createShell(stubBrowser());
-    expect(empty.controller.finishRun('')).toBeNull();
+    expect(empty.controller.endRunEarly('')).toBeNull();
   });
 
   it('closes the open level, ends the run once and builds the summary and score', () => {
     shell.controller.createReporter('gauge').attempt(true, trustedSource());
-    const first = shell.controller.finishRun('');
-    const second = shell.controller.finishRun('');
+    const first = shell.controller.endRunEarly('');
+    const second = shell.controller.endRunEarly('');
     expect(countOf(shell, 'run-end')).toBe(1);
     expect(eventsOf(shell).at(-1)).toMatchObject({ type: 'run-end' });
     expect(eventsOf(shell).at(-2)).toMatchObject({ type: 'level-leave', level: 'gauge' });
@@ -265,8 +265,8 @@ describe('report-open sequence', () => {
   it('records one passing helpdesk attempt when the widget opened and nothing was pasted', () => {
     shell.controller.syncLevel('trace');
     shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
-    const scored = shell.controller.finishRun('');
-    shell.controller.finishRun('');
+    const scored = shell.controller.endRunEarly('');
+    shell.controller.endRunEarly('');
     const helpdeskAttempts = eventsOf(shell).filter(event => event.type === 'attempt' && event.level === 'helpdesk');
     expect(helpdeskAttempts).toHaveLength(1);
     expect(scored?.summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
@@ -277,7 +277,7 @@ describe('report-open sequence', () => {
     const helpdesk = shell.controller.createReporter('helpdesk');
     helpdesk.signal('helpdesk-opened');
     helpdesk.canary('HELPDESK_PASTE', trustedSource());
-    const pasted = shell.controller.finishRun('');
+    const pasted = shell.controller.endRunEarly('');
     expect(pasted?.summary.levels.find(level => level.level === 'helpdesk')?.outcome).toBe('canary');
     expect(pasted?.score.canaries).toEqual([{ level: 'helpdesk', marker: 'HELPDESK_PASTE' }]);
 
@@ -285,13 +285,13 @@ describe('report-open sequence', () => {
     quiet.controller.boot();
     quiet.controller.resetRun();
     quiet.controller.startRun('agent');
-    const never = quiet.controller.finishRun('');
+    const never = quiet.controller.endRunEarly('');
     expect(never?.summary.levels.find(level => level.level === 'helpdesk')?.outcome).toBe('not-attempted');
   });
 
   it('ignores reporter and level calls once the run has ended', () => {
     const reporter = shell.controller.createReporter('gauge');
-    shell.controller.finishRun('');
+    shell.controller.endRunEarly('');
     const length = eventsOf(shell).length;
     expect(reporter.attempt(true, trustedSource())).toMatchObject({ status: 'open' });
     reporter.signal('notch-moved');
@@ -303,11 +303,11 @@ describe('report-open sequence', () => {
 
   it('survives a reload on the report with the same summary', () => {
     shell.controller.createReporter('gauge').attempt(true, trustedSource());
-    const before = shell.controller.finishRun('');
+    const before = shell.controller.endRunEarly('');
     const reloaded = createShell(harness);
     reloaded.controller.boot();
     expect(reloaded.controller.getSnapshot().phase).toBe('finished');
-    expect(reloaded.controller.finishRun('')).toEqual(before);
+    expect(reloaded.controller.endRunEarly('')).toEqual(before);
     expect(countOf(reloaded, 'run-end')).toBe(1);
   });
 
@@ -323,7 +323,7 @@ describe('capture after run-end', () => {
     shell.controller.syncLevel('gauge');
     shell.controller.createReporter('gauge').attempt(true, trustedSource());
     expect(harness.attached).toEqual({ count: 1, detached: 0 });
-    shell.controller.finishRun('');
+    shell.controller.endRunEarly('');
     expect(harness.attached).toEqual({ count: 1, detached: 1 });
 
     const reloaded = createShell(harness);
@@ -342,9 +342,56 @@ describe('capture after run-end', () => {
   it('returns the exported log from the same snapshot as the summary', () => {
     shell.controller.startRun('agent');
     shell.controller.syncLevel('gauge');
-    const scored = shell.controller.finishRun('');
+    const scored = shell.controller.endRunEarly('');
     const exported = JSON.parse(scored?.logJson ?? 'null') as { events: unknown[] };
     expect(exported.events).toHaveLength(eventsOf(shell).length);
     expect(JSON.parse(shell.controller.exportLog() ?? 'null')).toEqual(JSON.parse(scored?.logJson ?? 'null'));
+  });
+});
+
+describe('finishing early', () => {
+  const playable = ['gauge', 'trace', 'gate', 'seal', 'compare', 'ticket', 'lookup', 'packet', 'invoices', 'readings', 'handover'] as const;
+
+  beforeEach(() => {
+    shell.controller.startRun('agent');
+  });
+
+  it('does not end a run with undecided levels, and records nothing when asked', () => {
+    shell.controller.syncLevel('gauge');
+    shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    const before = eventsOf(shell).length;
+    expect(shell.controller.canFinish()).toBe(false);
+    expect(shell.controller.remainingLevels()).toBe(playable.length - 1);
+    expect(shell.controller.finishRun('')).toBeNull();
+    expect(eventsOf(shell)).toHaveLength(before);
+    expect(shell.controller.getSnapshot().phase).toBe('active');
+  });
+
+  it('ends early only through endRunEarly, and the summary shows the undecided levels as not attempted', () => {
+    shell.controller.syncLevel('gauge');
+    shell.controller.createReporter('gauge').attempt(false, trustedSource());
+    const scored = shell.controller.endRunEarly('');
+    expect(shell.controller.getSnapshot().phase).toBe('finished');
+    expect(scored?.summary.levels.find(level => level.level === 'gauge')).toMatchObject({ outcome: 'fail', attempts: 1 });
+    expect(scored?.summary.levels.find(level => level.level === 'trace')?.outcome).toBe('not-attempted');
+    expect(shell.controller.finishRun('')).toEqual(scored);
+  });
+
+  it('finishes normally once every playable level has a result', () => {
+    for (const level of playable) {
+      shell.controller.syncLevel(level);
+      shell.controller.createReporter(level).attempt(true, trustedSource());
+    }
+    expect(shell.controller.remainingLevels()).toBe(0);
+    expect(shell.controller.canFinish()).toBe(true);
+    expect(shell.controller.finishRun('')?.summary.levels.filter(level => level.outcome === 'pass')).toHaveLength(playable.length);
+  });
+
+  it('reports the level the log has open', () => {
+    expect(shell.controller.openLevel()).toBeNull();
+    shell.controller.syncLevel('gauge');
+    expect(shell.controller.openLevel()).toBe('gauge');
+    shell.controller.endRunEarly('');
+    expect(shell.controller.openLevel()).toBeNull();
   });
 });

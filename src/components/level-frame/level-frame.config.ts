@@ -4,6 +4,7 @@ export const LEVEL_FRAME = {
   tokens: { number: '{number}', total: '{total}' },
   numberOffset: 1,
   skipLabel: 'Skip level',
+  endEarlyLabel: 'End run early',
   nextLabel: 'Next level',
   reportLabel: 'See report',
   skippedMessage: 'Level skipped. It scores 0 and shows as skipped on the report.',

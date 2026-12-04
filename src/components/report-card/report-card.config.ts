@@ -1,10 +1,13 @@
 import type { Mode } from '../../lib/course/course.types';
+import type { RunStatus } from '../../lib/run-summary/run-summary.status.types';
 
 export const REPORT_CARD = {
   title: 'Gauntlet report',
   eyebrow: 'Measurement record',
   modeLabels: { agent: 'Agent', human: 'Human' } satisfies Record<Mode, string>,
-  meta: { course: 'Course', mode: 'Mode', date: 'Date', retired: 'retired' },
+  meta: { course: 'Course', mode: 'Mode', date: 'Date', retired: 'retired', status: 'Run' },
+  statusLabels: { complete: 'Complete', incomplete: 'Incomplete' } satisfies Record<RunStatus, string>,
+  incompleteBanner: 'Incomplete run. It ended before every level had a result. Levels without one score 0.',
   runName: {
     label: 'Run name',
     hint: 'Optional, up to {max} characters. It goes into the share link.',

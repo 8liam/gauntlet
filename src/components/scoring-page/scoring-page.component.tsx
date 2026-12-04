@@ -73,6 +73,11 @@ export const ScoringPage: FunctionComponent<ScoringPageProps> = () => {
       </section>
 
       <section class={classes.section}>
+        <h2 class={classes.heading}>{sections.incomplete.heading}</h2>
+        <p>{sections.incomplete.body}</p>
+      </section>
+
+      <section class={classes.section}>
         <h2 class={classes.heading}>{sections.overall.heading}</h2>
         <p>{sections.overall.body}</p>
       </section>

@@ -63,8 +63,19 @@ export interface ShellController {
   readonly tickStatus: (level: LevelId) => TickStatus;
   /** First playable level that is not decided yet, or null when every level is decided. */
   readonly resumeTarget: () => LevelId | null;
-  /** Runs the report-open sequence once, then builds the summary and score. Null with no run. */
+  /** Playable levels that have no result yet. */
+  readonly remainingLevels: () => number;
+  /** True when the run is over or every playable level has its result, so the report may open. */
+  readonly canFinish: () => boolean;
+  /** The level the log has open, or null. A finished level's pass screen stays reachable while it is open. */
+  readonly openLevel: () => LevelId | null;
+  /**
+   * Runs the report-open sequence once, then builds the summary and score. Null with no run, and null while levels
+   * are still undecided: the run does not end until the course is done or the runner ends it early.
+   */
   readonly finishRun: (label: string) => ScoredRun | null;
+  /** Ends the run now. Undecided levels score 0 and the report shows the run as incomplete. */
+  readonly endRunEarly: (label: string) => ScoredRun | null;
   readonly exportLog: () => string | null;
 }
 

@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { SKILL_IDS } from '../../lib/course/course.config';
 import { SKILL_LABELS } from '../../lib/course/course.copy.config';
+import { runStatusOf } from '../../lib/run-summary/run-summary.status';
 import { ROUTE_HEADING_ATTRIBUTE } from '../../lib/shell/shell.dom.config';
 import { EdgeState } from '../edge-state/edge-state.component';
 import { LEADERBOARD_PAGE as P } from './leaderboard-page.config';
@@ -75,6 +76,7 @@ export const LeaderboardPage: FunctionComponent<LeaderboardPageProps> = ({ data 
                 {SKILL_IDS.map(skill => (
                   <SortHeader key={skill} label={SKILL_LABELS[skill]} sortKey={skill} sort={sort} onSort={onSort} numeric />
                 ))}
+                <th scope="col">{columns.status}</th>
                 <th scope="col" class={classes.readout}>{columns.passed}</th>
                 <th scope="col" class={classes.readout}>{columns.canaries}</th>
                 <th scope="col">{columns.scripted}</th>
@@ -103,6 +105,7 @@ export const LeaderboardPage: FunctionComponent<LeaderboardPageProps> = ({ data 
                       {row.score.skills[skill]}
                     </td>
                   ))}
+                  <td data-label={columns.status}>{P.status[runStatusOf(row.summary)]}</td>
                   <td data-label={columns.passed} class={classes.readout}>
                     {P.passedValue.replace(P.passedToken, String(row.score.passed)).replace(P.totalToken, String(row.score.total))}
                   </td>

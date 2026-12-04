@@ -38,12 +38,14 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
   const snapshot = useShellSnapshot(controller);
   const { route, navigate, replace } = useHashRouter();
   const preferences = usePreferences();
-  const resolution = resolveRoute(route, snapshot.phase);
+  const resolution = resolveRoute(route, snapshot.phase, {
+    mode: snapshot.mode, eligible: controller.resumeTarget(), open: controller.openLevel(),
+  });
   const outletRef = useRouteFocus(formatRoute(route));
 
   useEffect(() => {
     if (resolution.kind === 'redirect') replace(resolution.to);
-  }, [route, snapshot.phase]);
+  }, [route, snapshot.revision]);
 
   const mode = snapshot.mode ?? 'agent';
   const current = resolution.kind === 'render' && resolution.route.name === 'level' ? resolution.route.levelId : null;

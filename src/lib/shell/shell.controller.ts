@@ -191,7 +191,15 @@ export const createShellController = ({ store, attachRecorder }: ShellController
   const resumeTarget = (): LevelId | null =>
     PLAYABLE_LEVEL_IDS.find(level => tickStatus(level) === 'pending') ?? null;
 
-  const finishRun = (label: string): ScoredRun | null => {
+  const remainingLevels = (): number => PLAYABLE_LEVEL_IDS.filter(level => tickStatus(level) === 'pending').length;
+
+  /** True once the run has ended or every playable level has its result. */
+  const canFinish = (): boolean => {
+    const log = events();
+    return log.length > 0 && (isFinished(log) || remainingLevels() === 0);
+  };
+
+  const finalize = (label: string): ScoredRun | null => {
     const recorder = store.recorder();
     if (recorder === null || events().length === 0) return null;
     if (!isFinished(events())) {
@@ -214,6 +222,14 @@ export const createShellController = ({ store, attachRecorder }: ShellController
     return { summary, score: scoreRun(summary, getCourse(summary.course)), logJson: JSON.stringify(RunLogSchema.parse(log)) };
   };
 
+  /** Ends and scores a run only when it is complete or already over. Otherwise null, and nothing is recorded. */
+  const finishRun = (label: string): ScoredRun | null => (canFinish() ? finalize(label) : null);
+
+  /** The explicit early exit. Undecided levels score 0 and the report is marked incomplete. */
+  const endRunEarly = (label: string): ScoredRun | null => finalize(label);
+
+  const openLevel = (): LevelId | null => (accepting() ? openLevelOf(events()) : null);
+
   const exportLog = (): string | null => store.recorder()?.exportJson() ?? null;
 
   return {
@@ -222,6 +238,6 @@ export const createShellController = ({ store, attachRecorder }: ShellController
       return () => { listeners.delete(listener); };
     },
     getSnapshot, boot, startRun, resetRun, syncLevel, levelView, rngFor, createReporter, skipLevel,
-    tickStatus, resumeTarget, finishRun, exportLog,
+    tickStatus, resumeTarget, remainingLevels, canFinish, openLevel, finishRun, endRunEarly, exportLog,
   };
 };

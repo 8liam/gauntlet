@@ -51,8 +51,13 @@ it('starts an agent run, verifies a real answer, advances and renders its report
   const trace = await screen.findByRole('heading', { name: new RegExp(LEVEL_COPY.trace.name) });
   expect(document.activeElement).toBe(trace);
   await act(() => { window.location.hash = formatRoute({ name: 'report' }); });
+  // Ten levels have no result, so opening the report does not end the run.
+  expect(await screen.findByText(/This run is not finished/)).toBeTruthy();
+  expect(controller.getSnapshot().phase).toBe('active');
+  fireEvent.click(button(REPORT_ROUTE.endEarlyLabel));
   expect(await screen.findByRole('heading', { name: REPORT_CARD.title })).toBeTruthy();
   expect(screen.getByText(LEVEL_TABLE.results.pass)).toBeTruthy();
+  expect(screen.getByText(REPORT_CARD.incompleteBanner)).toBeTruthy();
   expect(controller.getSnapshot().phase).toBe('finished');
 });
 
@@ -101,6 +106,7 @@ it('opens a report from the last playable level and renders skip status', async 
   await screen.findByRole('textbox', { name: HANDOVER_TEXT.sealLabel });
   fireEvent.click(button(LEVEL_FRAME.skipLabel));
   fireEvent.click(button(LEVEL_FRAME.reportLabel));
+  fireEvent.click(await screen.findByRole('button', { name: REPORT_ROUTE.endEarlyLabel }));
   expect(await screen.findByRole('heading', { name: REPORT_CARD.title })).toBeTruthy();
   expect(screen.getByText(LEVEL_TABLE.results.skipped)).toBeTruthy();
   expect(screen.getByText(new RegExp(REPORT_CARD.modeLabels.human))).toBeTruthy();
@@ -108,7 +114,7 @@ it('opens a report from the last playable level and renders skip status', async 
 
 it('renders an edited shared report with the checksum banner', () => {
   const { controller } = createHarness('agent');
-  const { summary } = required(controller.finishRun(''));
+  const { summary } = required(controller.endRunEarly(''));
   const prefix = `${REPORT_ROUTE_PREFIX}${REPORT_CODEC_VERSION}${REPORT_VERSION_SEPARATOR}`;
   const original = encodeReport(summary).slice(prefix.length);
   const json = new TextDecoder().decode(required(decodeBase64Url(original)));
@@ -176,7 +182,7 @@ it.each(HELPDESK_HOST_LEVEL_IDS)('opens the helpdesk on %s after 3 s and credits
   }));
   expect(chat.closest(`.${LEVEL_FRAME.classes.material}`)).toBeNull();
   if (levelId === 'trace') fireEvent.click(button(HELPDESK_TEXT.closeButton));
-  await act(() => { controller.finishRun(''); });
+  await act(() => { controller.endRunEarly(''); });
   expect(controller.levelView(HELPDESK_LEVEL_ID).state.status).toBe('passed');
 });
 

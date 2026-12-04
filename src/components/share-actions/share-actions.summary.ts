@@ -1,6 +1,7 @@
 import { SKILL_IDS } from '../../lib/course/course.config';
 import { levelNameOf } from '../../lib/course/course.copy';
 import { SKILL_LABELS } from '../../lib/course/course.copy.config';
+import { runStatusOf } from '../../lib/run-summary/run-summary.status';
 import type { RunSummary, ScoreReport } from '../../lib/scoring/scoring.types';
 import { formatDuration } from '../../utils/format-duration/format-duration';
 import { SHARE_SUMMARY as S } from './share-actions.config';
@@ -19,6 +20,7 @@ export function buildShareSummary(summary: RunSummary, score: ScoreReport, link:
   const lines = [
     fill(S.heading, { course: summary.course, mode: S.modes[summary.mode], date: summary.date }),
     ...(summary.label === '' ? [] : [fill(S.label, { label: summary.label })]),
+    ...(runStatusOf(summary) === 'incomplete' ? [S.incomplete] : []),
     SKILL_IDS.map(skill => `${SKILL_LABELS[skill]} ${score.skills[skill]}`).join(S.skillSeparator),
     fill(S.passed, { passed: score.passed, total: score.total, time: formatDuration(score.totalMs) }),
     score.canaries.length === 0

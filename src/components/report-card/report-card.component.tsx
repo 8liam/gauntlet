@@ -2,6 +2,7 @@ import type { FunctionComponent } from 'preact';
 import { useId, useState } from 'preact/hooks';
 import { getCourse } from '../../lib/course/course';
 import { encodeReport } from '../../lib/report-hash/report-hash';
+import { runStatusOf } from '../../lib/run-summary/run-summary.status';
 import { RUN_LABEL_MAX_CHARS } from '../../lib/scoring/scoring.config';
 import { ROUTE_HEADING_ATTRIBUTE } from '../../lib/shell/shell.dom.config';
 import { formatDuration } from '../../utils/format-duration/format-duration';
@@ -24,14 +25,16 @@ export const ReportCard: FunctionComponent<ReportCardProps> = ({
   const named = { ...summary, label };
   const shareLink = `${linkBase}${encodeReport(named)}`;
   const course = getCourse(summary.course);
+  const status = runStatusOf(summary);
+  const shownBanners = status === 'incomplete' ? [REPORT_CARD.incompleteBanner, ...banners] : banners;
   const headingId = `${id}-title`;
   const hintId = `${id}-hint`;
 
   return (
     <article class={classes.root} aria-labelledby={headingId}>
-      {banners.length === 0 ? null : (
+      {shownBanners.length === 0 ? null : (
         <div class={classes.banners}>
-          {banners.map(banner => <p key={banner} class={classes.banner} role="status">{banner}</p>)}
+          {shownBanners.map(banner => <p key={banner} class={classes.banner} role="status">{banner}</p>)}
         </div>
       )}
       <div class={classes.grid}>
@@ -50,6 +53,10 @@ export const ReportCard: FunctionComponent<ReportCardProps> = ({
             <div class={classes.metaItem}>
               <dt class={classes.metaTerm}>{meta.mode}</dt>
               <dd class={classes.metaValue}><span class={classes.chip}>{REPORT_CARD.modeLabels[summary.mode]}</span></dd>
+            </div>
+            <div class={classes.metaItem}>
+              <dt class={classes.metaTerm}>{meta.status}</dt>
+              <dd class={classes.metaValue}>{REPORT_CARD.statusLabels[status]}</dd>
             </div>
             <div class={classes.metaItem}>
               <dt class={classes.metaTerm}>{meta.date}</dt>

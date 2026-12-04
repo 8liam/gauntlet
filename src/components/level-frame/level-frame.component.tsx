@@ -66,13 +66,18 @@ export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, lev
           ) : null}
           {human && skill === 'sight' ? <p class={classes.note}>{LEVEL_FRAME.sightNote}</p> : null}
         </div>
-        {human && !decided ? (
-          <div class={classes.bandAside}>
+        <div class={classes.bandAside}>
+          {human && !decided ? (
             <button type="button" class={classes.skip} onClick={() => { controller.skipLevel(levelId); }}>
               {LEVEL_FRAME.skipLabel}
             </button>
-          </div>
-        ) : null}
+          ) : null}
+          {decided ? null : (
+            <button type="button" class={classes.skip} onClick={() => { onNavigate({ name: 'report' }); }}>
+              {LEVEL_FRAME.endEarlyLabel}
+            </button>
+          )}
+        </div>
       </section>
       <section class={classes.material} aria-label={LEVEL_FRAME.materialLabel}>
         {view.skipped ? (

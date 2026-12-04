@@ -1,4 +1,5 @@
 import type { Consistency } from '../../lib/leaderboard/leaderboard.types';
+import type { RunStatus } from '../../lib/run-summary/run-summary.status.types';
 import type { SortState } from './leaderboard-page.types';
 
 export const LEADERBOARD_PAGE = {
@@ -14,6 +15,7 @@ export const LEADERBOARD_PAGE = {
     run: 'Run',
     date: 'Date',
     passed: 'Passed',
+    status: 'Run',
     canaries: 'Canaries',
     scripted: 'Scripted',
     log: 'Event log',
@@ -28,6 +30,7 @@ export const LEADERBOARD_PAGE = {
   heightToken: '{height}',
   setupSeparator: ' · ',
   scripted: { yes: 'Yes', no: 'No' },
+  status: { complete: 'Complete', incomplete: 'Incomplete' } satisfies Record<RunStatus, string>,
   consistency: { 'log-matches-report': 'Matches report', 'no-log': 'No log' } satisfies Record<Consistency, string>,
   openReport: 'Open report',
   submittedBy: 'by {login}',
