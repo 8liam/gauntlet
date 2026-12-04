@@ -1,0 +1,20 @@
+{
+  "server": {
+    "name": "Playwright",
+    "version": "1.66.0-alpha-2026-11-18"
+  },
+  "tools": [
+    "browser_press_key",
+    "browser_mouse_move_xy",
+    "browser_mouse_click_xy",
+    "browser_mouse_drag_xy",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_mouse_wheel",
+    "browser_navigate",
+    "browser_take_screenshot",
+    "browser_wait_for"
+  ],
+  "disabledCallsRejected": true,
+  "snapshotMode": "none"
+}
