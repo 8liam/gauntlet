@@ -75,6 +75,20 @@ describe('buildLeaderboard', () => {
     ]);
   });
 
+  it('fails when the entry date differs from the report date, naming both dates', () => {
+    const entry = entryFixture({ date: '2026-12-03', report: encodeReport(summaryFixture({ date: '2026-12-04' })) });
+    const failures = expectFailures(buildLeaderboard([{ entry, log: null }], null));
+    expect(failures).toEqual([
+      { entryId: 'sample-run-one', message: 'entry date 2026-12-03 does not match the report date 2026-12-04' },
+    ]);
+    expect(score).not.toHaveBeenCalled();
+  });
+
+  it('accepts an entry whose date equals the report date', () => {
+    const entry = entryFixture({ date: '2026-12-04', report: encodeReport(summaryFixture({ date: '2026-12-04' })) });
+    expect(buildLeaderboard([{ entry, log: null }], null).ok).toBe(true);
+  });
+
   it('fails when an entry names a log that was not provided', () => {
     const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: null };
     expect(expectFailures(buildLeaderboard([input], null))[0]?.message).toContain('none was provided');

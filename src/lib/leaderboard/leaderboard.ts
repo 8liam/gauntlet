@@ -34,6 +34,9 @@ function buildRow({ entry, log }: LeaderboardInput): RowResult {
     return failed(BUILD_MESSAGES.checksumMismatch);
   }
   const summary: RunSummary = decoded.summary;
+  if (entry.date !== summary.date) {
+    return failed(BUILD_MESSAGES.dateMismatch(entry.date, summary.date));
+  }
   let consistency: Consistency = CONSISTENCY_VALUES.withoutLog;
   if (entry.eventLog !== undefined && log === null) {
     return failed(BUILD_MESSAGES.logMissing);

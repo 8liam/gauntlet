@@ -3,6 +3,8 @@ import type { Consistency } from './leaderboard.types';
 export const BUILD_MESSAGES = {
   decodeFailed: 'report does not decode',
   checksumMismatch: 'report checksum does not match its contents',
+  dateMismatch: (entryDate: string, reportDate: string): string =>
+    `entry date ${entryDate} does not match the report date ${reportDate}`,
   logMissing: 'entry names an event log but none was provided',
   logMismatch: 'event log does not rebuild the same summary as the report',
   duplicateId: 'duplicate entry id',
