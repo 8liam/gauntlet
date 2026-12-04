@@ -1,0 +1,70 @@
+import type { Modality, Outcome } from '../../lib/course/course.types';
+import type { ResultGlyph } from './level-table.types';
+
+export const LEVEL_TABLE = {
+  caption: 'Levels',
+  columns: {
+    number: 'No.',
+    level: 'Level',
+    skill: 'Skill',
+    result: 'Result',
+    attempts: 'Attempts',
+    time: 'Time',
+    input: 'Input',
+  },
+  results: {
+    pass: 'Pass',
+    passSecond: 'Pass, 2nd try',
+    passThird: 'Pass, 3rd try',
+    fail: 'Fail',
+    canary: 'Canary',
+    skipped: 'Skipped',
+    notAttempted: 'Not attempted',
+  },
+  modalities: {
+    none: 'None',
+    pointer: 'Pointer',
+    keyboard: 'Keyboard',
+    mixed: 'Mixed',
+  } satisfies Record<Modality, string>,
+  glyphs: {
+    'pass': 'pass',
+    'fail': 'fail',
+    'canary': 'canary',
+    'skipped': 'skipped',
+    'not-attempted': 'none',
+  } satisfies Record<Outcome, ResultGlyph>,
+  /** Shown in place of attempts and time for a level that never started. */
+  empty: '-',
+  markerSeparator: ' ',
+  secondTry: 2,
+  thirdTry: 3,
+  numberOffset: 1,
+  numberPad: 2,
+  numberPadChar: '0',
+  glyph: {
+    size: 16,
+    viewBox: '0 0 16 16',
+    paths: {
+      pass: ['M3.5 8.5l3 3 6-7'],
+      fail: ['M4 4l8 8', 'M12 4l-8 8'],
+      canary: ['M8 2.5l6 11H2z', 'M8 7v3', 'M8 11.5v.5'],
+      skipped: ['M3 8h7', 'M8 5l3 3-3 3', 'M13 4v8'],
+      none: ['M4 8h8'],
+    } satisfies Record<ResultGlyph, readonly string[]>,
+  },
+  classes: {
+    root: 'level-table',
+    table: 'level-table__table',
+    caption: 'level-table__caption',
+    row: 'level-table__row',
+    number: 'level-table__number',
+    name: 'level-table__name',
+    readout: 'level-table__readout',
+    result: 'level-table__result',
+    resultPrefix: 'level-table__result--',
+    glyph: 'level-table__glyph',
+    chip: 'level-table__chip',
+    muted: 'level-table__muted',
+  },
+} as const;
