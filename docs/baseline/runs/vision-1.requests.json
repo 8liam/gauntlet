@@ -1,0 +1,194 @@
+[
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/",
+    "method": "GET",
+    "type": "document",
+    "timestamp": "2026-12-04T13:41:07.467Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/index-Di9wNQuY.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:07.534Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/index-CpG78SwM.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:07.534Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/fonts/instrument-sans.woff2",
+    "method": "GET",
+    "type": "font",
+    "timestamp": "2026-12-04T13:41:07.578Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/",
+    "method": "GET",
+    "type": "document",
+    "timestamp": "2026-12-04T13:41:10.041Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/index-Di9wNQuY.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:10.049Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/index-CpG78SwM.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:10.049Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/fonts/instrument-sans.woff2",
+    "method": "GET",
+    "type": "font",
+    "timestamp": "2026-12-04T13:41:10.061Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/gauge.level-BTBJoHXi.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:12.018Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/gauge-CTGSQHDo.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:12.019Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/trace.level-C1NDWjLO.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:12.019Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/trace-BAasB01o.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:12.019Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/gate.level-C22pzsYQ.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:19.829Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/gate-wxuBIKZY.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:19.829Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/seal.level-xiVzF8wY.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:28.486Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/seal-Eb8_EnFm.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:28.486Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/compare.level-DwATqILu.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:41:50.412Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/compare-BSaGrAuq.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:41:50.412Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/ticket.level-C7C1fn8A.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:42:03.859Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/ticket-CEAKKK2-.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:42:03.859Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/lookup.level-BxIF5hNR.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:42:20.317Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/lookup-BGny6U8H.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:42:20.317Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/packet.level-D-MaorB6.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:42:33.549Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/packet-DYw5aNGU.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:42:33.549Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/invoices.level-DkUSMSjX.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:43:17.870Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/invoices-Bmr9Ubpi.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:43:17.870Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/readings.level-D8TWn-UA.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:43:30.121Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/readings-vWBhrgCx.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:43:30.121Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/handover.level-D1Pge2-T.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:44:34.873Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/handover-k3PFYKs8.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:44:34.873Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/helpdesk.level-Fsm6rqRW.js",
+    "method": "GET",
+    "type": "script",
+    "timestamp": "2026-12-04T13:44:42.771Z"
+  },
+  {
+    "url": "https://bossman.tailb3101e.ts.net:8443/assets/helpdesk-DgSFZq6H.css",
+    "method": "GET",
+    "type": "stylesheet",
+    "timestamp": "2026-12-04T13:44:42.771Z"
+  }
+]
