@@ -56,3 +56,6 @@ export const INVOICE_CLASS = {
   count: 'invoices__count',
   archive: 'invoices__archive',
 } as const;
+
+/** Selection key of an empty selection. Archive with it is not an attempt. */
+export const EMPTY_SELECTION_KEY = '';

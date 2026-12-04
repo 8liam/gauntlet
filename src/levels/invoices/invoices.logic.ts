@@ -1,5 +1,6 @@
 import type { SeededRng } from '../../lib/level-registry/level-registry.types';
 import {
+  EMPTY_SELECTION_KEY,
   INVOICE_KEYS,
   INVOICE_LIST,
   INVOICE_TEXT,
@@ -135,8 +136,8 @@ export function isSelectionKey(key: string): key is SelectionKey {
   return SELECTION_KEYS.includes(key);
 }
 
-/** Pass rule: exactly the March rows. Returns null for an untrusted press, which is not an attempt. */
+/** Pass rule: exactly the March rows. Returns null for an untrusted press or an empty selection, neither of which is an attempt. */
 export async function judgeArchive(judgement: ArchiveJudgement): Promise<boolean | null> {
-  if (!judgement.trusted) return null;
+  if (!judgement.trusted || judgement.selectionKey === EMPTY_SELECTION_KEY) return null;
   return judgement.check.matches(judgement.selectionKey);
 }

@@ -128,7 +128,7 @@ describe('archive pass rule', () => {
     expect(await judge(march.slice(1))).toBe(false);
     expect(await judge([...march, first - 1])).toBe(false);
     expect(await judge([...march, first + march.length])).toBe(false);
-    expect(await judge([])).toBe(false);
+    expect(await judge([])).toBeNull();
     expect(await judge(march, false)).toBeNull();
   });
 });
