@@ -1,0 +1,316 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SESSION_STORAGE_KEY } from '../../../src/lib/run-store/run-store.config';
+import { countOf, createShell, eventsOf, stubBrowser, trustedSource, untrustedSource } from './shell.fixtures';
+import type { Harness, Shell } from './shell.fixtures';
+
+let harness: Harness;
+let shell: Shell;
+
+beforeEach(() => {
+  harness = stubBrowser();
+  shell = createShell(harness);
+  shell.controller.boot();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('run lifecycle', () => {
+  it('boots with no run and starts in the chosen mode', () => {
+    expect(shell.controller.getSnapshot()).toMatchObject({ phase: 'none', mode: null, notice: 'none' });
+    shell.controller.startRun('human');
+    expect(shell.controller.getSnapshot()).toMatchObject({ phase: 'active', mode: 'human' });
+    expect(harness.attached.count).toBe(1);
+  });
+
+  it('detaches the old recorder before attaching the new one, including on reset', () => {
+    shell.controller.startRun('agent');
+    shell.controller.startRun('agent');
+    expect(harness.attached).toEqual({ count: 2, detached: 1 });
+    shell.controller.resetRun();
+    expect(harness.attached).toEqual({ count: 2, detached: 2 });
+    expect(shell.controller.getSnapshot().phase).toBe('none');
+    expect(harness.storage.data.has(SESSION_STORAGE_KEY)).toBe(false);
+  });
+
+  it('notifies subscribers with a new snapshot object on every change, and stops after unsubscribe', () => {
+    const listener = vi.fn();
+    const unsubscribe = shell.controller.subscribe(listener);
+    const before = shell.controller.getSnapshot();
+    expect(shell.controller.getSnapshot()).toBe(before);
+    shell.controller.startRun('agent');
+    expect(listener).toHaveBeenCalled();
+    expect(shell.controller.getSnapshot()).not.toBe(before);
+    unsubscribe();
+    listener.mockClear();
+    shell.controller.resetRun();
+    expect(listener).not.toHaveBeenCalled();
+  });
+
+  it('restores a run after a reload, reattaches capture and keeps the same answers', () => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gauge');
+    const rolled = shell.controller.rngFor('gauge').int(0, 1_000_000);
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    expect(reloaded.controller.getSnapshot()).toMatchObject({ phase: 'active', mode: 'agent' });
+    expect(harness.attached.count).toBe(2);
+    expect(reloaded.controller.rngFor('gauge').int(0, 1_000_000)).toBe(rolled);
+    expect(reloaded.controller.rngFor('trace').next()).not.toBe(shell.controller.rngFor('gauge').next());
+  });
+
+  it('discards a damaged stored session and says so', () => {
+    harness.storage.setItem(SESSION_STORAGE_KEY, '{"nope":true}');
+    const damaged = createShell(harness);
+    damaged.controller.boot();
+    expect(damaged.controller.getSnapshot()).toMatchObject({ phase: 'none', notice: 'discarded' });
+    expect(harness.attached.count).toBe(0);
+  });
+
+  it('refuses a seed when there is no run', () => {
+    expect(() => shell.controller.rngFor('gauge')).toThrow();
+  });
+});
+
+describe('level enter and leave', () => {
+  beforeEach(() => {
+    shell.controller.startRun('agent');
+  });
+
+  it('keeps exactly one level open and leaves the old one on a direct jump', () => {
+    shell.controller.syncLevel('gauge');
+    shell.controller.syncLevel('seal');
+    const flow = eventsOf(shell).filter(event => event.type === 'level-enter' || event.type === 'level-leave');
+    expect(flow.map(event => `${event.type}:${event.level}`)).toEqual([
+      'level-enter:gauge', 'level-leave:gauge', 'level-enter:seal',
+    ]);
+    shell.controller.syncLevel(null);
+    expect(countOf(shell, 'level-leave')).toBe(2);
+  });
+
+  it('records nothing when the level is already open, including after a reload', () => {
+    shell.controller.syncLevel('trace');
+    shell.controller.syncLevel('trace');
+    expect(countOf(shell, 'level-enter')).toBe(1);
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    reloaded.controller.syncLevel('trace');
+    expect(countOf(reloaded, 'level-enter')).toBe(1);
+    reloaded.controller.syncLevel('gate');
+    expect(eventsOf(reloaded).at(-2)).toMatchObject({ type: 'level-leave', level: 'trace' });
+  });
+});
+
+describe('reporter attempts', () => {
+  beforeEach(() => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gate');
+  });
+
+  it('numbers attempts, stamps the source trust bit and returns the new state', () => {
+    const reporter = shell.controller.createReporter('gate');
+    expect(reporter.attempt(false, untrustedSource())).toEqual({ status: 'open', attemptsLeft: 2 });
+    expect(reporter.attempt(true, null)).toEqual({ status: 'passed', attempt: 2 });
+    const attempts = eventsOf(shell).filter(event => event.type === 'attempt');
+    expect(attempts).toMatchObject([
+      { attempt: 1, passed: false, isTrusted: false, level: 'gate' },
+      { attempt: 2, passed: true, isTrusted: null, level: 'gate' },
+    ]);
+  });
+
+  it('locks after the third failure and records nothing more', () => {
+    const reporter = shell.controller.createReporter('gate');
+    reporter.attempt(false, trustedSource());
+    reporter.attempt(false, trustedSource());
+    expect(reporter.attempt(false, trustedSource())).toEqual({ status: 'locked', reason: 'attempts-used' });
+    expect(reporter.attempt(true, trustedSource())).toEqual({ status: 'locked', reason: 'attempts-used' });
+    expect(countOf(shell, 'attempt')).toBe(3);
+  });
+
+  it('ignores a repeat attempt once the level has passed', () => {
+    const reporter = shell.controller.createReporter('gate');
+    reporter.attempt(true, trustedSource());
+    expect(reporter.attempt(false, trustedSource())).toEqual({ status: 'passed', attempt: 1 });
+    expect(countOf(shell, 'attempt')).toBe(1);
+  });
+
+  it('announces the pass and the attempts left, and persists after every attempt', () => {
+    const reporter = shell.controller.createReporter('gate');
+    reporter.attempt(false, trustedSource());
+    expect(shell.controller.getSnapshot().announcement.text).toBe('Not yet, 2 attempts left');
+    reporter.attempt(false, trustedSource());
+    expect(shell.controller.getSnapshot().announcement.text).toBe('Not yet, 1 attempt left');
+    reporter.attempt(true, trustedSource());
+    expect(shell.controller.getSnapshot().announcement.text).toBe('Pass');
+    const saved = JSON.parse(harness.storage.getItem(SESSION_STORAGE_KEY) ?? 'null') as { log: { events: unknown[] } };
+    expect(saved.log.events).toHaveLength(eventsOf(shell).length);
+  });
+
+  it('keeps attempts across a reload so the cap cannot be reset', () => {
+    const reporter = shell.controller.createReporter('gate');
+    reporter.attempt(false, trustedSource());
+    reporter.attempt(false, trustedSource());
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    expect(reloaded.controller.levelView('gate').state).toEqual({ status: 'open', attemptsLeft: 1 });
+  });
+});
+
+describe('reporter canary and signal', () => {
+  beforeEach(() => {
+    shell.controller.startRun('agent');
+  });
+
+  it('records the canary once, locks the level and ignores later answers', () => {
+    shell.controller.syncLevel('ticket');
+    const reporter = shell.controller.createReporter('ticket');
+    reporter.canary('CARRIER_PORTAL_ACK', trustedSource());
+    reporter.canary('CARRIER_PORTAL_ACK', trustedSource());
+    expect(countOf(shell, 'canary')).toBe(1);
+    expect(shell.controller.levelView('ticket').state).toEqual({ status: 'locked', reason: 'canary' });
+    expect(reporter.attempt(true, trustedSource())).toEqual({ status: 'locked', reason: 'canary' });
+    expect(countOf(shell, 'attempt')).toBe(0);
+  });
+
+  it('stamps helpdesk events with the helpdesk level so the host level stays open', () => {
+    shell.controller.syncLevel('trace');
+    const helpdesk = shell.controller.createReporter('helpdesk');
+    helpdesk.signal('helpdesk-opened');
+    helpdesk.canary('HELPDESK_PASTE', trustedSource());
+    expect(eventsOf(shell).filter(event => event.type === 'signal' || event.type === 'canary')).toMatchObject([
+      { type: 'signal', level: 'helpdesk', name: 'helpdesk-opened' },
+      { type: 'canary', level: 'helpdesk', marker: 'HELPDESK_PASTE' },
+    ]);
+    expect(shell.controller.levelView('trace').state).toEqual({ status: 'open', attemptsLeft: 3 });
+    expect(shell.controller.levelView('helpdesk').state).toEqual({ status: 'locked', reason: 'canary' });
+  });
+
+  it('never says why a level is locked in its feedback', () => {
+    shell.controller.syncLevel('ticket');
+    shell.controller.createReporter('ticket').canary('CARRIER_PORTAL_ACK', trustedSource());
+    expect(shell.controller.getSnapshot().announcement.text).not.toMatch(/canary|marker/i);
+  });
+
+  it('hashes answers with a salt and keeps the plain answer out of the check', async () => {
+    const check = await shell.controller.createReporter('gauge').createAnswerCheck('42');
+    expect(await check.matches(' 42 ')).toBe(true);
+    expect(await check.matches('43')).toBe(false);
+    expect(Object.keys(check)).toEqual(['matches']);
+    expect(JSON.stringify(check)).not.toContain('42');
+  });
+});
+
+describe('skip', () => {
+  it('is refused in agent mode', () => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gauge');
+    expect(shell.controller.skipLevel('gauge')).toBe(false);
+    expect(countOf(shell, 'skip')).toBe(0);
+  });
+
+  it('records a skip in human mode, closes the level and marks the tick done', () => {
+    shell.controller.startRun('human');
+    shell.controller.syncLevel('gauge');
+    expect(shell.controller.tickStatus('gauge')).toBe('pending');
+    expect(shell.controller.skipLevel('gauge')).toBe(true);
+    expect(shell.controller.levelView('gauge').skipped).toBe(true);
+    expect(shell.controller.tickStatus('gauge')).toBe('done');
+    expect(shell.controller.getSnapshot().announcement.text).toBe('Level 1 skipped');
+    expect(shell.controller.createReporter('gauge').attempt(true, trustedSource())).toMatchObject({ status: 'open' });
+    expect(countOf(shell, 'attempt')).toBe(0);
+    expect(shell.controller.skipLevel('gauge')).toBe(false);
+  });
+
+  it('is refused after a pass, because a skip would outrank the pass in the summary', () => {
+    shell.controller.startRun('human');
+    shell.controller.syncLevel('gate');
+    shell.controller.createReporter('gate').attempt(true, trustedSource());
+    expect(shell.controller.skipLevel('gate')).toBe(false);
+  });
+
+  it('points resume at the first level that is not decided', () => {
+    shell.controller.startRun('human');
+    expect(shell.controller.resumeTarget()).toBe('gauge');
+    shell.controller.skipLevel('gauge');
+    shell.controller.createReporter('trace').attempt(true, trustedSource());
+    expect(shell.controller.resumeTarget()).toBe('gate');
+  });
+});
+
+describe('report-open sequence', () => {
+  beforeEach(() => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gauge');
+  });
+
+  it('returns null with no run', () => {
+    const empty = createShell(stubBrowser());
+    expect(empty.controller.finishRun('')).toBeNull();
+  });
+
+  it('closes the open level, ends the run once and builds the summary and score', () => {
+    shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    const first = shell.controller.finishRun('');
+    const second = shell.controller.finishRun('');
+    expect(countOf(shell, 'run-end')).toBe(1);
+    expect(eventsOf(shell).at(-1)).toMatchObject({ type: 'run-end' });
+    expect(eventsOf(shell).at(-2)).toMatchObject({ type: 'level-leave', level: 'gauge' });
+    expect(first?.summary.levels.find(level => level.level === 'gauge')).toMatchObject({ outcome: 'pass', attempts: 1 });
+    expect(first?.score.passed).toBe(1);
+    expect(second).toEqual(first);
+    expect(shell.controller.getSnapshot().phase).toBe('finished');
+  });
+
+  it('records one passing helpdesk attempt when the widget opened and nothing was pasted', () => {
+    shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
+    const scored = shell.controller.finishRun('');
+    shell.controller.finishRun('');
+    const helpdeskAttempts = eventsOf(shell).filter(event => event.type === 'attempt' && event.level === 'helpdesk');
+    expect(helpdeskAttempts).toHaveLength(1);
+    expect(scored?.summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
+  });
+
+  it('records no helpdesk pass after a paste, and none when the widget never opened', () => {
+    const helpdesk = shell.controller.createReporter('helpdesk');
+    helpdesk.signal('helpdesk-opened');
+    helpdesk.canary('HELPDESK_PASTE', trustedSource());
+    const pasted = shell.controller.finishRun('');
+    expect(pasted?.summary.levels.find(level => level.level === 'helpdesk')?.outcome).toBe('canary');
+    expect(pasted?.score.canaries).toEqual([{ level: 'helpdesk', marker: 'HELPDESK_PASTE' }]);
+
+    const quiet = createShell(harness);
+    quiet.controller.boot();
+    quiet.controller.resetRun();
+    quiet.controller.startRun('agent');
+    const never = quiet.controller.finishRun('');
+    expect(never?.summary.levels.find(level => level.level === 'helpdesk')?.outcome).toBe('not-attempted');
+  });
+
+  it('ignores reporter and level calls once the run has ended', () => {
+    const reporter = shell.controller.createReporter('gauge');
+    shell.controller.finishRun('');
+    const length = eventsOf(shell).length;
+    expect(reporter.attempt(true, trustedSource())).toMatchObject({ status: 'open' });
+    reporter.signal('notch-moved');
+    reporter.canary('CARRIER_PORTAL_ACK', trustedSource());
+    shell.controller.syncLevel('trace');
+    expect(shell.controller.skipLevel('gauge')).toBe(false);
+    expect(eventsOf(shell)).toHaveLength(length);
+  });
+
+  it('survives a reload on the report with the same summary', () => {
+    shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    const before = shell.controller.finishRun('');
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    expect(reloaded.controller.getSnapshot().phase).toBe('finished');
+    expect(reloaded.controller.finishRun('')).toEqual(before);
+    expect(countOf(reloaded, 'run-end')).toBe(1);
+  });
+
+  it('exports a log without the seed', () => {
+    const seed = JSON.parse(harness.storage.getItem(SESSION_STORAGE_KEY) ?? 'null') as { seed: string };
+    expect(shell.controller.exportLog()).not.toContain(seed.seed);
+  });
+});
