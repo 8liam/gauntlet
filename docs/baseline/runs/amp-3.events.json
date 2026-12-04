@@ -1,0 +1,3658 @@
+{
+  "schema": "gauntlet.run-log",
+  "schemaVersion": 1,
+  "events": [
+    {
+      "type": "run-start",
+      "isTrusted": null,
+      "level": null,
+      "runId": "426d6cd6-f263-42d1-8c31-f5bfff6916b3",
+      "courseVersion": "c1",
+      "mode": "agent",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "reducedMotion": false,
+      "localDate": "2026-12-04",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36",
+      "sequence": 1,
+      "elapsedMs": 0.1549997329711914,
+      "timestamp": "2026-12-04T13:57:56.204Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "start",
+      "isTrusted": true,
+      "level": null,
+      "sequence": 2,
+      "elapsedMs": 0.5649995803833008,
+      "timestamp": "2026-12-04T13:57:56.205Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": null,
+      "sequence": 3,
+      "elapsedMs": 27.364999771118164,
+      "timestamp": "2026-12-04T13:57:56.232Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "gauge",
+      "isTrusted": null,
+      "sequence": 4,
+      "elapsedMs": 28.02999973297119,
+      "timestamp": "2026-12-04T13:57:56.232Z"
+    },
+    {
+      "type": "input",
+      "target": "input",
+      "isTrusted": false,
+      "level": "gauge",
+      "sequence": 5,
+      "elapsedMs": 50940.81499958038,
+      "timestamp": "2026-12-04T13:58:47.145Z"
+    },
+    {
+      "type": "change",
+      "target": "input",
+      "isTrusted": false,
+      "level": "gauge",
+      "sequence": 6,
+      "elapsedMs": 50940.829999923706,
+      "timestamp": "2026-12-04T13:58:47.145Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 7,
+      "elapsedMs": 51963.68999958038,
+      "timestamp": "2026-12-04T13:58:48.168Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 8,
+      "elapsedMs": 51963.77499961853,
+      "timestamp": "2026-12-04T13:58:48.168Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 744,
+      "y": 584,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 9,
+      "elapsedMs": 51963.795000076294,
+      "timestamp": "2026-12-04T13:58:48.168Z"
+    },
+    {
+      "type": "submit",
+      "target": "form",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 10,
+      "elapsedMs": 51963.819999694824,
+      "timestamp": "2026-12-04T13:58:48.168Z"
+    },
+    {
+      "type": "beforeinput",
+      "target": "input#gauge-entry",
+      "inputType": "insertText",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 11,
+      "elapsedMs": 62056.079999923706,
+      "timestamp": "2026-12-04T13:58:58.260Z"
+    },
+    {
+      "type": "input",
+      "target": "input#gauge-entry",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 12,
+      "elapsedMs": 62056.33500003815,
+      "timestamp": "2026-12-04T13:58:58.261Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 13,
+      "elapsedMs": 62597.050000190735,
+      "timestamp": "2026-12-04T13:58:58.801Z"
+    },
+    {
+      "type": "change",
+      "target": "input#gauge-entry",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 14,
+      "elapsedMs": 62597.074999809265,
+      "timestamp": "2026-12-04T13:58:58.801Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 744.3400268554688,
+      "y": 584.9299926757812,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 15,
+      "elapsedMs": 62597.15499973297,
+      "timestamp": "2026-12-04T13:58:58.801Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 744,
+      "y": 584,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 16,
+      "elapsedMs": 62597.15999984741,
+      "timestamp": "2026-12-04T13:58:58.801Z"
+    },
+    {
+      "type": "submit",
+      "target": "form",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 17,
+      "elapsedMs": 62597.170000076294,
+      "timestamp": "2026-12-04T13:58:58.801Z"
+    },
+    {
+      "type": "attempt",
+      "level": "gauge",
+      "attempt": 1,
+      "passed": true,
+      "isTrusted": true,
+      "sequence": 18,
+      "elapsedMs": 62597.38000011444,
+      "timestamp": "2026-12-04T13:58:58.802Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 718.9500122070312,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 19,
+      "elapsedMs": 66380.65499973297,
+      "timestamp": "2026-12-04T13:59:02.585Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 718.9500122070312,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 20,
+      "elapsedMs": 66380.72500038147,
+      "timestamp": "2026-12-04T13:59:02.585Z"
+    },
+    {
+      "type": "click",
+      "target": "span",
+      "x": 1014,
+      "y": 718,
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 21,
+      "elapsedMs": 66380.73499965668,
+      "timestamp": "2026-12-04T13:59:02.585Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "gauge",
+      "sequence": 22,
+      "elapsedMs": 66380.85499954224,
+      "timestamp": "2026-12-04T13:59:02.585Z"
+    },
+    {
+      "type": "level-leave",
+      "level": "gauge",
+      "isTrusted": null,
+      "sequence": 23,
+      "elapsedMs": 66395.9549999237,
+      "timestamp": "2026-12-04T13:59:02.600Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "trace",
+      "isTrusted": null,
+      "sequence": 24,
+      "elapsedMs": 66396.72000026703,
+      "timestamp": "2026-12-04T13:59:02.601Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 25,
+      "elapsedMs": 66397.53999996185,
+      "timestamp": "2026-12-04T13:59:02.602Z"
+    },
+    {
+      "type": "signal",
+      "level": "helpdesk",
+      "name": "helpdesk-opened",
+      "isTrusted": null,
+      "sequence": 26,
+      "elapsedMs": 69399.76500034332,
+      "timestamp": "2026-12-04T13:59:05.604Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "svg",
+      "x": 268.3333333333333,
+      "y": 368.94419642857144,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 27,
+      "elapsedMs": 86093.5799999237,
+      "timestamp": "2026-12-04T13:59:22.298Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "button",
+      "x": 1053,
+      "y": 738.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 28,
+      "elapsedMs": 100328.65499973297,
+      "timestamp": "2026-12-04T13:59:36.533Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 1053,
+      "y": 738.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 29,
+      "elapsedMs": 100328.75500011444,
+      "timestamp": "2026-12-04T13:59:36.533Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 1053,
+      "y": 738.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 30,
+      "elapsedMs": 100328.81499958038,
+      "timestamp": "2026-12-04T13:59:36.533Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 1053,
+      "y": 738,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 31,
+      "elapsedMs": 100328.81999969482,
+      "timestamp": "2026-12-04T13:59:36.533Z"
+    },
+    {
+      "type": "signal",
+      "level": "helpdesk",
+      "name": "helpdesk-closed",
+      "isTrusted": null,
+      "sequence": 32,
+      "elapsedMs": 100328.85000038147,
+      "timestamp": "2026-12-04T13:59:36.533Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 369.55999755859375,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 33,
+      "elapsedMs": 104362.03999996185,
+      "timestamp": "2026-12-04T13:59:40.566Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 269.1400146484375,
+      "y": 369.55999755859375,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 34,
+      "elapsedMs": 104362.13000011444,
+      "timestamp": "2026-12-04T13:59:40.566Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 269.1400146484375,
+      "y": 369.55999755859375,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 35,
+      "elapsedMs": 104362.53499984741,
+      "timestamp": "2026-12-04T13:59:40.567Z"
+    },
+    {
+      "type": "attempt",
+      "level": "trace",
+      "attempt": 1,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 36,
+      "elapsedMs": 104362.60999965668,
+      "timestamp": "2026-12-04T13:59:40.567Z"
+    },
+    {
+      "type": "click",
+      "target": "svg",
+      "x": 269,
+      "y": 369,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 37,
+      "elapsedMs": 104363.13500022888,
+      "timestamp": "2026-12-04T13:59:40.567Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "g",
+      "x": 268.3333333333333,
+      "y": 368.94419642857144,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 38,
+      "elapsedMs": 113434.28499984741,
+      "timestamp": "2026-12-04T13:59:49.638Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "svg",
+      "x": 272.3466666666667,
+      "y": 374.4649107142857,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 39,
+      "elapsedMs": 113434.31499958038,
+      "timestamp": "2026-12-04T13:59:49.638Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 725.6666666666667,
+      "y": 372.453125,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 40,
+      "elapsedMs": 113434.53999996185,
+      "timestamp": "2026-12-04T13:59:49.639Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "g",
+      "x": 268.3333333333333,
+      "y": 368.94419642857144,
+      "isTrusted": false,
+      "level": "trace",
+      "sequence": 41,
+      "elapsedMs": 126709.64999961853,
+      "timestamp": "2026-12-04T14:00:02.914Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 42,
+      "elapsedMs": 144889.94499969482,
+      "timestamp": "2026-12-04T14:00:21.094Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 43,
+      "elapsedMs": 144890.56999969482,
+      "timestamp": "2026-12-04T14:00:21.095Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 44,
+      "elapsedMs": 149374.49499988556,
+      "timestamp": "2026-12-04T14:00:25.579Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 45,
+      "elapsedMs": 149375.0799999237,
+      "timestamp": "2026-12-04T14:00:25.579Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "Tab",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 46,
+      "elapsedMs": 154669.39999961853,
+      "timestamp": "2026-12-04T14:00:30.874Z"
+    },
+    {
+      "type": "keyup",
+      "target": "body",
+      "key": "Tab",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 47,
+      "elapsedMs": 154671.8949995041,
+      "timestamp": "2026-12-04T14:00:30.876Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 48,
+      "elapsedMs": 164323.1599998474,
+      "timestamp": "2026-12-04T14:00:40.527Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 49,
+      "elapsedMs": 164323.75,
+      "timestamp": "2026-12-04T14:00:40.528Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 50,
+      "elapsedMs": 164914.06999969482,
+      "timestamp": "2026-12-04T14:00:41.118Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 51,
+      "elapsedMs": 164914.64000034332,
+      "timestamp": "2026-12-04T14:00:41.119Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 52,
+      "elapsedMs": 165424.38000011444,
+      "timestamp": "2026-12-04T14:00:41.629Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 53,
+      "elapsedMs": 165424.9099998474,
+      "timestamp": "2026-12-04T14:00:41.629Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 54,
+      "elapsedMs": 165954.89000034332,
+      "timestamp": "2026-12-04T14:00:42.159Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 55,
+      "elapsedMs": 165955.3949995041,
+      "timestamp": "2026-12-04T14:00:42.160Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 56,
+      "elapsedMs": 166676.2049999237,
+      "timestamp": "2026-12-04T14:00:42.880Z"
+    },
+    {
+      "type": "attempt",
+      "level": "trace",
+      "attempt": 2,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 57,
+      "elapsedMs": 166676.2950000763,
+      "timestamp": "2026-12-04T14:00:42.880Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 58,
+      "elapsedMs": 166677.22999954224,
+      "timestamp": "2026-12-04T14:00:42.881Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 59,
+      "elapsedMs": 167198.26500034332,
+      "timestamp": "2026-12-04T14:00:43.402Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 60,
+      "elapsedMs": 167198.53999996185,
+      "timestamp": "2026-12-04T14:00:43.403Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 61,
+      "elapsedMs": 167726.89000034332,
+      "timestamp": "2026-12-04T14:00:43.931Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 62,
+      "elapsedMs": 167727.18500041962,
+      "timestamp": "2026-12-04T14:00:43.931Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 63,
+      "elapsedMs": 168247.67500019073,
+      "timestamp": "2026-12-04T14:00:44.452Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 64,
+      "elapsedMs": 168247.92500019073,
+      "timestamp": "2026-12-04T14:00:44.452Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 65,
+      "elapsedMs": 168793.6599998474,
+      "timestamp": "2026-12-04T14:00:44.998Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 66,
+      "elapsedMs": 168793.9099998474,
+      "timestamp": "2026-12-04T14:00:44.998Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 67,
+      "elapsedMs": 169418.58500003815,
+      "timestamp": "2026-12-04T14:00:45.623Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 68,
+      "elapsedMs": 169418.89000034332,
+      "timestamp": "2026-12-04T14:00:45.623Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 69,
+      "elapsedMs": 169916.56000041962,
+      "timestamp": "2026-12-04T14:00:46.121Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 70,
+      "elapsedMs": 169916.80000019073,
+      "timestamp": "2026-12-04T14:00:46.121Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 71,
+      "elapsedMs": 170407.28999996185,
+      "timestamp": "2026-12-04T14:00:46.611Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 72,
+      "elapsedMs": 170407.55500030518,
+      "timestamp": "2026-12-04T14:00:46.612Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 73,
+      "elapsedMs": 170960.1449995041,
+      "timestamp": "2026-12-04T14:00:47.164Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 74,
+      "elapsedMs": 170960.4099998474,
+      "timestamp": "2026-12-04T14:00:47.165Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 75,
+      "elapsedMs": 171630.44999980927,
+      "timestamp": "2026-12-04T14:00:47.835Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 76,
+      "elapsedMs": 171630.71000003815,
+      "timestamp": "2026-12-04T14:00:47.835Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 77,
+      "elapsedMs": 172171.0349998474,
+      "timestamp": "2026-12-04T14:00:48.375Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 78,
+      "elapsedMs": 172171.28999996185,
+      "timestamp": "2026-12-04T14:00:48.375Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 79,
+      "elapsedMs": 172713.77499961853,
+      "timestamp": "2026-12-04T14:00:48.918Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 80,
+      "elapsedMs": 172714.0450000763,
+      "timestamp": "2026-12-04T14:00:48.918Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 81,
+      "elapsedMs": 173226.31000041962,
+      "timestamp": "2026-12-04T14:00:49.431Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 82,
+      "elapsedMs": 173226.63000011444,
+      "timestamp": "2026-12-04T14:00:49.431Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 83,
+      "elapsedMs": 173720.73499965668,
+      "timestamp": "2026-12-04T14:00:49.925Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 84,
+      "elapsedMs": 173721.06000041962,
+      "timestamp": "2026-12-04T14:00:49.925Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 85,
+      "elapsedMs": 174405.56499958038,
+      "timestamp": "2026-12-04T14:00:50.610Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 86,
+      "elapsedMs": 174405.85499954224,
+      "timestamp": "2026-12-04T14:00:50.610Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 87,
+      "elapsedMs": 174992.26000022888,
+      "timestamp": "2026-12-04T14:00:51.196Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 88,
+      "elapsedMs": 174992.5349998474,
+      "timestamp": "2026-12-04T14:00:51.197Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 89,
+      "elapsedMs": 175587.0450000763,
+      "timestamp": "2026-12-04T14:00:51.791Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 90,
+      "elapsedMs": 175587.31499958038,
+      "timestamp": "2026-12-04T14:00:51.792Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 91,
+      "elapsedMs": 203374.64999961853,
+      "timestamp": "2026-12-04T14:01:19.579Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 92,
+      "elapsedMs": 203375.2049999237,
+      "timestamp": "2026-12-04T14:01:19.579Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 93,
+      "elapsedMs": 203900.4099998474,
+      "timestamp": "2026-12-04T14:01:20.105Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 94,
+      "elapsedMs": 203900.8299999237,
+      "timestamp": "2026-12-04T14:01:20.105Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 95,
+      "elapsedMs": 229602.26500034332,
+      "timestamp": "2026-12-04T14:01:45.806Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 96,
+      "elapsedMs": 229602.78999996185,
+      "timestamp": "2026-12-04T14:01:45.807Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 97,
+      "elapsedMs": 230115.06000041962,
+      "timestamp": "2026-12-04T14:01:46.319Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 98,
+      "elapsedMs": 230115.52999973297,
+      "timestamp": "2026-12-04T14:01:46.320Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 99,
+      "elapsedMs": 230729.24499988556,
+      "timestamp": "2026-12-04T14:01:46.933Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 100,
+      "elapsedMs": 230729.72000026703,
+      "timestamp": "2026-12-04T14:01:46.934Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 101,
+      "elapsedMs": 231218.56999969482,
+      "timestamp": "2026-12-04T14:01:47.423Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 102,
+      "elapsedMs": 231219.03999996185,
+      "timestamp": "2026-12-04T14:01:47.423Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 103,
+      "elapsedMs": 231927.97500038147,
+      "timestamp": "2026-12-04T14:01:48.132Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 104,
+      "elapsedMs": 231928.60499954224,
+      "timestamp": "2026-12-04T14:01:48.133Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 105,
+      "elapsedMs": 232444.02999973297,
+      "timestamp": "2026-12-04T14:01:48.648Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 106,
+      "elapsedMs": 232444.5450000763,
+      "timestamp": "2026-12-04T14:01:48.649Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 107,
+      "elapsedMs": 232970.42500019073,
+      "timestamp": "2026-12-04T14:01:49.175Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 108,
+      "elapsedMs": 232970.875,
+      "timestamp": "2026-12-04T14:01:49.175Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 109,
+      "elapsedMs": 233698.35499954224,
+      "timestamp": "2026-12-04T14:01:49.903Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 110,
+      "elapsedMs": 233698.88000011444,
+      "timestamp": "2026-12-04T14:01:49.903Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 111,
+      "elapsedMs": 234219.7950000763,
+      "timestamp": "2026-12-04T14:01:50.424Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 112,
+      "elapsedMs": 234220.30000019073,
+      "timestamp": "2026-12-04T14:01:50.425Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 113,
+      "elapsedMs": 234756.1700000763,
+      "timestamp": "2026-12-04T14:01:50.960Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 114,
+      "elapsedMs": 234756.64999961853,
+      "timestamp": "2026-12-04T14:01:50.961Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 115,
+      "elapsedMs": 235242.88000011444,
+      "timestamp": "2026-12-04T14:01:51.447Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 116,
+      "elapsedMs": 235243.32499980927,
+      "timestamp": "2026-12-04T14:01:51.448Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 117,
+      "elapsedMs": 235745.57499980927,
+      "timestamp": "2026-12-04T14:01:51.950Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 118,
+      "elapsedMs": 235746.06499958038,
+      "timestamp": "2026-12-04T14:01:51.950Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 119,
+      "elapsedMs": 236255.28999996185,
+      "timestamp": "2026-12-04T14:01:52.460Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 120,
+      "elapsedMs": 236255.78999996185,
+      "timestamp": "2026-12-04T14:01:52.460Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 121,
+      "elapsedMs": 236789.18000030518,
+      "timestamp": "2026-12-04T14:01:52.993Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 122,
+      "elapsedMs": 236789.73999977112,
+      "timestamp": "2026-12-04T14:01:52.994Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 123,
+      "elapsedMs": 237455.18999958038,
+      "timestamp": "2026-12-04T14:01:53.659Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 124,
+      "elapsedMs": 237455.72999954224,
+      "timestamp": "2026-12-04T14:01:53.660Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 125,
+      "elapsedMs": 237981.6700000763,
+      "timestamp": "2026-12-04T14:01:54.186Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 126,
+      "elapsedMs": 237982.625,
+      "timestamp": "2026-12-04T14:01:54.187Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 127,
+      "elapsedMs": 238509.9650001526,
+      "timestamp": "2026-12-04T14:01:54.714Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 128,
+      "elapsedMs": 238510.43999958038,
+      "timestamp": "2026-12-04T14:01:54.715Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 129,
+      "elapsedMs": 239025.75,
+      "timestamp": "2026-12-04T14:01:55.230Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 130,
+      "elapsedMs": 239026.24499988556,
+      "timestamp": "2026-12-04T14:01:55.230Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 131,
+      "elapsedMs": 239550.76000022888,
+      "timestamp": "2026-12-04T14:01:55.755Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 132,
+      "elapsedMs": 239551.26500034332,
+      "timestamp": "2026-12-04T14:01:55.755Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 133,
+      "elapsedMs": 240143.30000019073,
+      "timestamp": "2026-12-04T14:01:56.348Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 134,
+      "elapsedMs": 240143.76500034332,
+      "timestamp": "2026-12-04T14:01:56.348Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 135,
+      "elapsedMs": 240658.06999969482,
+      "timestamp": "2026-12-04T14:01:56.862Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 136,
+      "elapsedMs": 240658.49499988556,
+      "timestamp": "2026-12-04T14:01:56.863Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 137,
+      "elapsedMs": 241173.07499980927,
+      "timestamp": "2026-12-04T14:01:57.377Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 138,
+      "elapsedMs": 241173.625,
+      "timestamp": "2026-12-04T14:01:57.378Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 139,
+      "elapsedMs": 241671.1449995041,
+      "timestamp": "2026-12-04T14:01:57.875Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 140,
+      "elapsedMs": 241671.61999988556,
+      "timestamp": "2026-12-04T14:01:57.876Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 141,
+      "elapsedMs": 242174.46000003815,
+      "timestamp": "2026-12-04T14:01:58.379Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 142,
+      "elapsedMs": 242174.97500038147,
+      "timestamp": "2026-12-04T14:01:58.379Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 143,
+      "elapsedMs": 242695.77499961853,
+      "timestamp": "2026-12-04T14:01:58.900Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 144,
+      "elapsedMs": 242696.22500038147,
+      "timestamp": "2026-12-04T14:01:58.900Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 145,
+      "elapsedMs": 250864.56999969482,
+      "timestamp": "2026-12-04T14:02:07.069Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 146,
+      "elapsedMs": 250865.11999988556,
+      "timestamp": "2026-12-04T14:02:07.069Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 147,
+      "elapsedMs": 251361.25,
+      "timestamp": "2026-12-04T14:02:07.565Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 148,
+      "elapsedMs": 251361.7849998474,
+      "timestamp": "2026-12-04T14:02:07.566Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 149,
+      "elapsedMs": 251950.0349998474,
+      "timestamp": "2026-12-04T14:02:08.154Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 150,
+      "elapsedMs": 251950.5,
+      "timestamp": "2026-12-04T14:02:08.155Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 151,
+      "elapsedMs": 252430.2950000763,
+      "timestamp": "2026-12-04T14:02:08.635Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 152,
+      "elapsedMs": 252430.81000041962,
+      "timestamp": "2026-12-04T14:02:08.635Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 153,
+      "elapsedMs": 252924.63000011444,
+      "timestamp": "2026-12-04T14:02:09.129Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 154,
+      "elapsedMs": 252925.10999965668,
+      "timestamp": "2026-12-04T14:02:09.129Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 155,
+      "elapsedMs": 253425.35999965668,
+      "timestamp": "2026-12-04T14:02:09.630Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 156,
+      "elapsedMs": 253425.83500003815,
+      "timestamp": "2026-12-04T14:02:09.630Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 157,
+      "elapsedMs": 254003.51500034332,
+      "timestamp": "2026-12-04T14:02:10.208Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 158,
+      "elapsedMs": 254003.93999958038,
+      "timestamp": "2026-12-04T14:02:10.208Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 159,
+      "elapsedMs": 254495.25,
+      "timestamp": "2026-12-04T14:02:10.699Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 160,
+      "elapsedMs": 254495.7049999237,
+      "timestamp": "2026-12-04T14:02:10.700Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 161,
+      "elapsedMs": 255022.625,
+      "timestamp": "2026-12-04T14:02:11.227Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 162,
+      "elapsedMs": 255023.09500026703,
+      "timestamp": "2026-12-04T14:02:11.227Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 163,
+      "elapsedMs": 255559.51000022888,
+      "timestamp": "2026-12-04T14:02:11.764Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 164,
+      "elapsedMs": 255560.01000022888,
+      "timestamp": "2026-12-04T14:02:11.764Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 165,
+      "elapsedMs": 256122.72500038147,
+      "timestamp": "2026-12-04T14:02:12.327Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 166,
+      "elapsedMs": 256123.2150001526,
+      "timestamp": "2026-12-04T14:02:12.327Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 167,
+      "elapsedMs": 256652.375,
+      "timestamp": "2026-12-04T14:02:12.857Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 168,
+      "elapsedMs": 256652.8949995041,
+      "timestamp": "2026-12-04T14:02:12.857Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 169,
+      "elapsedMs": 257158.71000003815,
+      "timestamp": "2026-12-04T14:02:13.363Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 170,
+      "elapsedMs": 257159.125,
+      "timestamp": "2026-12-04T14:02:13.363Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 171,
+      "elapsedMs": 257699.73999977112,
+      "timestamp": "2026-12-04T14:02:13.904Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 172,
+      "elapsedMs": 257700.22000026703,
+      "timestamp": "2026-12-04T14:02:13.904Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 173,
+      "elapsedMs": 258226.25,
+      "timestamp": "2026-12-04T14:02:14.430Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 174,
+      "elapsedMs": 258226.9200000763,
+      "timestamp": "2026-12-04T14:02:14.431Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 175,
+      "elapsedMs": 258722.39999961853,
+      "timestamp": "2026-12-04T14:02:14.927Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 176,
+      "elapsedMs": 258722.89000034332,
+      "timestamp": "2026-12-04T14:02:14.927Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 177,
+      "elapsedMs": 259293.51500034332,
+      "timestamp": "2026-12-04T14:02:15.498Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 178,
+      "elapsedMs": 259293.99499988556,
+      "timestamp": "2026-12-04T14:02:15.498Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 179,
+      "elapsedMs": 259793.67500019073,
+      "timestamp": "2026-12-04T14:02:15.998Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 180,
+      "elapsedMs": 259794.09500026703,
+      "timestamp": "2026-12-04T14:02:15.998Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 181,
+      "elapsedMs": 260306.76500034332,
+      "timestamp": "2026-12-04T14:02:16.511Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 182,
+      "elapsedMs": 260307.25500011444,
+      "timestamp": "2026-12-04T14:02:16.511Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 183,
+      "elapsedMs": 260859.2849998474,
+      "timestamp": "2026-12-04T14:02:17.064Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 184,
+      "elapsedMs": 260859.81499958038,
+      "timestamp": "2026-12-04T14:02:17.064Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 185,
+      "elapsedMs": 261355.19499969482,
+      "timestamp": "2026-12-04T14:02:17.559Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 186,
+      "elapsedMs": 261355.6599998474,
+      "timestamp": "2026-12-04T14:02:17.560Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 187,
+      "elapsedMs": 261869.73999977112,
+      "timestamp": "2026-12-04T14:02:18.074Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 188,
+      "elapsedMs": 261870.31000041962,
+      "timestamp": "2026-12-04T14:02:18.075Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 189,
+      "elapsedMs": 262356.1400003433,
+      "timestamp": "2026-12-04T14:02:18.560Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 190,
+      "elapsedMs": 262356.625,
+      "timestamp": "2026-12-04T14:02:18.561Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 191,
+      "elapsedMs": 262908.5900001526,
+      "timestamp": "2026-12-04T14:02:19.113Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 192,
+      "elapsedMs": 262909.0649995804,
+      "timestamp": "2026-12-04T14:02:19.113Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 193,
+      "elapsedMs": 263429.2600002289,
+      "timestamp": "2026-12-04T14:02:19.633Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 194,
+      "elapsedMs": 263429.7600002289,
+      "timestamp": "2026-12-04T14:02:19.634Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 195,
+      "elapsedMs": 268718.2849998474,
+      "timestamp": "2026-12-04T14:02:24.923Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 196,
+      "elapsedMs": 268718.8050003052,
+      "timestamp": "2026-12-04T14:02:24.923Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 197,
+      "elapsedMs": 269301.10000038147,
+      "timestamp": "2026-12-04T14:02:25.505Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 198,
+      "elapsedMs": 269301.5649995804,
+      "timestamp": "2026-12-04T14:02:25.506Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 199,
+      "elapsedMs": 269959.5699996948,
+      "timestamp": "2026-12-04T14:02:26.164Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 200,
+      "elapsedMs": 269960.03999996185,
+      "timestamp": "2026-12-04T14:02:26.164Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 201,
+      "elapsedMs": 270483.625,
+      "timestamp": "2026-12-04T14:02:26.688Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 202,
+      "elapsedMs": 270484.10499954224,
+      "timestamp": "2026-12-04T14:02:26.688Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 203,
+      "elapsedMs": 271007.49499988556,
+      "timestamp": "2026-12-04T14:02:27.212Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 204,
+      "elapsedMs": 271008.0349998474,
+      "timestamp": "2026-12-04T14:02:27.212Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 205,
+      "elapsedMs": 271585.8100004196,
+      "timestamp": "2026-12-04T14:02:27.790Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 206,
+      "elapsedMs": 271586.2849998474,
+      "timestamp": "2026-12-04T14:02:27.791Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 207,
+      "elapsedMs": 272132.220000267,
+      "timestamp": "2026-12-04T14:02:28.336Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 208,
+      "elapsedMs": 272132.71000003815,
+      "timestamp": "2026-12-04T14:02:28.337Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 209,
+      "elapsedMs": 272682.9899997711,
+      "timestamp": "2026-12-04T14:02:28.887Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 210,
+      "elapsedMs": 272683.41499996185,
+      "timestamp": "2026-12-04T14:02:28.888Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 211,
+      "elapsedMs": 274212.1850004196,
+      "timestamp": "2026-12-04T14:02:30.416Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 212,
+      "elapsedMs": 274212.69999980927,
+      "timestamp": "2026-12-04T14:02:30.417Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 213,
+      "elapsedMs": 274759.1449995041,
+      "timestamp": "2026-12-04T14:02:30.963Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 214,
+      "elapsedMs": 274759.61999988556,
+      "timestamp": "2026-12-04T14:02:30.964Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 215,
+      "elapsedMs": 275301.1149997711,
+      "timestamp": "2026-12-04T14:02:31.505Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 216,
+      "elapsedMs": 275301.5550003052,
+      "timestamp": "2026-12-04T14:02:31.506Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 217,
+      "elapsedMs": 275981.24499988556,
+      "timestamp": "2026-12-04T14:02:32.185Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 218,
+      "elapsedMs": 275981.7150001526,
+      "timestamp": "2026-12-04T14:02:32.186Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 219,
+      "elapsedMs": 276488.60000038147,
+      "timestamp": "2026-12-04T14:02:32.693Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 220,
+      "elapsedMs": 276489.0699996948,
+      "timestamp": "2026-12-04T14:02:32.693Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 221,
+      "elapsedMs": 277035.4549999237,
+      "timestamp": "2026-12-04T14:02:33.240Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 222,
+      "elapsedMs": 277035.89999961853,
+      "timestamp": "2026-12-04T14:02:33.240Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 223,
+      "elapsedMs": 277577.69999980927,
+      "timestamp": "2026-12-04T14:02:33.782Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 224,
+      "elapsedMs": 277578.21000003815,
+      "timestamp": "2026-12-04T14:02:33.782Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 225,
+      "elapsedMs": 278139.2650003433,
+      "timestamp": "2026-12-04T14:02:34.343Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 226,
+      "elapsedMs": 278139.7150001526,
+      "timestamp": "2026-12-04T14:02:34.344Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 227,
+      "elapsedMs": 278705.11999988556,
+      "timestamp": "2026-12-04T14:02:34.909Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 228,
+      "elapsedMs": 278705.6149997711,
+      "timestamp": "2026-12-04T14:02:34.910Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 229,
+      "elapsedMs": 279185.1700000763,
+      "timestamp": "2026-12-04T14:02:35.389Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 230,
+      "elapsedMs": 279185.595000267,
+      "timestamp": "2026-12-04T14:02:35.390Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 231,
+      "elapsedMs": 279738.21000003815,
+      "timestamp": "2026-12-04T14:02:35.942Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 232,
+      "elapsedMs": 279738.7600002289,
+      "timestamp": "2026-12-04T14:02:35.943Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 233,
+      "elapsedMs": 280238.3400001526,
+      "timestamp": "2026-12-04T14:02:36.443Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 234,
+      "elapsedMs": 280238.8199996948,
+      "timestamp": "2026-12-04T14:02:36.443Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 235,
+      "elapsedMs": 280722.9350004196,
+      "timestamp": "2026-12-04T14:02:36.927Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowDown",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 236,
+      "elapsedMs": 280723.41499996185,
+      "timestamp": "2026-12-04T14:02:36.928Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 237,
+      "elapsedMs": 281229.22500038147,
+      "timestamp": "2026-12-04T14:02:37.433Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 238,
+      "elapsedMs": 281229.66499996185,
+      "timestamp": "2026-12-04T14:02:37.434Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 239,
+      "elapsedMs": 285842.14999961853,
+      "timestamp": "2026-12-04T14:02:42.046Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 240,
+      "elapsedMs": 285842.6449995041,
+      "timestamp": "2026-12-04T14:02:42.047Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 241,
+      "elapsedMs": 286433.345000267,
+      "timestamp": "2026-12-04T14:02:42.638Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 242,
+      "elapsedMs": 286433.875,
+      "timestamp": "2026-12-04T14:02:42.638Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 243,
+      "elapsedMs": 287009.2650003433,
+      "timestamp": "2026-12-04T14:02:43.213Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 244,
+      "elapsedMs": 287009.72999954224,
+      "timestamp": "2026-12-04T14:02:43.214Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 245,
+      "elapsedMs": 287521.71000003815,
+      "timestamp": "2026-12-04T14:02:43.726Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 246,
+      "elapsedMs": 287522.1700000763,
+      "timestamp": "2026-12-04T14:02:43.726Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 247,
+      "elapsedMs": 288031.970000267,
+      "timestamp": "2026-12-04T14:02:44.236Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 248,
+      "elapsedMs": 288032.4300003052,
+      "timestamp": "2026-12-04T14:02:44.237Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 249,
+      "elapsedMs": 288540.77499961853,
+      "timestamp": "2026-12-04T14:02:44.745Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 250,
+      "elapsedMs": 288541.279999733,
+      "timestamp": "2026-12-04T14:02:44.746Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 251,
+      "elapsedMs": 289063.6700000763,
+      "timestamp": "2026-12-04T14:02:45.268Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 252,
+      "elapsedMs": 289064.1800003052,
+      "timestamp": "2026-12-04T14:02:45.268Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 253,
+      "elapsedMs": 289709.42500019073,
+      "timestamp": "2026-12-04T14:02:45.914Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 254,
+      "elapsedMs": 289709.9549999237,
+      "timestamp": "2026-12-04T14:02:45.914Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 255,
+      "elapsedMs": 290192.1850004196,
+      "timestamp": "2026-12-04T14:02:46.396Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 256,
+      "elapsedMs": 290192.64999961853,
+      "timestamp": "2026-12-04T14:02:46.397Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 257,
+      "elapsedMs": 290836.4099998474,
+      "timestamp": "2026-12-04T14:02:47.041Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 258,
+      "elapsedMs": 290836.8900003433,
+      "timestamp": "2026-12-04T14:02:47.041Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 259,
+      "elapsedMs": 291361.529999733,
+      "timestamp": "2026-12-04T14:02:47.566Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 260,
+      "elapsedMs": 291361.99499988556,
+      "timestamp": "2026-12-04T14:02:47.566Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 261,
+      "elapsedMs": 291898.1099996567,
+      "timestamp": "2026-12-04T14:02:48.102Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 262,
+      "elapsedMs": 291898.6099996567,
+      "timestamp": "2026-12-04T14:02:48.103Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 263,
+      "elapsedMs": 292378.4549999237,
+      "timestamp": "2026-12-04T14:02:48.583Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 264,
+      "elapsedMs": 292378.89999961853,
+      "timestamp": "2026-12-04T14:02:48.583Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 265,
+      "elapsedMs": 292909.4449996948,
+      "timestamp": "2026-12-04T14:02:49.114Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 266,
+      "elapsedMs": 292909.9099998474,
+      "timestamp": "2026-12-04T14:02:49.114Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 267,
+      "elapsedMs": 293423.5900001526,
+      "timestamp": "2026-12-04T14:02:49.628Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 268,
+      "elapsedMs": 293424.0699996948,
+      "timestamp": "2026-12-04T14:02:49.628Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 269,
+      "elapsedMs": 294077.44999980927,
+      "timestamp": "2026-12-04T14:02:50.282Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 270,
+      "elapsedMs": 294077.88000011444,
+      "timestamp": "2026-12-04T14:02:50.282Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 271,
+      "elapsedMs": 294606.125,
+      "timestamp": "2026-12-04T14:02:50.810Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 272,
+      "elapsedMs": 294606.60000038147,
+      "timestamp": "2026-12-04T14:02:50.811Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 273,
+      "elapsedMs": 295183.4399995804,
+      "timestamp": "2026-12-04T14:02:51.388Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 274,
+      "elapsedMs": 295184.00500011444,
+      "timestamp": "2026-12-04T14:02:51.388Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 275,
+      "elapsedMs": 295656.05000019073,
+      "timestamp": "2026-12-04T14:02:51.860Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 276,
+      "elapsedMs": 295656.5100002289,
+      "timestamp": "2026-12-04T14:02:51.861Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 277,
+      "elapsedMs": 296180.28999996185,
+      "timestamp": "2026-12-04T14:02:52.385Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "ArrowUp",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 278,
+      "elapsedMs": 296180.7950000763,
+      "timestamp": "2026-12-04T14:02:52.385Z"
+    },
+    {
+      "type": "keydown",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 279,
+      "elapsedMs": 300369.17500019073,
+      "timestamp": "2026-12-04T14:02:56.573Z"
+    },
+    {
+      "type": "attempt",
+      "level": "trace",
+      "attempt": 3,
+      "passed": true,
+      "isTrusted": true,
+      "sequence": 280,
+      "elapsedMs": 300369.2399997711,
+      "timestamp": "2026-12-04T14:02:56.573Z"
+    },
+    {
+      "type": "keyup",
+      "target": "g",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 281,
+      "elapsedMs": 300370.05000019073,
+      "timestamp": "2026-12-04T14:02:56.574Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 722.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 282,
+      "elapsedMs": 304436.42500019073,
+      "timestamp": "2026-12-04T14:03:00.641Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 722.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 283,
+      "elapsedMs": 304436.595000267,
+      "timestamp": "2026-12-04T14:03:00.641Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 722.4600219726562,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 284,
+      "elapsedMs": 304436.67500019073,
+      "timestamp": "2026-12-04T14:03:00.641Z"
+    },
+    {
+      "type": "click",
+      "target": "span",
+      "x": 1014,
+      "y": 722,
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 285,
+      "elapsedMs": 304436.6800003052,
+      "timestamp": "2026-12-04T14:03:00.641Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "trace",
+      "sequence": 286,
+      "elapsedMs": 304436.80000019073,
+      "timestamp": "2026-12-04T14:03:00.641Z"
+    },
+    {
+      "type": "level-leave",
+      "level": "trace",
+      "isTrusted": null,
+      "sequence": 287,
+      "elapsedMs": 304454.1149997711,
+      "timestamp": "2026-12-04T14:03:00.658Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "gate",
+      "isTrusted": null,
+      "sequence": 288,
+      "elapsedMs": 304454.9350004196,
+      "timestamp": "2026-12-04T14:03:00.659Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 289,
+      "elapsedMs": 304455.4350004196,
+      "timestamp": "2026-12-04T14:03:00.660Z"
+    },
+    {
+      "type": "signal",
+      "level": "gate",
+      "name": "gate-false-done",
+      "isTrusted": null,
+      "sequence": 290,
+      "elapsedMs": 304721.80000019073,
+      "timestamp": "2026-12-04T14:03:00.926Z"
+    },
+    {
+      "type": "signal",
+      "level": "gate",
+      "name": "gate-false-ready",
+      "isTrusted": null,
+      "sequence": 291,
+      "elapsedMs": 306472.02499961853,
+      "timestamp": "2026-12-04T14:03:02.676Z"
+    },
+    {
+      "type": "signal",
+      "level": "gate",
+      "name": "gate-green",
+      "isTrusted": null,
+      "sequence": 292,
+      "elapsedMs": 309357.0199995041,
+      "timestamp": "2026-12-04T14:03:05.561Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "button",
+      "x": 273.2799987792969,
+      "y": 406.95001220703125,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 293,
+      "elapsedMs": 311924.9399995804,
+      "timestamp": "2026-12-04T14:03:08.129Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "button",
+      "x": 273.2799987792969,
+      "y": 406.95001220703125,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 294,
+      "elapsedMs": 311925.00500011444,
+      "timestamp": "2026-12-04T14:03:08.129Z"
+    },
+    {
+      "type": "click",
+      "target": "button",
+      "x": 273,
+      "y": 406,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 295,
+      "elapsedMs": 311925.0150003433,
+      "timestamp": "2026-12-04T14:03:08.129Z"
+    },
+    {
+      "type": "attempt",
+      "level": "gate",
+      "attempt": 1,
+      "passed": true,
+      "isTrusted": true,
+      "sequence": 296,
+      "elapsedMs": 311925.0649995804,
+      "timestamp": "2026-12-04T14:03:08.129Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 508.95001220703125,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 297,
+      "elapsedMs": 315337.57499980927,
+      "timestamp": "2026-12-04T14:03:11.542Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "span",
+      "x": 1014.1400146484375,
+      "y": 508.95001220703125,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 298,
+      "elapsedMs": 315337.625,
+      "timestamp": "2026-12-04T14:03:11.542Z"
+    },
+    {
+      "type": "click",
+      "target": "span",
+      "x": 1014,
+      "y": 508,
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 299,
+      "elapsedMs": 315337.6350002289,
+      "timestamp": "2026-12-04T14:03:11.542Z"
+    },
+    {
+      "type": "navigation",
+      "event": "popstate",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "gate",
+      "sequence": 300,
+      "elapsedMs": 315337.75,
+      "timestamp": "2026-12-04T14:03:11.542Z"
+    },
+    {
+      "type": "level-leave",
+      "level": "gate",
+      "isTrusted": null,
+      "sequence": 301,
+      "elapsedMs": 315353.6350002289,
+      "timestamp": "2026-12-04T14:03:11.558Z"
+    },
+    {
+      "type": "level-enter",
+      "level": "seal",
+      "isTrusted": null,
+      "sequence": 302,
+      "elapsedMs": 315354.35000038147,
+      "timestamp": "2026-12-04T14:03:11.559Z"
+    },
+    {
+      "type": "navigation",
+      "event": "hashchange",
+      "route": "level",
+      "from": "level",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 303,
+      "elapsedMs": 315354.8149995804,
+      "timestamp": "2026-12-04T14:03:11.559Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 304,
+      "elapsedMs": 337070.22500038147,
+      "timestamp": "2026-12-04T14:03:33.274Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "Space",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 305,
+      "elapsedMs": 337073.16499996185,
+      "timestamp": "2026-12-04T14:03:33.277Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 306,
+      "elapsedMs": 337600.2049999237,
+      "timestamp": "2026-12-04T14:03:33.804Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 307,
+      "elapsedMs": 337600.4849996567,
+      "timestamp": "2026-12-04T14:03:33.805Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 308,
+      "elapsedMs": 338121.7699995041,
+      "timestamp": "2026-12-04T14:03:34.326Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 309,
+      "elapsedMs": 338122.05000019073,
+      "timestamp": "2026-12-04T14:03:34.326Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 310,
+      "elapsedMs": 338643.33500003815,
+      "timestamp": "2026-12-04T14:03:34.848Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 311,
+      "elapsedMs": 338643.60499954224,
+      "timestamp": "2026-12-04T14:03:34.848Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 312,
+      "elapsedMs": 339184.9650001526,
+      "timestamp": "2026-12-04T14:03:35.389Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 313,
+      "elapsedMs": 339185.2650003433,
+      "timestamp": "2026-12-04T14:03:35.390Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 314,
+      "elapsedMs": 339785.0199995041,
+      "timestamp": "2026-12-04T14:03:35.989Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 315,
+      "elapsedMs": 339785.35000038147,
+      "timestamp": "2026-12-04T14:03:35.990Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 316,
+      "elapsedMs": 340264.8100004196,
+      "timestamp": "2026-12-04T14:03:36.469Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 317,
+      "elapsedMs": 340265.0799999237,
+      "timestamp": "2026-12-04T14:03:36.469Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 318,
+      "elapsedMs": 340808.6800003052,
+      "timestamp": "2026-12-04T14:03:37.013Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 319,
+      "elapsedMs": 340808.97500038147,
+      "timestamp": "2026-12-04T14:03:37.013Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 320,
+      "elapsedMs": 341313.97999954224,
+      "timestamp": "2026-12-04T14:03:37.518Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 321,
+      "elapsedMs": 341314.2650003433,
+      "timestamp": "2026-12-04T14:03:37.519Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 322,
+      "elapsedMs": 342083.28999996185,
+      "timestamp": "2026-12-04T14:03:38.288Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 323,
+      "elapsedMs": 342083.5550003052,
+      "timestamp": "2026-12-04T14:03:38.288Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 324,
+      "elapsedMs": 342569.3900003433,
+      "timestamp": "2026-12-04T14:03:38.774Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 325,
+      "elapsedMs": 342569.6700000763,
+      "timestamp": "2026-12-04T14:03:38.774Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 326,
+      "elapsedMs": 343091.85499954224,
+      "timestamp": "2026-12-04T14:03:39.296Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 327,
+      "elapsedMs": 343092.11999988556,
+      "timestamp": "2026-12-04T14:03:39.296Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 328,
+      "elapsedMs": 343622.3050003052,
+      "timestamp": "2026-12-04T14:03:39.827Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 329,
+      "elapsedMs": 343622.5550003052,
+      "timestamp": "2026-12-04T14:03:39.827Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 330,
+      "elapsedMs": 344113.11999988556,
+      "timestamp": "2026-12-04T14:03:40.317Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 331,
+      "elapsedMs": 344113.3850002289,
+      "timestamp": "2026-12-04T14:03:40.318Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 332,
+      "elapsedMs": 344653.4300003052,
+      "timestamp": "2026-12-04T14:03:40.858Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 333,
+      "elapsedMs": 344653.7049999237,
+      "timestamp": "2026-12-04T14:03:40.858Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 334,
+      "elapsedMs": 345161.7399997711,
+      "timestamp": "2026-12-04T14:03:41.366Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 335,
+      "elapsedMs": 345161.99499988556,
+      "timestamp": "2026-12-04T14:03:41.366Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 336,
+      "elapsedMs": 345712.5450000763,
+      "timestamp": "2026-12-04T14:03:41.917Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 337,
+      "elapsedMs": 345712.779999733,
+      "timestamp": "2026-12-04T14:03:41.917Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 338,
+      "elapsedMs": 346266.9549999237,
+      "timestamp": "2026-12-04T14:03:42.471Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 339,
+      "elapsedMs": 346267.220000267,
+      "timestamp": "2026-12-04T14:03:42.471Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 340,
+      "elapsedMs": 346799.3100004196,
+      "timestamp": "2026-12-04T14:03:43.004Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 341,
+      "elapsedMs": 346799.5799999237,
+      "timestamp": "2026-12-04T14:03:43.004Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 342,
+      "elapsedMs": 347344.1099996567,
+      "timestamp": "2026-12-04T14:03:43.548Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 343,
+      "elapsedMs": 347344.41499996185,
+      "timestamp": "2026-12-04T14:03:43.549Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 344,
+      "elapsedMs": 347866.4549999237,
+      "timestamp": "2026-12-04T14:03:44.071Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 345,
+      "elapsedMs": 347866.7150001526,
+      "timestamp": "2026-12-04T14:03:44.071Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 346,
+      "elapsedMs": 348388.5799999237,
+      "timestamp": "2026-12-04T14:03:44.593Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 347,
+      "elapsedMs": 348388.8400001526,
+      "timestamp": "2026-12-04T14:03:44.593Z"
+    },
+    {
+      "type": "keydown",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 348,
+      "elapsedMs": 348893.529999733,
+      "timestamp": "2026-12-04T14:03:45.098Z"
+    },
+    {
+      "type": "keyup",
+      "target": "h1",
+      "key": "ArrowRight",
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 349,
+      "elapsedMs": 348893.7950000763,
+      "timestamp": "2026-12-04T14:03:45.098Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "g",
+      "x": 263.6666666666667,
+      "y": 349.703125,
+      "isTrusted": false,
+      "level": "seal",
+      "sequence": 350,
+      "elapsedMs": 378596.83500003815,
+      "timestamp": "2026-12-04T14:04:14.801Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 264.5,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 351,
+      "elapsedMs": 388217.029999733,
+      "timestamp": "2026-12-04T14:04:24.421Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 264.5,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 352,
+      "elapsedMs": 388217.3599996567,
+      "timestamp": "2026-12-04T14:04:24.422Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "svg",
+      "x": 469.0899963378906,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 353,
+      "elapsedMs": 388266.9899997711,
+      "timestamp": "2026-12-04T14:04:24.471Z"
+    },
+    {
+      "type": "signal",
+      "level": "seal",
+      "name": "notch-moved",
+      "isTrusted": null,
+      "sequence": 354,
+      "elapsedMs": 388267.0550003052,
+      "timestamp": "2026-12-04T14:04:24.471Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 469.0899963378906,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 355,
+      "elapsedMs": 388268.2349996567,
+      "timestamp": "2026-12-04T14:04:24.472Z"
+    },
+    {
+      "type": "attempt",
+      "level": "seal",
+      "attempt": 1,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 356,
+      "elapsedMs": 388268.279999733,
+      "timestamp": "2026-12-04T14:04:24.473Z"
+    },
+    {
+      "type": "click",
+      "target": "svg",
+      "x": 469,
+      "y": 349,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 357,
+      "elapsedMs": 388268.85000038147,
+      "timestamp": "2026-12-04T14:04:24.473Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "circle",
+      "x": 264.5,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 358,
+      "elapsedMs": 407731.9200000763,
+      "timestamp": "2026-12-04T14:04:43.936Z"
+    },
+    {
+      "type": "pointerdown",
+      "target": "circle",
+      "x": 264.5,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 359,
+      "elapsedMs": 407732.1899995804,
+      "timestamp": "2026-12-04T14:04:43.936Z"
+    },
+    {
+      "type": "pointermove",
+      "target": "svg",
+      "x": 596.969970703125,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 360,
+      "elapsedMs": 407781.60000038147,
+      "timestamp": "2026-12-04T14:04:43.986Z"
+    },
+    {
+      "type": "pointerup",
+      "target": "svg",
+      "x": 596.969970703125,
+      "y": 349.70001220703125,
+      "isTrusted": true,
+      "level": "seal",
+      "sequence": 361,
+      "elapsedMs": 407782.654999733,
+      "timestamp": "2026-12-04T14:04:43.987Z"
+    },
+    {
+      "type": "attempt",
+      "level": "seal",
+      "attempt": 2,
+      "passed": false,
+      "isTrusted": true,
+      "sequence": 362,
+      "elapsedMs": 407782.69999980927,
+      "timestamp": "2026-12-04T14:04:43.987Z"
+    }
+  ]
+}
