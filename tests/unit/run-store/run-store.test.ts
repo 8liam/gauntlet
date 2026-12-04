@@ -85,6 +85,13 @@ describe('start', () => {
     });
   });
 
+  it('clamps a zero sized window so the log stays valid', () => {
+    vi.stubGlobal('window', { innerWidth: 0, innerHeight: 0, matchMedia: () => ({ matches: false }) });
+    const state = createRunStore().start('agent');
+    expect(SessionStateSchema.safeParse(state).success).toBe(true);
+    expect(state.log.events[0]).toMatchObject({ viewport: { width: 1, height: 1 } });
+  });
+
   it('cuts an overlong user agent to the schema limit', () => {
     userAgent = 'x'.repeat(USER_AGENT_MAX_CHARS + 100);
     const state = createRunStore().start('agent');
@@ -191,6 +198,17 @@ describe('persist and restore', () => {
       storage.data.set(SESSION_STORAGE_KEY, JSON.stringify(value));
       expect(createRunStore().restore(), name).toEqual({ kind: 'discarded' });
     }
+  });
+
+  it('removes the stale stored copy when a later write fails, so a reload cannot reset the attempt cap', () => {
+    const store = createRunStore();
+    store.start('agent');
+    expect(storage.data.has(SESSION_STORAGE_KEY)).toBe(true);
+    failAttempt(store, 'gauge', 1);
+    storage.failWrites = true;
+    store.persist();
+    expect(storage.data.has(SESSION_STORAGE_KEY)).toBe(false);
+    expect(createRunStore().restore()).toEqual({ kind: 'none' });
   });
 
   it('survives blocked or full storage without throwing', () => {

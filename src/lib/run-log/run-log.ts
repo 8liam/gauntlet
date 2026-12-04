@@ -6,9 +6,8 @@ import {
   RUN_LOG_SCHEMA_VERSION, TARGET_MAX_CHARS,
 } from './run-log.config';
 import {
-  BEFOREINPUT_TYPE, CHARACTER_KEY_LENGTH, DROPPABLE_EVENT_TYPES, FORM_LISTENER_TYPES, HIDDEN_STATE,
-  INPUT_HEADROOM, KEY_LISTENER_TYPES, NAMED_KEY_CLASSES, POINTER_LISTENER_TYPES, POINTERMOVE_HEADROOM,
-  POINTERMOVE_SKILL, POINTERMOVE_TYPE, ROUTE_CHANGING_NAVIGATION, SPACE_KEY, TARGET_FALLBACK,
+  BEFOREINPUT_TYPE, CHARACTER_KEY_LENGTH, EVENT_HEADROOM, FORM_LISTENER_TYPES, HIDDEN_STATE,
+  KEY_LISTENER_TYPES, NAMED_KEY_CLASSES, POINTER_LISTENER_TYPES, POINTERMOVE_SKILL, POINTERMOVE_TYPE, ROUTE_CHANGING_NAVIGATION, SPACE_KEY, TARGET_FALLBACK,
   TARGET_ID_SEPARATOR, VISIBILITY_EVENT, WINDOW_NAVIGATION_TYPES,
 } from './run-log.recorder.config';
 import { RunLogSchema } from './run-log.schema';
@@ -20,8 +19,6 @@ type TruncatedEvent = Extract<RunEvent, { type: 'log-truncated' }>;
 const HANDS_LEVELS: ReadonlySet<LevelId> = new Set(
   COURSES[CURRENT_COURSE].levels.filter(level => level.skill === POINTERMOVE_SKILL).map(level => level.id),
 );
-
-const isDroppable = (type: string): boolean => DROPPABLE_EVENT_TYPES.includes(type);
 
 function freezeEvent<T extends RunEvent>(event: T): T {
   if ('viewport' in event) Object.freeze(event.viewport);
@@ -62,7 +59,7 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
   let sequence = 0;
   let baseElapsedMs = 0;
   let dropped = 0;
-  let truncatedIndex = -1;
+  let truncatedIndex: number | null = null;
   let currentLevel: LevelId | null = null;
   const originMs = clock.monotonicMs();
 
@@ -77,9 +74,12 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
     const last = events.at(-1);
     sequence = last?.sequence ?? 0;
     baseElapsedMs = last?.elapsedMs ?? 0;
-    truncatedIndex = events.findIndex(event => event.type === 'log-truncated');
-    const truncated = events[truncatedIndex];
-    dropped = truncated?.type === 'log-truncated' ? truncated.dropped : 0;
+    const markerIndex = events.findIndex(event => event.type === 'log-truncated');
+    const marker = events[markerIndex];
+    if (marker?.type === 'log-truncated') {
+      truncatedIndex = markerIndex;
+      dropped = marker.dropped;
+    }
     events.forEach(trackLevel);
   }
 
@@ -93,44 +93,24 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
 
   /** Creates the one log-truncated event on first drop, then replaces it with the new count. */
   const syncTruncated = (): void => {
-    const existing = events[truncatedIndex];
-    if (existing?.type === 'log-truncated') {
+    const existing = truncatedIndex === null ? undefined : events[truncatedIndex];
+    if (truncatedIndex !== null && existing?.type === 'log-truncated') {
       const next: TruncatedEvent = { ...existing, dropped };
       events[truncatedIndex] = freezeEvent(next);
       return;
     }
+    // Only a restored log that was already full can reach here without room for the marker.
+    if (events.length >= RUN_LOG_MAX_EVENTS) return;
     events.push(stamp({ type: 'log-truncated', dropped, isTrusted: null, level: currentLevel }));
     truncatedIndex = events.length - 1;
-  };
-
-  /** Frees room for a protected event by dropping the newest input events. False if none can go. */
-  const makeRoom = (): boolean => {
-    const needed = truncatedIndex < 0 ? 2 : 1;
-    let evicted = false;
-    while (events.length + needed > RUN_LOG_MAX_EVENTS) {
-      const index = events.findLastIndex(event => isDroppable(event.type));
-      if (index < 0) return false;
-      events.splice(index, 1);
-      if (index < truncatedIndex) truncatedIndex -= 1;
-      dropped += 1;
-      evicted = true;
-    }
-    if (evicted) syncTruncated();
-    return true;
   };
 
   const record = (input: RunEventInput): void => {
     // The recorder owns the truncation marker.
     if (input.type === 'log-truncated') return;
-    if (isDroppable(input.type)) {
-      const headroom = input.type === POINTERMOVE_TYPE ? POINTERMOVE_HEADROOM : INPUT_HEADROOM;
-      if (events.length >= RUN_LOG_MAX_EVENTS - headroom) {
-        dropped += 1;
-        syncTruncated();
-        return;
-      }
-    } else if (events.length >= RUN_LOG_MAX_EVENTS - INPUT_HEADROOM && !makeRoom()) {
-      // Only reachable when the log is full of protected events. Schema limits win.
+    if (events.length >= RUN_LOG_MAX_EVENTS - EVENT_HEADROOM[input.type]) {
+      dropped += 1;
+      syncTruncated();
       return;
     }
     const event = stamp(input);

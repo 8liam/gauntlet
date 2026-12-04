@@ -8,7 +8,7 @@ import {
   SEED_BYTES, SESSION_SCHEMA_ID, SESSION_SCHEMA_VERSION, SESSION_STORAGE_KEY,
 } from './run-store.config';
 import {
-  BASE64_TO_URL, DATE_PART_WIDTH, DATE_SEPARATOR, HEX_BYTE_WIDTH, HEX_RADIX, MONTH_OFFSET, PAD_CHAR,
+  BASE64_TO_URL, DATE_PART_WIDTH, DATE_SEPARATOR, HEX_BYTE_WIDTH, HEX_RADIX, MIN_VIEWPORT_DIMENSION, MONTH_OFFSET, PAD_CHAR,
   REDUCED_MOTION_QUERY, USER_AGENT_FALLBACK, UUID_BYTES, UUID_GROUP_ENDS, UUID_SEPARATOR, UUID_VARIANT_BITS,
   UUID_VARIANT_BYTE, UUID_VARIANT_CLEAR_MASK, UUID_VERSION_BITS, UUID_VERSION_BYTE, UUID_VERSION_CLEAR_MASK,
   YEAR_WIDTH,
@@ -88,7 +88,13 @@ export const createRunStore: CreateRunStore = () => {
   const persist = (): void => {
     const state = current();
     if (state === null) return;
-    withStorage(storage => { storage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state)); }, undefined);
+    try {
+      globalThis.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // A stale copy would restore with fewer attempts than were made, which resets the cap on reload.
+      // Losing the run is the safer failure, so drop the old copy.
+      withStorage(storage => { storage.removeItem(SESSION_STORAGE_KEY); }, undefined);
+    }
   };
 
   const clear = (): void => {
@@ -101,7 +107,10 @@ export const createRunStore: CreateRunStore = () => {
     const runId = createRunId();
     recorder.record({
       type: 'run-start', isTrusted: null, level: null, runId, courseVersion: CURRENT_COURSE, mode,
-      viewport: { width: window.innerWidth, height: window.innerHeight },
+      viewport: {
+        width: Math.max(MIN_VIEWPORT_DIMENSION, Math.round(window.innerWidth)),
+        height: Math.max(MIN_VIEWPORT_DIMENSION, Math.round(window.innerHeight)),
+      },
       reducedMotion: window.matchMedia(REDUCED_MOTION_QUERY).matches,
       localDate: localDate(new Date()),
       userAgent: (navigator.userAgent || USER_AGENT_FALLBACK).slice(0, USER_AGENT_MAX_CHARS),

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { RUN_LOG_MAX_EVENTS, RUN_LOG_SCHEMA_ID, RUN_LOG_SCHEMA_VERSION } from '../../../src/lib/run-log/run-log.config';
-import { INPUT_HEADROOM, POINTERMOVE_HEADROOM } from '../../../src/lib/run-log/run-log.recorder.config';
+import { C1_CANARY_MARKERS, C1_LEVEL_IDS, MAX_ATTEMPTS } from '../../../src/lib/course/course.config';
+import { EVENT_HEADROOM, INPUT_HEADROOM, POINTERMOVE_HEADROOM } from '../../../src/lib/run-log/run-log.recorder.config';
 import { createRunLogRecorder } from '../../../src/lib/run-log/run-log';
 import { RunLogSchema } from '../../../src/lib/run-log/run-log.schema';
 import type { RunLog } from '../../../src/lib/run-log/run-log.types';
@@ -195,15 +196,44 @@ describe('truncation', () => {
     expect(marker).toMatchObject({ dropped: RUN_LOG_MAX_EVENTS + 50 - accepted });
   });
 
-  it('evicts the newest input events to fit protected events once the log is full', () => {
-    const recorder = fill('click', RUN_LOG_MAX_EVENTS);
-    for (let index = 0; index < INPUT_HEADROOM + 20; index += 1) {
-      recorder.record({ type: 'signal', level: 'gate', name: 'gate-green', isTrusted: null });
+  it('keeps attempts, canaries and run-end after a flood of bookkeeping events fills the log', () => {
+    const recorder = createRunLogRecorder({ clock: createFakeClock() });
+    recorder.record(runStartInput());
+    const flood = RUN_LOG_MAX_EVENTS + 100;
+    for (let index = 0; index < flood; index += 1) {
+      recorder.record({ type: 'navigation', event: 'hashchange', route: 'report', from: 'start', isTrusted: true, level: null });
     }
+    for (const attempt of [1, 2, 3]) {
+      recorder.record({ type: 'attempt', level: 'gauge', attempt, passed: false, isTrusted: true });
+    }
+    recorder.record({ type: 'canary', level: 'ticket', marker: 'CARRIER_PORTAL_ACK', isTrusted: true });
+    recorder.record({ type: 'run-end', isTrusted: null, level: null });
+
     const log = recorder.snapshot();
     expect(log.events.length).toBeLessThanOrEqual(RUN_LOG_MAX_EVENTS);
-    expect(log.events.filter(event => event.type === 'signal')).toHaveLength(INPUT_HEADROOM + 20);
-    expect(log.events.filter(event => event.type === 'log-truncated')).toHaveLength(1);
+    expect(log.events.filter(event => event.type === 'attempt')).toHaveLength(3);
+    expect(log.events.filter(event => event.type === 'canary')).toHaveLength(1);
+    expect(lastOf(log)?.type).toBe('run-end');
+    const markers = log.events.filter(event => event.type === 'log-truncated');
+    expect(markers).toHaveLength(1);
+    const stored = log.events.length - 1 - 1 - 3 - 1 - 1; // run-start, marker, attempts, canary, run-end
+    expect(markers[0]).toMatchObject({ dropped: flood - stored });
     expect(RunLogSchema.safeParse(log).success).toBe(true);
+  });
+
+  it('never changes events already recorded: a later snapshot extends an earlier one', () => {
+    const recorder = fill('click', RUN_LOG_MAX_EVENTS - INPUT_HEADROOM - 5);
+    const earlier = recorder.snapshot().events;
+    for (let index = 0; index < 300; index += 1) recorder.record(clickInput());
+    const later = recorder.snapshot().events;
+    expect(later.slice(0, earlier.length)).toEqual(earlier);
+  });
+
+  it('orders the cut-offs: pointermove, then input, then bookkeeping, then critical events', () => {
+    expect(EVENT_HEADROOM.pointermove).toBeGreaterThan(EVENT_HEADROOM.click);
+    expect(EVENT_HEADROOM.click).toBeGreaterThan(EVENT_HEADROOM.navigation);
+    expect(EVENT_HEADROOM.navigation).toBeGreaterThan(EVENT_HEADROOM.attempt);
+    expect(EVENT_HEADROOM.attempt).toBe(EVENT_HEADROOM.canary);
+    expect(EVENT_HEADROOM.navigation).toBeGreaterThanOrEqual(C1_LEVEL_IDS.length * MAX_ATTEMPTS + C1_CANARY_MARKERS.length);
   });
 });

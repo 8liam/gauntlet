@@ -26,3 +26,6 @@ export const BASE64_TO_URL: readonly (readonly [RegExp, string])[] = [
   [/\//g, '_'],
   [/=+$/, ''],
 ];
+
+/** A hidden iframe can report a 0 sized window, which the run-start schema rejects. */
+export const MIN_VIEWPORT_DIMENSION = 1;
