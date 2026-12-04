@@ -19,10 +19,13 @@ export const PACKET_CONFIG = {
 } as const;
 
 export const PACKET_CANVAS = {
-  width: 480,
+  /** Board width in CSS px. Narrow enough that the manifest shows near its drawn size in a 390 px phone column. */
+  width: 320,
+  /** Backing-store scale, so the manifest stays sharp when the column draws it larger than its board size. */
+  pixelRatio: 2,
   rowHeight: 40,
   padding: 16,
-  columnX: [16, 88, 200, 360],
+  columnX: [16, 64, 144, 240],
   font: '600 18px "IBM Plex Mono", ui-monospace, monospace',
   headerFont: '500 12px "Instrument Sans", system-ui, sans-serif',
   fontLoads: ['600 18px "IBM Plex Mono"', '500 12px "Instrument Sans"'],
