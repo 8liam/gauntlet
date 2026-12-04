@@ -148,3 +148,14 @@ These numbers are unverified by me and come from the reports or their cited sour
 ## Next step
 
 Run the round 2 spike as specified above under the working name Steeplechase. Build the ten levels in the existing spike structure, add the untrusted-event method flag to the results view, then run the four CLI agents, the screenshot-only configuration and one human, three runs each for the agents. Write the result against the four-part threshold and apply the outcome rules above without renegotiating them.
+
+## Owner override (2026-12-04)
+
+Round 2b met the pre-committed KILL conditions: no repeatable separation between agents and no canary fired ([REPORT-r2b](../spike2/REPORT-r2b.md)). The owner chose to finish the project anyway. This is a recorded override of the rule, not a pass of the threshold.
+
+Consequences for the build:
+
+- Gauntlet ships as an open measurement course, not as a claim that it separates agents. The README and scoring page state the round 2 and 2b findings plainly: the four tested agents passed almost every level and fired no canary.
+- The product name stays Gauntlet. The name clash with other "Agent Gauntlet" projects is acknowledged and not resolved.
+- The ten round-2 levels are the starting set because they have controls, a source-grep check and no-network guarantees. Phase 2 may add levels to reach 12 and must raise difficulty where evidence shows ceiling effects (levels 1, 2, 4, 6 to 10 were unanimous passes).
+- Every number in the README comes from `spike2/REPORT.md`, `spike2/REPORT-r2b.md` or later logged runs. Consumer in-browser agents and the human baseline are listed as not run until someone runs them.
