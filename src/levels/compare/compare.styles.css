@@ -1,0 +1,63 @@
+.compare {
+  display: grid;
+  gap: 16px;
+}
+
+.compare__panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.compare__panel {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.compare__canvas {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.compare__cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.compare__cell {
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.compare__cell:hover:not(:disabled) {
+  background: var(--grid);
+}
+
+.compare__cell:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -4px;
+}
+
+.compare__cell:disabled {
+  cursor: default;
+}
+
+.compare__status,
+.compare__hint {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}

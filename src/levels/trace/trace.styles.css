@@ -1,0 +1,70 @@
+.trace {
+  display: grid;
+  gap: 16px;
+}
+
+.trace__board {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  background: var(--material);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  touch-action: none;
+  user-select: none;
+}
+
+.trace__lane {
+  fill: none;
+  stroke: var(--rule);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trace__stop circle,
+.trace__start circle {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.trace__stop--visited circle {
+  fill: var(--pass);
+}
+
+.trace__stop text,
+.trace__start text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+.trace__stop--visited text {
+  fill: var(--surface);
+}
+
+.trace__start {
+  cursor: grab;
+}
+
+.trace__start:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.trace__cursor {
+  fill: var(--signal);
+  pointer-events: none;
+}
+
+.trace__status,
+.trace__hint {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--ink-2);
+}
