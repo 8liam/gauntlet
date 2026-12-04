@@ -79,7 +79,6 @@ export const LeaderboardPage: FunctionComponent<LeaderboardPageProps> = ({ data 
                 <th scope="col" class={classes.readout}>{columns.canaries}</th>
                 <th scope="col">{columns.scripted}</th>
                 <th scope="col">{columns.log}</th>
-                <th scope="col">{columns.report}</th>
               </tr>
             </thead>
             <tbody>
@@ -96,6 +95,7 @@ export const LeaderboardPage: FunctionComponent<LeaderboardPageProps> = ({ data 
                         P.submittedBy.replace(P.loginToken, row.submittedBy),
                       ].join(P.setupSeparator)}
                     </span>
+                    <a class={classes.reportLink} href={row.report}>{P.openReport}</a>
                   </th>
                   <td data-label={columns.date} class={classes.readout}><time dateTime={row.date}>{row.date}</time></td>
                   {SKILL_IDS.map(skill => (
@@ -113,7 +113,6 @@ export const LeaderboardPage: FunctionComponent<LeaderboardPageProps> = ({ data 
                   </td>
                   <td data-label={columns.scripted}>{row.score.scripted.flagged ? P.scripted.yes : P.scripted.no}</td>
                   <td data-label={columns.log}>{P.consistency[row.consistency]}</td>
-                  <td data-label={columns.report}><a href={row.report}>{P.openReport}</a></td>
                 </tr>
               ))}
             </tbody>

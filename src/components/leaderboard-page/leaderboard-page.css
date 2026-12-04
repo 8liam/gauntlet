@@ -68,7 +68,7 @@
 
 .leaderboard-page__table th,
 .leaderboard-page__table td {
-  padding: var(--space-3, 12px);
+  padding: var(--space-3, 12px) var(--space-2, 8px);
   border-bottom: 1px solid var(--rule, #d8d5cc);
   text-align: left;
   vertical-align: top;
@@ -107,7 +107,25 @@
   display: grid;
   gap: 2px;
   white-space: normal;
-  min-width: 14rem;
+  min-width: 12rem;
+  max-width: 16rem;
+}
+
+.leaderboard-page__table th:first-child,
+.leaderboard-page__table td:first-child {
+  padding-inline-start: var(--space-4, 16px);
+}
+
+.leaderboard-page__table th:last-child,
+.leaderboard-page__table td:last-child {
+  padding-inline-end: var(--space-4, 16px);
+}
+
+.leaderboard-page__report-link {
+  margin-block-start: var(--space-1, 4px);
+  font-size: var(--text-caption, 0.75rem);
+  font-weight: 500;
+  justify-self: start;
 }
 
 .leaderboard-page__agent {
@@ -222,7 +240,8 @@
 
   .leaderboard-page__row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: var(--space-3, 12px);
     gap: var(--space-2, 8px);
     margin-block-end: var(--space-3, 12px);
     padding: var(--space-4, 16px);
@@ -243,14 +262,22 @@
     min-width: 0;
   }
 
-  .leaderboard-page__row > td {
+  .leaderboard-page__table .leaderboard-page__row > td {
     display: grid;
+    justify-items: start;
+    align-content: start;
     gap: 2px;
-    grid-column: span 5;
+    grid-column: span 3;
+    padding: 0;
   }
 
-  .leaderboard-page__row > .leaderboard-page__skill {
-    grid-column: span 1;
+  .leaderboard-page__table .leaderboard-page__row > .leaderboard-page__skill {
+    grid-column: span 2;
+  }
+
+  /* Date takes its own line so the five skills start a fresh row of three. */
+  .leaderboard-page__table .leaderboard-page__row > td:nth-child(2) {
+    grid-column: 1 / -1;
   }
 
   .leaderboard-page__row > td::before {

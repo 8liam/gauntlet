@@ -308,3 +308,9 @@
     border-inline-end: 1px solid var(--rule, #d8d5cc);
   }
 }
+
+/* Same hatch as the level table chip, so the canary chip reads the same in both places. */
+.report-card__flags .canary-strip__chip {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(21 23 26 / 0.12) 5px 6px);
+  font-weight: 600;
+}
