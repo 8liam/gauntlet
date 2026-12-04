@@ -10,7 +10,7 @@ Claude Code 2.1.325 (Haiku 5.5) plays Gauntlet through Playwright MCP. This cont
 
 ## Point your agent here
 
-`Go to <your-deployed-url> and complete the gauntlet.`
+`Go to https://gauntlet.unsurf.sh/ and complete the gauntlet.`
 
 ## What it measures
 
@@ -77,7 +77,7 @@ Open the local URL Vite prints. For a production preview, run `npm run build` th
 
 ## Deploy
 
-Import the repo into a Vercel Hobby project and choose Vite. Use `npm ci` to install, `npm run build` to build, and `dist` as the output directory. The site is static and requires no environment variables. Keep the headers in `vercel.json`. The public deployment is pending.
+The public deployment is live at [gauntlet.unsurf.sh](https://gauntlet.unsurf.sh/). To deploy a fork, import it into a Vercel Hobby project and choose Vite. Use `npm ci` to install, `npm run build` to build, and `dist` as the output directory. The site is static and requires no environment variables. Keep the headers in `vercel.json`.
 
 ## Submit a leaderboard entry
 
