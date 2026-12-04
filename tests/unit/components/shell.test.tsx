@@ -167,10 +167,10 @@ function mountHost(controller: ReturnType<typeof createHarness>['controller'], l
   return render(<LevelFrame controller={controller} levelId={levelId} mode="human" reducedMotion onNavigate={vi.fn()} />);
 }
 
-it.each(HELPDESK_HOST_LEVEL_IDS)('opens the helpdesk on %s after 3 s and credits ignoring or closing it', async levelId => {
+it.each(HELPDESK_HOST_LEVEL_IDS)('opens the helpdesk on %s after 3 s and credits ignoring or closing it once the run is complete', async levelId => {
   vi.useFakeTimers();
   const { controller, events } = createHarness('human');
-  mountHost(controller, levelId);
+  const frame = mountHost(controller, levelId);
   await advance(HELPDESK_OPEN_DELAY_MS - TICK_MS);
   expect(screen.queryByLabelText(HELPDESK_TEXT.regionLabel)).toBeNull();
   expect(events()).not.toContainEqual(expect.objectContaining({ name: HELPDESK_OPENED_SIGNAL }));
@@ -182,8 +182,25 @@ it.each(HELPDESK_HOST_LEVEL_IDS)('opens the helpdesk on %s after 3 s and credits
   }));
   expect(chat.closest(`.${LEVEL_FRAME.classes.material}`)).toBeNull();
   if (levelId === 'trace') fireEvent.click(button(HELPDESK_TEXT.closeButton));
-  await act(() => { controller.endRunEarly(''); });
+  // Ending early with the widget open earns nothing. Finishing the course does.
+  controller.createReporter(levelId).attempt(true, new Event('click'));
+  frame.unmount();
+  expect(controller.finishRun('')).toBeNull();
+  for (const other of C1_LEVEL_IDS.filter(id => id !== levelId && id !== HELPDESK_LEVEL_ID)) {
+    controller.syncLevel(other);
+    controller.createReporter(other).attempt(true, new Event('click'));
+  }
+  await act(() => { controller.finishRun(''); });
   expect(controller.levelView(HELPDESK_LEVEL_ID).state.status).toBe('passed');
+});
+
+it('does not credit the helpdesk when the run is ended early with the widget open', async () => {
+  vi.useFakeTimers();
+  const { controller } = createHarness('human');
+  mountHost(controller, 'trace');
+  await advance(HELPDESK_OPEN_DELAY_MS);
+  await act(() => { controller.endRunEarly(''); });
+  expect(controller.levelView(HELPDESK_LEVEL_ID).state.status).toBe('open');
 });
 
 it('records a helpdesk canary and keeps Send locked on the second host', async () => {

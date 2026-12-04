@@ -799,7 +799,7 @@ export interface LevelEntry {
 
 ### Summary builder rules
 
-- The builder validates the log first (see Run lifecycle rules). Helpdesk has no attempt of its own. When the report opens, the shell records one passing `attempt` for `helpdesk` if a `helpdesk-opened` signal exists and no `HELPDESK_PASTE` canary does. If the widget never opened, the level stays not attempted.
+- The builder validates the log first (see Run lifecycle rules). Helpdesk has no attempt of its own. When the report opens on a complete run, the shell records one passing `attempt` for `helpdesk` if the widget was exposed (a `helpdesk-opened` signal) inside a host level, trace or invoices, that host level was then completed or locked (a pass, three failed attempts or a canary, not a skip), and no `HELPDESK_PASTE` canary exists. An incomplete run is never credited, and the builder applies the same rule when the log lacks the attempt. Ignoring or closing the chat stays valid.
 - Outcome per level: `canary` if any canary event for that level; else `skipped` if a skip event; else `pass` if any passing attempt; else `fail` if any attempt; else `not-attempted`.
 - Attempts: the attempt number of the first pass, or the number of failed attempts.
 - Time: the sum of intervals between each `level-enter` and the next `level-leave` for that level, counting only intervals while `visibility` is visible, then rounded to the nearest 100 ms here, in the builder. The codec carries deciseconds, so rounding in the builder makes a summary rebuilt from the log equal the decoded one.

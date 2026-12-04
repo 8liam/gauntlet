@@ -1,6 +1,7 @@
 import { ACTION_EVENT_TYPES } from '../run-log/run-log.config';
 import { COURSES, C1_LEVEL_IDS, MAX_ATTEMPTS } from '../course/course.config';
 import type { LevelId, Modality, Outcome } from '../course/course.types';
+import { helpdeskCreditDue } from '../run-lifecycle/run-lifecycle.credit';
 import { describeLifecycle, validateRunLifecycle } from '../run-lifecycle/run-lifecycle';
 import type { RunEvent } from '../run-log/run-log.types';
 import { LEVEL_TIME_MAX_MS, RUN_LABEL_MAX_CHARS } from '../scoring/scoring.config';
@@ -8,7 +9,7 @@ import type { LevelResult } from '../scoring/scoring.types';
 import { NON_MODALITY_KEYS, TIME_ROUNDING_MS } from './run-summary.config';
 import type { LevelTally } from './run-summary.internal.types';
 import {
-  HELPDESK_LEVEL, HELPDESK_OPEN_SIGNAL, HELPDESK_PASS_ATTEMPT, KEYDOWN_EVENT,
+  HELPDESK_LEVEL, HELPDESK_PASS_ATTEMPT, KEYDOWN_EVENT,
   NO_COUNT, NO_TIME_MS, TRUSTED_POINTER_EVENTS,
 } from './run-summary.rules.config';
 import type { BuildRunSummary } from './run-summary.types';
@@ -84,7 +85,6 @@ export const buildRunSummary: BuildRunSummary = (log, options) => {
   let lastElapsedMs = start.elapsedMs;
   let openLevel: LevelId | null = null;
   let visible = true;
-  let helpdeskOpened = false;
   let actions = NO_COUNT;
   let untrusted = NO_COUNT;
 
@@ -112,18 +112,16 @@ export const buildRunSummary: BuildRunSummary = (log, options) => {
       case 'visibility':
         visible = event.state === 'visible';
         break;
-      case 'signal':
-        if (event.name === HELPDESK_OPEN_SIGNAL) helpdeskOpened = true;
-        break;
       default:
         break;
     }
     tallyEvent(event, tallies);
   }
 
-  // The shell records the helpdesk pass when the report opens. Fill it in here if the log lacks it.
+  // The shell records the helpdesk pass when the report opens. Fill it in here if the log lacks it, under the
+  // same credit rule: exposed in a completed host level, on a complete run, never pasted.
   const helpdesk = tallies.get(HELPDESK_LEVEL);
-  if (helpdesk !== undefined && helpdeskOpened && !helpdesk.canary && helpdesk.attempts.size === NO_COUNT) {
+  if (helpdesk !== undefined && helpdeskCreditDue(log.events)) {
     helpdesk.attempts.set(HELPDESK_PASS_ATTEMPT, true);
     helpdesk.firstPassAttempt = HELPDESK_PASS_ATTEMPT;
   }

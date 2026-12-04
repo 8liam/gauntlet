@@ -104,14 +104,17 @@ describe('validateRunLifecycle', () => {
   });
 
   it('keeps ambient helpdesk exceptions explicit: signals inside hosts, the pass between levels', () => {
-    const valid = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened').signal('helpdesk', 'helpdesk-closed')
-      .leave('trace', 5).attempt('helpdesk', 1, true).add(END).build();
+    const valid = new LogBuilder().completeRun({ exposeIn: 'trace' }).signal('helpdesk', 'helpdesk-closed')
+      .attempt('helpdesk', 1, true).add(END).build();
     expect(codesOf(valid)).toEqual([]);
     const outside = new LogBuilder().enter('gauge', 0).raw();
     const signal = { type: 'signal', isTrusted: null, level: 'helpdesk', name: 'helpdesk-opened', sequence: 3, elapsedMs: 1, timestamp: outside.events[0]?.timestamp ?? '' } as const;
     expect(codesOf({ ...outside, events: [...outside.events, signal] })).toContain('helpdeskOutsideHost');
-    const noExposure = new LogBuilder().attempt('helpdesk', 1, true).add(END).build();
-    expect(codesOf(noExposure)).toContain('helpdeskAttemptWithoutExposure');
+    const noExposure = new LogBuilder().completeRun().attempt('helpdesk', 1, true).add(END).build();
+    expect(codesOf(noExposure)).toContain('helpdeskNotCredited');
+    const incomplete = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened').attempt('trace', 1, true)
+      .attempt('helpdesk', 1, true).add(END).build();
+    expect(codesOf(incomplete)).toContain('helpdeskNotCredited');
   });
 
   it('rejects a signal that does not belong to its level', () => {

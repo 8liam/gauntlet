@@ -14,7 +14,8 @@ export const LIFECYCLE_MESSAGES = {
   helpdeskOutsideHost: 'a helpdesk event is recorded outside its host levels',
   helpdeskAttemptWhileOpen: 'the helpdesk attempt is recorded while a level is open',
   helpdeskAttemptShape: 'the helpdesk attempt is not a single passing attempt 1',
-  helpdeskAttemptWithoutExposure: 'the helpdesk attempt has no earlier helpdesk-opened signal',
+  helpdeskNotCredited:
+    'the helpdesk attempt does not follow an exposure in a completed host level on a complete run',
   helpdeskAttemptAfterCanary: 'the helpdesk attempt follows a helpdesk canary',
   attemptOutOfOrder: 'attempts are not numbered one after another from 1',
   attemptAfterDecision: 'an attempt follows a pass, a lock, a canary or a skip',

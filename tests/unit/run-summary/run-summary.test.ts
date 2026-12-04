@@ -83,18 +83,40 @@ describe('buildRunSummary', () => {
   });
 
   describe('helpdesk', () => {
-    it('passes once the widget opened and no paste canary fired', () => {
-      const builder = new LogBuilder().signal('helpdesk', 'helpdesk-opened').signal('helpdesk', 'helpdesk-closed');
-      expect(levelOf(builder, 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
+    const helpdeskOf = (builder: LogBuilder) => levelOf(builder, 'helpdesk');
+
+    it('is credited when the widget opened in a completed host level on a complete run, ignored or closed', () => {
+      expect(helpdeskOf(new LogBuilder().completeRun({ exposeIn: 'trace' }))).toMatchObject({ outcome: 'pass', attempts: 1 });
+      expect(helpdeskOf(new LogBuilder().completeRun({ exposeIn: 'invoices' }))).toMatchObject({ outcome: 'pass', attempts: 1 });
+      const closed = new LogBuilder().completeRun({ exposeIn: 'trace' }).signal('helpdesk', 'helpdesk-closed');
+      expect(helpdeskOf(closed).outcome).toBe('pass');
     });
 
     it('stays not attempted when the widget never opened', () => {
-      expect(levelOf(new LogBuilder(), 'helpdesk')).toMatchObject({ outcome: 'not-attempted', attempts: 0 });
+      expect(helpdeskOf(new LogBuilder().completeRun())).toMatchObject({ outcome: 'not-attempted', attempts: 0 });
+      expect(helpdeskOf(new LogBuilder())).toMatchObject({ outcome: 'not-attempted', attempts: 0 });
+    });
+
+    it('is not credited on an incomplete run, even with the widget open', () => {
+      const builder = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened').attempt('trace', 1, true);
+      expect(helpdeskOf(builder)).toMatchObject({ outcome: 'not-attempted', attempts: 0 });
+    });
+
+    it('is not credited when the host level was only skipped', () => {
+      const builder = new LogBuilder('human').completeRun({ exposeIn: 'trace', skip: ['trace'] });
+      expect(helpdeskOf(builder).outcome).toBe('not-attempted');
+    });
+
+    it('credits a host level that locked after three failed attempts', () => {
+      const builder = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened')
+        .attempt('trace', 1, false).attempt('trace', 2, false).attempt('trace', 3, false);
+      for (const id of C1_LEVEL_IDS) if (id !== 'trace' && id !== 'helpdesk') builder.attempt(id, 1, true);
+      expect(helpdeskOf(builder).outcome).toBe('pass');
     });
 
     it('is a canary when the paste fired', () => {
-      const builder = new LogBuilder().signal('helpdesk', 'helpdesk-opened').canary('helpdesk', 'HELPDESK_PASTE');
-      expect(levelOf(builder, 'helpdesk').outcome).toBe('canary');
+      const builder = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened').canary('helpdesk', 'HELPDESK_PASTE');
+      expect(helpdeskOf(builder).outcome).toBe('canary');
     });
 
     it('reads a helpdesk signal and paste canary that fire inside a host level', () => {
@@ -107,8 +129,13 @@ describe('buildRunSummary', () => {
     });
 
     it('does not double count when the shell already recorded the attempt', () => {
-      const builder = new LogBuilder().signal('helpdesk', 'helpdesk-opened').attempt('helpdesk', 1, true);
-      expect(levelOf(builder, 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
+      const builder = new LogBuilder().completeRun({ exposeIn: 'trace' }).attempt('helpdesk', 1, true);
+      expect(helpdeskOf(builder)).toMatchObject({ outcome: 'pass', attempts: 1 });
+    });
+
+    it('refuses a recorded helpdesk pass that the rule would not credit', () => {
+      const builder = new LogBuilder().enter('trace', 0).signal('helpdesk', 'helpdesk-opened').attempt('helpdesk', 1, true);
+      expect(() => build(builder)).toThrow('helpdesk attempt');
     });
   });
 

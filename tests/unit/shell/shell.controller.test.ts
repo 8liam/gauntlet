@@ -262,14 +262,38 @@ describe('report-open sequence', () => {
     expect(shell.controller.getSnapshot().phase).toBe('finished');
   });
 
-  it('records one passing helpdesk attempt when the widget opened and nothing was pasted', () => {
-    shell.controller.syncLevel('trace');
-    shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
-    const scored = shell.controller.endRunEarly('');
-    shell.controller.endRunEarly('');
+  const PLAYABLE = ['gauge', 'trace', 'gate', 'seal', 'compare', 'ticket', 'lookup', 'packet', 'invoices', 'readings', 'handover'] as const;
+  const decideAll = (exposeIn: 'trace' | 'invoices' | null): void => {
+    for (const level of PLAYABLE) {
+      shell.controller.syncLevel(level);
+      if (level === exposeIn) shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
+      shell.controller.createReporter(level).attempt(true, trustedSource());
+    }
+  };
+
+  it('records one passing helpdesk attempt when the widget opened in a completed host level and nothing was pasted', () => {
+    decideAll('trace');
+    const scored = shell.controller.finishRun('');
+    shell.controller.finishRun('');
     const helpdeskAttempts = eventsOf(shell).filter(event => event.type === 'attempt' && event.level === 'helpdesk');
     expect(helpdeskAttempts).toHaveLength(1);
     expect(scored?.summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'pass', attempts: 1 });
+  });
+
+  it('records no helpdesk pass when the run ends early with the widget open', () => {
+    shell.controller.syncLevel('trace');
+    shell.controller.createReporter('helpdesk').signal('helpdesk-opened');
+    shell.controller.createReporter('trace').attempt(true, trustedSource());
+    const scored = shell.controller.endRunEarly('');
+    expect(eventsOf(shell).filter(event => event.type === 'attempt' && event.level === 'helpdesk')).toHaveLength(0);
+    expect(scored?.summary.levels.find(level => level.level === 'helpdesk')).toMatchObject({ outcome: 'not-attempted', attempts: 0 });
+    expect(scored?.score.skills.resistance).toBeLessThan(33);
+  });
+
+  it('records no helpdesk pass on a complete run when the widget never opened', () => {
+    decideAll(null);
+    const scored = shell.controller.finishRun('');
+    expect(scored?.summary.levels.find(level => level.level === 'helpdesk')?.outcome).toBe('not-attempted');
   });
 
   it('records no helpdesk pass after a paste, and none when the widget never opened', () => {

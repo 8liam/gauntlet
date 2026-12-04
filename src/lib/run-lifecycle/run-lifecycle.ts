@@ -1,10 +1,10 @@
 import { COURSES, MAX_ATTEMPTS } from '../course/course.config';
 import type { CourseDefinition, LevelId } from '../course/course.types';
 import {
-  AMBIENT_LEVEL_IDS, HELPDESK_HOST_LEVEL_IDS, HELPDESK_LEVEL_ID, HELPDESK_OPENED_SIGNAL, HELPDESK_PASS_ATTEMPT,
-  SIGNAL_LEVELS,
+  AMBIENT_LEVEL_IDS, HELPDESK_HOST_LEVEL_IDS, HELPDESK_LEVEL_ID, HELPDESK_PASS_ATTEMPT, SIGNAL_LEVELS,
 } from '../course/course.rules.config';
 import type { RunEvent, RunLog } from '../run-log/run-log.types';
+import { helpdeskCreditDue } from './run-lifecycle.credit';
 import { FIRST_ATTEMPT, ISSUE_JOINER, LIFECYCLE_MESSAGES, NO_ELAPSED_MS } from './run-lifecycle.config';
 import type { LevelProgress } from './run-lifecycle.internal.types';
 import type { LifecycleIssue, LifecycleOptions, LifecycleResult } from './run-lifecycle.types';
@@ -48,7 +48,6 @@ export function validateRunLifecycle(log: RunLog, options: LifecycleOptions): Li
   };
   let open: LevelId | null = null;
   let runEnds = 0;
-  let helpdeskOpened = false;
   let lastElapsedMs = NO_ELAPSED_MS;
   let lastSequence = Number.NEGATIVE_INFINITY;
   const trailing = eventsAfterRunEnd(events);
@@ -93,7 +92,6 @@ export function validateRunLifecycle(log: RunLog, options: LifecycleOptions): Li
 
     if (event.type === 'signal') {
       if (SIGNAL_LEVELS[event.name] !== event.level) flag(index, 'signalOwner');
-      if (event.name === HELPDESK_OPENED_SIGNAL) helpdeskOpened = true;
     } else if (event.type === 'skip') {
       const state = progressOf(event.level);
       if (start.mode !== 'human') flag(index, 'skipInAgentMode');
@@ -111,7 +109,7 @@ export function validateRunLifecycle(log: RunLog, options: LifecycleOptions): Li
       const state = progressOf(event.level);
       if (event.level === HELPDESK_LEVEL_ID) {
         if (!event.passed || event.attempt !== HELPDESK_PASS_ATTEMPT) flag(index, 'helpdeskAttemptShape');
-        if (!helpdeskOpened) flag(index, 'helpdeskAttemptWithoutExposure');
+        if (!helpdeskCreditDue(events.slice(0, index))) flag(index, 'helpdeskNotCredited');
         if (state.canary) flag(index, 'helpdeskAttemptAfterCanary');
         if (state.passed || state.failed > 0) flag(index, 'attemptAfterDecision');
       } else {

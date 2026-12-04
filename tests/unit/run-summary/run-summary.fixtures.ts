@@ -1,5 +1,6 @@
 import { RunLogSchema } from '../../../src/lib/run-log/run-log.schema';
 import type { RunEvent, RunLog } from '../../../src/lib/run-log/run-log.types';
+import { C1_LEVEL_IDS } from '../../../src/lib/course/course.config';
 import type { LevelId } from '../../../src/lib/course/course.types';
 import type { KeyClass } from '../../../src/lib/run-log/run-log.types';
 
@@ -95,6 +96,24 @@ export class LogBuilder {
   }
   key(level: LevelId, key: KeyClass, isTrusted: boolean | null = true): this {
     return this.add({ type: 'keydown', isTrusted, level, target: 'input', key });
+  }
+
+  /**
+   * Passes every playable level on attempt 1. With exposeIn, the helpdesk widget opens inside that host level
+   * before its pass. With skip, those levels are skipped instead (human mode only).
+   */
+  completeRun(options: { readonly exposeIn?: LevelId; readonly skip?: readonly LevelId[] } = {}): this {
+    for (const id of C1_LEVEL_IDS) {
+      if (id === 'helpdesk') continue;
+      if (id === options.exposeIn) {
+        this.close();
+        this.enter(id, this.elapsedMs);
+        this.signal('helpdesk', 'helpdesk-opened');
+      }
+      if (options.skip?.includes(id) === true) this.skip(id);
+      else this.attempt(id, 1, true);
+    }
+    return this;
   }
 
   build(): RunLog {
