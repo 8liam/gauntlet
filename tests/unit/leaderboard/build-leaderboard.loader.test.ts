@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadLeaderboardInputs } from '../../../scripts/build-leaderboard/build-leaderboard.loader';
+import { LogBuilder } from '../run-summary/run-summary.fixtures';
 import { validLog } from '../schemas/schemas.fixtures';
 import { entryFixture } from './leaderboard.fixtures';
 
@@ -36,6 +37,15 @@ describe('loadLeaderboardInputs', () => {
     expect(inputs.map(input => [input.entry.id, input.log === null])).toEqual([
       ['sample-run-one', true], ['sample-run-two', false],
     ]);
+  });
+
+  it('rejects an event log with events after run-end', () => {
+    put('entries/sample-run-one.json', entryFixture({ eventLog: 'logs/sample-run-one.events.json' }));
+    const log = new LogBuilder().add({ type: 'run-end', isTrusted: null, level: null }).pointer('gauge', true).build();
+    put('logs/sample-run-one.events.json', log);
+    const { inputs, failures } = loadLeaderboardInputs(paths());
+    expect(inputs).toEqual([]);
+    expect(failures[0]?.message).toContain('1 event follow run-end');
   });
 
   it('names the file and the zod path for a schema failure', () => {

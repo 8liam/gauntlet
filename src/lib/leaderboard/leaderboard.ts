@@ -1,4 +1,5 @@
 import { COURSES } from '../course/course.config';
+import { terminalBoundaryIssue } from '../run-lifecycle/run-lifecycle';
 import { decodeReport } from '../report-hash/report-hash';
 import { buildRunSummary } from '../run-summary/run-summary';
 import { scoreRun } from '../scoring/scoring';
@@ -42,6 +43,10 @@ function buildRow({ entry, log }: LeaderboardInput): RowResult {
     return failed(BUILD_MESSAGES.logMissing);
   }
   if (log !== null) {
+    const boundary = terminalBoundaryIssue(log.events);
+    if (boundary !== null) {
+      return failed(`${BUILD_MESSAGES.logInvalid}: ${boundary}`);
+    }
     // The label is not in the log, so the rebuilt summary takes the decoded one.
     const rebuilt = buildRunSummary(log, { label: summary.label });
     if (canonical(rebuilt) !== canonical(summary)) {

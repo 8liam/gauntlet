@@ -32,6 +32,8 @@ export type TickStatus = 'pending' | 'done';
 export interface ScoredRun {
   readonly summary: RunSummary;
   readonly score: ReportScore;
+  /** The run log as it stood at run-end. The report and the saved log file both come from this snapshot. */
+  readonly logJson: string;
 }
 
 export type ReportScore = ScoreReport;

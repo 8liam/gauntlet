@@ -6,6 +6,7 @@ export const BUILD_MESSAGES = {
   dateMismatch: (entryDate: string, reportDate: string): string =>
     `entry date ${entryDate} does not match the report date ${reportDate}`,
   logMissing: 'entry names an event log but none was provided',
+  logInvalid: 'event log is not a valid run history',
   logMismatch: 'event log does not rebuild the same summary as the report',
   duplicateId: 'duplicate entry id',
   buildThrew: 'could not score or rebuild this entry',

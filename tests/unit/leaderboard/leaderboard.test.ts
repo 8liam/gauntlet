@@ -4,6 +4,7 @@ import { LeaderboardDataSchema } from '../../../src/lib/leaderboard/leaderboard.
 import { encodeReport } from '../../../src/lib/report-hash/report-hash';
 import { buildRunSummary } from '../../../src/lib/run-summary/run-summary';
 import { scoreRun } from '../../../src/lib/scoring/scoring';
+import { LogBuilder } from '../run-summary/run-summary.fixtures';
 import { validLog } from '../schemas/schemas.fixtures';
 import { entryFixture, SHA, scoreFixture, summaryFixture } from './leaderboard.fixtures';
 
@@ -65,6 +66,14 @@ describe('buildLeaderboard', () => {
     if (!result.ok) throw new Error(JSON.stringify(result.failures));
     expect(result.data.rows[0]?.consistency).toBe('log-matches-report');
     expect(rebuild).toHaveBeenCalledWith(log, { label: summary.label });
+  });
+
+  it('fails when the log has events after run-end, before any rebuild', () => {
+    const log = new LogBuilder().add({ type: 'run-end', isTrusted: null, level: null }).pointer('gauge', true).build();
+    const entry = entryFixture({ eventLog: 'logs/sample-run-one.events.json' });
+    const failures = expectFailures(buildLeaderboard([{ entry, log }], null));
+    expect(failures[0]?.message).toContain('follow run-end');
+    expect(rebuild).not.toHaveBeenCalled();
   });
 
   it('fails when the rebuilt summary differs', () => {

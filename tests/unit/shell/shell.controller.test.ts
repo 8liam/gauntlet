@@ -314,3 +314,35 @@ describe('report-open sequence', () => {
     expect(shell.controller.exportLog()).not.toContain(seed.seed);
   });
 });
+
+describe('capture after run-end', () => {
+  it('detaches capture when the run ends and does not attach one on restore of a finished run', () => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gauge');
+    shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    expect(harness.attached).toEqual({ count: 1, detached: 0 });
+    shell.controller.finishRun('');
+    expect(harness.attached).toEqual({ count: 1, detached: 1 });
+
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    expect(reloaded.controller.getSnapshot().phase).toBe('finished');
+    expect(harness.attached.count).toBe(1);
+  });
+
+  it('attaches again for a restored run that is still active', () => {
+    shell.controller.startRun('agent');
+    const reloaded = createShell(harness);
+    reloaded.controller.boot();
+    expect(harness.attached.count).toBe(2);
+  });
+
+  it('returns the exported log from the same snapshot as the summary', () => {
+    shell.controller.startRun('agent');
+    shell.controller.syncLevel('gauge');
+    const scored = shell.controller.finishRun('');
+    const exported = JSON.parse(scored?.logJson ?? 'null') as { events: unknown[] };
+    expect(exported.events).toHaveLength(eventsOf(shell).length);
+    expect(JSON.parse(shell.controller.exportLog() ?? 'null')).toEqual(JSON.parse(scored?.logJson ?? 'null'));
+  });
+});

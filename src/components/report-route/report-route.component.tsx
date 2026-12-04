@@ -46,7 +46,7 @@ const LiveReport: FunctionComponent<Omit<ReportRouteProps, 'source'>> = ({ contr
     >
       <button
         type="button" class="button button--secondary"
-        onClick={() => { const json = controller.exportLog(); if (json !== null) downloadLog(json); }}
+        onClick={() => { downloadLog(scored.logJson); }}
       >
         {REPORT_ROUTE.saveLogLabel}
       </button>
@@ -78,7 +78,7 @@ const SharedReport: FunctionComponent<{ hash: string; onNavigate: ReportRoutePro
     ...(decoded.checksumValid ? [] : [REPORT_ROUTE.checksumBanner]),
     ...(course.retired ? [REPORT_ROUTE.retiredBanner.replace(REPORT_ROUTE.courseToken, course.version)] : []),
   ];
-  const scored: ScoredRun = { summary: decoded.summary, score: scoreRun(decoded.summary, course) };
+  const scored: Omit<ScoredRun, 'logJson'> = { summary: decoded.summary, score: scoreRun(decoded.summary, course) };
   return (
     <ReportCard
       summary={scored.summary} score={scored.score} banners={banners} labelEditable={false} reveal

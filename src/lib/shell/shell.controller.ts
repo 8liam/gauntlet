@@ -3,6 +3,7 @@ import type { LevelId, Mode } from '../course/course.types';
 import { getCourse } from '../course/course';
 import { C1_LEVEL_IDS } from '../course/course.config';
 import type { LevelReporter } from '../level-registry/level-registry.types';
+import { RunLogSchema } from '../run-log/run-log.schema';
 import type { RunEvent } from '../run-log/run-log.types';
 import { buildRunSummary } from '../run-summary/run-summary';
 import { scoreRun } from '../scoring/scoring';
@@ -79,7 +80,8 @@ export const createShellController = ({ store, attachRecorder }: ShellController
     notice = result.kind === 'discarded' ? 'discarded' : 'none';
     if (result.kind === 'restored') {
       seed = result.state.seed;
-      attach();
+      // A finished run is closed. Capture stays off so nothing is recorded after run-end.
+      if (!isFinished(result.state.log.events)) attach();
     }
     notify();
   };
@@ -201,11 +203,15 @@ export const createShellController = ({ store, attachRecorder }: ShellController
       }
       recorder.record({ type: 'run-end', isTrusted: null, level: null });
       store.persist();
+      // Capture stops here, so the report, its score and the exported log all describe the same events.
+      detach?.();
+      detach = null;
       announce(SHELL_COPY.runFinished);
       notify();
     }
-    const summary = buildRunSummary(recorder.snapshot(), { label });
-    return { summary, score: scoreRun(summary, getCourse(summary.course)) };
+    const log = recorder.snapshot();
+    const summary = buildRunSummary(log, { label });
+    return { summary, score: scoreRun(summary, getCourse(summary.course)), logJson: JSON.stringify(RunLogSchema.parse(log)) };
   };
 
   const exportLog = (): string | null => store.recorder()?.exportJson() ?? null;
