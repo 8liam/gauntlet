@@ -72,7 +72,8 @@ export function sha256HexFallback(bytes: Uint8Array): string {
 }
 
 /** Insecure contexts, such as plain http on a tailnet, have no crypto.subtle. */
-const hasSubtle = (): boolean => typeof globalThis.crypto?.subtle?.digest === 'function';
+const readCrypto = (): Partial<Crypto> | undefined => globalThis.crypto;
+const hasSubtle = (): boolean => readCrypto()?.subtle !== undefined;
 
 export const sha256Hex: Sha256Hex = async bytes => {
   if (!hasSubtle()) return sha256HexFallback(bytes);
