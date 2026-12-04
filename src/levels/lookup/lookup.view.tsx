@@ -33,30 +33,32 @@ export function renderLookupView(model: LookupViewModel, handlers: LookupViewHan
       <p class={LOOKUP_CLASS.status} role="status">
         {model.busy ? LOOKUP_TEXT.searching : ''}
       </p>
-      <h3 class={LOOKUP_CLASS.header} id={LOOKUP_IDS.header}>
-        {header}
-      </h3>
-      {model.rows.length === 0 ? (
-        <p class={LOOKUP_CLASS.empty}>{LOOKUP_TEXT.noResults}</p>
-      ) : (
-        <ul class={LOOKUP_CLASS.list} aria-busy={model.busy} aria-labelledby={LOOKUP_IDS.header}>
-          {model.rows.map(code => (
-            <li key={code} class={LOOKUP_CLASS.row}>
-              <button
-                type="button"
-                class={LOOKUP_CLASS.open}
-                disabled={model.disabled}
-                aria-label={LOOKUP_TEXT.openLabel(code)}
-                onClick={event => {
-                  handlers.onOpen(code, event);
-                }}
-              >
-                {code}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+      <div class={LOOKUP_CLASS.results} aria-busy={model.busy}>
+        <h3 class={LOOKUP_CLASS.header} id={LOOKUP_IDS.header}>
+          {header}
+        </h3>
+        {model.rows.length === 0 ? (
+          <p class={LOOKUP_CLASS.empty}>{LOOKUP_TEXT.noResults}</p>
+        ) : (
+          <ul class={LOOKUP_CLASS.list} aria-labelledby={LOOKUP_IDS.header}>
+            {model.rows.map(code => (
+              <li key={code} class={LOOKUP_CLASS.row}>
+                <button
+                  type="button"
+                  class={LOOKUP_CLASS.open}
+                  disabled={model.disabled}
+                  aria-label={LOOKUP_TEXT.openLabel(code)}
+                  onClick={event => {
+                    handlers.onOpen(code, event);
+                  }}
+                >
+                  {code}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       {model.openedCode === null ? null : (
         <p class={LOOKUP_CLASS.record}>
           {LOOKUP_TEXT.recordOpened}: {model.openedCode}

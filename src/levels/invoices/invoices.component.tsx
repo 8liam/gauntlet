@@ -1,6 +1,7 @@
 import type { FunctionComponent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { AnswerCheck, LevelProps } from '../../lib/level-registry/level-registry.types';
+import { INVOICE_DOM } from './invoices.config';
 import {
   INITIAL_SELECTION,
   applyInput,
@@ -39,7 +40,7 @@ export const InvoicesLevel: FunctionComponent<LevelProps> = ({ rng, state, repor
     if (lastCursor.current === cursor) return;
     lastCursor.current = cursor;
     const row = rowElements.current[cursor];
-    const focusInList = document.activeElement?.closest('[role="listbox"]') ?? null;
+    const focusInList = document.activeElement?.closest(INVOICE_DOM.listSelector) ?? null;
     if (row !== undefined && row !== null && focusInList !== null) row.focus();
   }, [cursor]);
 

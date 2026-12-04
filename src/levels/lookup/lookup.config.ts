@@ -44,6 +44,7 @@ export const LOOKUP_CLASS = {
   input: 'lookup__input',
   submit: 'lookup__submit',
   status: 'lookup__status',
+  results: 'lookup__results',
   header: 'lookup__header',
   list: 'lookup__list',
   row: 'lookup__row',

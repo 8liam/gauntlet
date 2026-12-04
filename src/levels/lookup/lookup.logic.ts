@@ -18,7 +18,7 @@ export const browserLookupTimers: LookupTimers = {
 
 const ALPHABET_CHARS: readonly string[] = LOOKUP_CODE.alphabet.split('');
 
-/** Trim and upper-case, so "k7rm2q " finds K7RM2Q. */
+/** Remove all whitespace and upper-case, so "k7rm2q " finds K7RM2Q. */
 export function normalizeQuery(raw: string): string {
   return raw.replace(/\s+/g, '').toUpperCase();
 }

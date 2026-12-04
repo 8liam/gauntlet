@@ -193,6 +193,13 @@ describe('lookup view', () => {
     expect(html).toContain('Recent parcels');
   });
 
+  it('keeps the busy marker on the results region even when the stale list is empty', () => {
+    const html = render({ busy: true, rows: [] });
+    expect(html).toContain('"aria-busy":true');
+    expect(html).toContain('Searching');
+    expect(html).not.toContain('"role":"listbox"');
+  });
+
   it('writes the query into the results header', () => {
     expect(render({ list: { kind: 'results', query: 'QRS234' }, rows: [] })).toContain('Results for \\"QRS234\\"');
   });

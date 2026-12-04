@@ -31,6 +31,8 @@ export const INVOICE_KEYS = {
   toggle: ' ',
 } as const;
 
+export const INVOICE_DOM = { listSelector: '[role="listbox"]' } as const;
+
 export const INVOICE_TEXT = {
   source: 'Invoice register',
   listLabel: 'Invoices',
