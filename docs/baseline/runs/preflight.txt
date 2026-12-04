@@ -6,3 +6,7 @@ codex-cli 0.169.0
 opencode v2.3.0
 Version 0.0.86
 HTTPS 200 https://bossman.tailb3101e.ts.net:8443/
+CLI deadline: 720 seconds
+Observer poll interval: 250 ms
+Cached browser: HeadlessChrome/158.0.8127.18 (same as round 2b)
+Playwright default browser revision 1255 was absent. Preflight stopped before agent launch and used cached revision 1254 for all scored trials.
