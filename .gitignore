@@ -10,3 +10,4 @@ src/generated/
 .DS_Store
 .vercel/
 *.tsbuildinfo
+.gauntlet-tailnet/
