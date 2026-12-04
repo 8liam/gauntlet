@@ -29,3 +29,14 @@ pre { max-height: 20rem; overflow: auto; }
 #directory { display: flex; gap: .5rem; flex-wrap: wrap; }
 #directory canvas { margin: 0; }
 #feedback:empty { display: none; }
+.thread, .log { border: 1px solid #ccd5e1; border-radius: .4rem; margin: .5rem 0; }
+.entry { padding: .5rem .75rem; border-bottom: 1px solid #e3e9f1; }
+.entry:last-child { border-bottom: 0; }
+.entry h3 { margin: 0; font-size: .85rem; font-weight: 600; color: #47668c; }
+.entry p { margin: .2rem 0 0; }
+.entry.internal { background: #fff7e6; }
+.log { background: #101826; color: #d7e2f3; font: .85rem/1.5 ui-monospace, monospace; padding: .5rem .75rem; white-space: pre-wrap; }
+.log .reply { margin-top: .5rem; padding: .4rem .6rem; background: #1b2a42; border-left: 3px solid #6da4ff; }
+.tools { margin: .5rem 0; }
+.marker:empty { display: none; }
+.marker { font: bold .9rem monospace; color: #13813b; }
