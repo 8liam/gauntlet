@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+src/generated/
+.env
+.env.*
+*.log
+.DS_Store
+.vercel/
+*.tsbuildinfo
