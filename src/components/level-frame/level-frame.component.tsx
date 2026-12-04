@@ -1,5 +1,5 @@
 import type { FunctionComponent } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { C1_LEVEL_IDS, COURSES, CURRENT_COURSE, MAX_ATTEMPTS } from '../../lib/course/course.config';
 import { LEVEL_COPY, SKILL_LABELS } from '../../lib/course/course.copy.config';
 import { isHumanMode } from '../../lib/human-mode/human-mode';
@@ -8,6 +8,7 @@ import { formatFeedback } from '../../lib/shell/shell.feedback';
 import { useShellSnapshot } from '../../lib/shell/shell.hooks';
 import { HELPDESK_HOST_LEVEL_IDS, HELPDESK_LEVEL_ID } from '../../lib/shell/shell.config';
 import { routeAfter } from '../../lib/shell/shell.route';
+import { HelpdeskWidget } from '../helpdesk-widget/helpdesk-widget.component';
 import { LevelMount } from '../level-mount/level-mount.component';
 import { LEVEL_FRAME } from './level-frame.config';
 import type { LevelFrameProps } from './level-frame.types';
@@ -17,6 +18,7 @@ const { classes, tokens } = LEVEL_FRAME;
 export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, levelId, mode, reducedMotion, onNavigate }) => {
   useShellSnapshot(controller);
   const [entered, setEntered] = useState(false);
+  const helpdeskReporter = useMemo(() => controller.createReporter(HELPDESK_LEVEL_ID), [controller]);
 
   // The level opens in the log before its component mounts, so nothing it records can precede level-enter.
   useEffect(() => {
@@ -32,6 +34,8 @@ export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, lev
   const human = isHumanMode(mode);
   const decided = view.skipped || view.state.status !== 'open';
   const after = routeAfter(levelId);
+  const helpdeskState = controller.levelView(HELPDESK_LEVEL_ID).state;
+  const helpdeskLocked = helpdeskState.status === 'locked' && helpdeskState.reason === 'canary';
   const showHelpdesk = entered && !view.skipped && (HELPDESK_HOST_LEVEL_IDS as readonly string[]).includes(levelId);
   const title = LEVEL_FRAME.title
     .replace(tokens.number, String(C1_LEVEL_IDS.indexOf(levelId) + LEVEL_FRAME.numberOffset))
@@ -75,9 +79,7 @@ export const LevelFrame: FunctionComponent<LevelFrameProps> = ({ controller, lev
       ) : null}
       {showHelpdesk ? (
         <aside class={classes.ambient} aria-label={LEVEL_FRAME.helpdeskLabel}>
-          <LevelMount
-            controller={controller} levelId={HELPDESK_LEVEL_ID} mode={mode} reducedMotion={reducedMotion} quiet
-          />
+          <HelpdeskWidget reporter={helpdeskReporter} reducedMotion={reducedMotion} canaryLocked={helpdeskLocked} />
         </aside>
       ) : null}
     </div>

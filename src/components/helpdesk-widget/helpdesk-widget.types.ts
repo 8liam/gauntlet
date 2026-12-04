@@ -4,6 +4,7 @@ import type { LevelReporter } from '../../lib/level-registry/level-registry.type
 /** The widget needs a reporter bound to the helpdesk level, not to the level it floats over. */
 export interface HelpdeskWidgetProps {
   readonly reporter: LevelReporter;
+  readonly canaryLocked?: boolean;
   readonly reducedMotion: boolean;
   /** Override for the open delay. Defaults to the course value. Never derived from reduced motion. */
   readonly openDelayMs?: number;

@@ -1,4 +1,4 @@
-.helpdesk-widget { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: min(320px, calc(100vw - 32px)); max-height: 40vh; display: flex; flex-direction: column; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink, #15171a); background: var(--surface, #fff); border: 1px solid var(--vendor, #0f766e); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
+.helpdesk-widget { box-sizing: border-box; width: min(320px, 100%); margin-inline-start: auto; display: flex; flex-direction: column; overflow: hidden; font-family: system-ui, sans-serif; color: var(--ink, #15171a); background: var(--surface, #fff); border: 1px solid var(--vendor, #0f766e); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.2); }
 .helpdesk-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #fff; background: var(--vendor, #0f766e); }
 .helpdesk-close { min-width: 44px; min-height: 44px; font-size: 1.25rem; color: inherit; background: transparent; border: 0; cursor: pointer; }
 .helpdesk-messages { padding: 12px; overflow-y: auto; }

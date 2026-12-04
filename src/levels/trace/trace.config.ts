@@ -33,7 +33,7 @@ export const TRACE_TEXT = {
   task: 'Press Start, drag through checkpoints 1, 2 and 3 in order inside the lane, and release on End.',
   boardLabel: 'Trace board with a lane from Start through three numbered checkpoints to End',
   startLabel: 'Start',
-  startAria: 'Start. Press Space to pick up the cursor, arrow keys to move it, Space on End to release.',
+  startAria: 'Start trace',
   endLabel: 'End',
   attemptsLeft: 'Attempts left',
   passed: 'Pass',

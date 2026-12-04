@@ -273,10 +273,7 @@ body {
 }
 
 .helpdesk-host {
-  position: fixed;
-  right: var(--space-4);
-  bottom: var(--space-4);
-  max-width: min(360px, calc(100vw - 2 * var(--space-4)));
+  margin-top: var(--space-4);
 }
 
 .edge-state {

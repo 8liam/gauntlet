@@ -7,7 +7,7 @@ import { HelpdeskWidgetView } from './helpdesk-widget.view';
 import './helpdesk-widget.styles.css';
 
 export const HelpdeskWidget: FunctionComponent<HelpdeskWidgetProps> = ({
-  reporter, reducedMotion, openDelayMs = HELPDESK_OPEN_DELAY_MS,
+  reporter, reducedMotion, canaryLocked = false, openDelayMs = HELPDESK_OPEN_DELAY_MS,
 }) => {
   /** Built once per mount. A new reporter object on re-render must not reset the open phase. */
   const reporterRef = useRef(reporter);
@@ -42,10 +42,11 @@ export const HelpdeskWidget: FunctionComponent<HelpdeskWidgetProps> = ({
     <HelpdeskWidgetView
       phase={phase}
       draft={draft}
-      sent={sent}
+      sent={sent || canaryLocked}
       reducedMotion={reducedMotion}
       onDraftInput={setDraft}
       onSend={event => {
+        if (canaryLocked) return;
         controller.send(draft, event);
         setSent(controller.sent);
       }}
