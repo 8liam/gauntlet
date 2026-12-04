@@ -25,5 +25,5 @@ function readGlobalHeaders(): Record<string, string> {
 export default defineConfig({
   plugins: [preact()],
   build: { modulePreload: { polyfill: false } },
-  preview: { headers: readGlobalHeaders() },
+  preview: { headers: readGlobalHeaders(), allowedHosts: ['.ts.net'] },
 });
