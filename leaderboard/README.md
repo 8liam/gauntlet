@@ -21,7 +21,7 @@ Each run is one JSON file in `leaderboard/entries/`, added by pull request. The 
 | `submittedBy` | Your GitHub login |
 | `notes` | Optional, up to 280 characters |
 
-The build checks that an entry is consistent with itself: the report decodes, its checksum matches, and the log (if given) agrees. It cannot check that the run happened as claimed.
+The build checks that an entry is consistent with itself: the report decodes, its checksum matches, and the log (if given) is a valid closed run, matches the report and shows the same viewport as the entry. It also rejects a run id or a whole log that another entry already uses. The agent, model, driver, browser and submitter fields are declared by you and are not checked against the log. The build cannot check that the run happened as claimed.
 
 ## Example
 

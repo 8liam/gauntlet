@@ -8,6 +8,11 @@ export const BUILD_MESSAGES = {
   logMissing: 'entry names an event log but none was provided',
   logInvalid: 'event log is not a valid run history',
   logMismatch: 'event log does not rebuild the same summary as the report',
+  viewportMismatch: (entry: string, log: string): string =>
+    `entry viewport ${entry} does not match the run-start viewport ${log}`,
+  duplicateRunId: (runId: string, firstEntry: string): string =>
+    `run id ${runId} already appears in entry ${firstEntry}`,
+  duplicateLog: (firstEntry: string): string => `event log is identical to the log of entry ${firstEntry}`,
   duplicateId: 'duplicate entry id',
   buildThrew: 'could not score or rebuild this entry',
   outputInvalid: 'built leaderboard data failed LeaderboardDataSchema',

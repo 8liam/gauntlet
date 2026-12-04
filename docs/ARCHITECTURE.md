@@ -892,8 +892,9 @@ A Node script run by `npm run build` before `vite build`, and in CI on every pul
 
 1. Read every `leaderboard/entries/*.json` and parse with `LeaderboardEntrySchema`. The file name must equal `<id>.json`. Any failure fails the build with the file and the zod issue path.
 2. Decode `report` with the same codec the site uses. Any decode error, or a checksum mismatch, fails the build.
-3. If `eventLog` is present, parse the log with `RunLogSchema`, rebuild the summary with the same summary builder, and require it to equal the decoded summary, apart from the label. A mismatch fails the build. The row gets `consistency: "log-matches-report"`, otherwise `"no-log"`.
-4. Score each summary with the scoring engine and write `src/generated/leaderboard.data.json`, validated against `LeaderboardDataSchema`. The app imports it as a JSON module, so the leaderboard is bundled and needs no fetch.
+3. If `eventLog` is present, parse the log with `RunLogSchema`, require a valid, closed run history (see Run lifecycle rules), require the entry viewport to equal the `run-start` viewport, rebuild the summary with the same summary builder, and require it to equal the decoded summary, apart from the label. A mismatch fails the build. The row gets `consistency: "log-matches-report"`, otherwise `"no-log"`.
+4. Across entries, a run id that appears in two entries, or two identical logs (including two entries naming one log file), fails the later entry id. `agent`, `model`, `driver`, `browser` and `submittedBy` are declared by the submitter and are not checked against the log.
+5. Score each summary with the scoring engine and write `src/generated/leaderboard.data.json`, validated against `LeaderboardDataSchema`. The app imports it as a JSON module, so the leaderboard is bundled and needs no fetch.
 
 This checks that an entry is internally consistent. It cannot check that the run happened as claimed, and the leaderboard page says so. Rows show agent, model, driver, browser, viewport and date, as research required ([risks](research.md#risks)). Default sort is newest first. Any skill column can sort. There is no overall rank.
 

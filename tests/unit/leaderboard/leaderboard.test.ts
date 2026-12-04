@@ -75,6 +75,49 @@ describe('buildLeaderboard', () => {
     expect(rebuild).not.toHaveBeenCalled();
   });
 
+  describe('metadata and replay', () => {
+    const LOG_PATH = (id: string): string => `logs/${id}.events.json`;
+    const input = (id: string, log = closedLog()) => ({ entry: entryFixture({ id, eventLog: LOG_PATH(id) }), log });
+
+    beforeEach(() => { rebuild.mockReturnValue(summaryFixture()); });
+
+    it('fails when the entry viewport differs from the run-start viewport', () => {
+      const failures = expectFailures(buildLeaderboard([
+        { entry: entryFixture({ eventLog: LOG_PATH('sample-run-one'), viewport: { width: 1920, height: 1080 } }), log: closedLog() },
+      ], null));
+      expect(failures[0]?.message).toBe('entry viewport 1920 x 1080 does not match the run-start viewport 1280 x 800');
+      expect(rebuild).not.toHaveBeenCalled();
+    });
+
+    it('flags a run id that appears in two entries, even when the logs differ', () => {
+      const other = new LogBuilder().enter('gauge', 0).attempt('gauge', 1, false).leave('gauge', 500)
+        .add({ type: 'run-end', isTrusted: null, level: null }).build();
+      const failures = expectFailures(buildLeaderboard([input('run-aaa'), input('run-bbb', other)], null));
+      expect(failures).toEqual([{ entryId: 'run-bbb', message: expect.stringContaining('already appears in entry run-aaa') as string }]);
+    });
+
+    it('flags a log that repeats another entry, whichever order they arrive in', () => {
+      const same = (id: string) => ({ ...input(id), entry: { ...entryFixture({ id, eventLog: LOG_PATH(id) }) } });
+      const flagged = (inputs: ReturnType<typeof same>[]) => expectFailures(buildLeaderboard(inputs, null)).map(failure => failure.entryId);
+      expect(flagged([same('run-aaa'), same('run-bbb')])).toEqual(['run-bbb']);
+      expect(flagged([same('run-bbb'), same('run-aaa')])).toEqual(['run-bbb']);
+    });
+
+    it('flags two entries that name the same log file', () => {
+      const shared = (id: string) => ({ entry: entryFixture({ id, eventLog: LOG_PATH('shared-log') }), log: closedLog() });
+      expect(expectFailures(buildLeaderboard([shared('run-aaa'), shared('run-bbb')], null)).map(failure => failure.entryId)).toEqual(['run-bbb']);
+    });
+
+    it('does not flag entries without a log, or two different runs', () => {
+      const lonely = (id: string) => ({ entry: entryFixture({ id }), log: null });
+      const distinctLog = new LogBuilder().enter('gauge', 0).attempt('gauge', 1, true).leave('gauge', 900)
+        .add({ type: 'run-end', isTrusted: null, level: null }).raw();
+      const other = { ...distinctLog, events: distinctLog.events.map(event => (event.type === 'run-start' ? { ...event, runId: '9f1c2d3e-4a5b-4c6d-8e7f-9a0b1c2d3e4f' } : event)) };
+      expect(buildLeaderboard([lonely('run-aaa'), lonely('run-bbb')], null).ok).toBe(true);
+      expect(buildLeaderboard([input('run-aaa'), input('run-bbb', other)], null).ok).toBe(true);
+    });
+  });
+
   it('fails when the rebuilt summary differs', () => {
     rebuild.mockReturnValue(summaryFixture({ actions: 25 }));
     const input = { entry: entryFixture({ eventLog: 'logs/sample-run-one.events.json' }), log: closedLog() };

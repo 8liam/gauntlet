@@ -26,6 +26,9 @@ type RowResult =
 
 const failed = (message: string): RowResult => ({ ok: false, message });
 
+const sizeOf = (viewport: { readonly width: number; readonly height: number }): string =>
+  `${String(viewport.width)} x ${String(viewport.height)}`;
+
 function buildRow({ entry, log }: LeaderboardInput): RowResult {
   const decoded = decodeReport(entry.report);
   if (!decoded.ok) {
@@ -47,6 +50,10 @@ function buildRow({ entry, log }: LeaderboardInput): RowResult {
     if (!lifecycle.ok) {
       return failed(`${BUILD_MESSAGES.logInvalid}: ${describeLifecycle(lifecycle)}`);
     }
+    const start = log.events[0];
+    if (start?.type === 'run-start' && sizeOf(start.viewport) !== sizeOf(entry.viewport)) {
+      return failed(BUILD_MESSAGES.viewportMismatch(sizeOf(entry.viewport), sizeOf(start.viewport)));
+    }
     // The label is not in the log, so the rebuilt summary takes the decoded one.
     const rebuilt = buildRunSummary(log, { label: summary.label });
     if (canonical(rebuilt) !== canonical(summary)) {
@@ -60,11 +67,34 @@ function buildRow({ entry, log }: LeaderboardInput): RowResult {
 const compareRows = (left: LeaderboardRow, right: LeaderboardRow): number =>
   SORT_DATE_DIRECTION * left.date.localeCompare(right.date) || left.id.localeCompare(right.id);
 
+/**
+ * Flags a log that repeats an earlier entry's run id or content. "Earlier" means the lower entry id, so the result
+ * does not depend on the order the entries were read in. Entries without a log cannot be compared.
+ */
+function replayFailures(inputs: readonly LeaderboardInput[]): ReadonlyMap<string, string> {
+  const flagged = new Map<string, string>();
+  const runIds = new Map<string, string>();
+  const logs = new Map<string, string>();
+  const ordered = [...inputs].sort((left, right) => left.entry.id.localeCompare(right.entry.id));
+  for (const { entry, log } of ordered) {
+    const start = log?.events[0];
+    if (log === null || start?.type !== 'run-start') continue;
+    const sameRun = runIds.get(start.runId);
+    const sameLog = logs.get(canonical(log));
+    if (sameRun !== undefined && sameRun !== entry.id) flagged.set(entry.id, BUILD_MESSAGES.duplicateRunId(start.runId, sameRun));
+    else if (sameLog !== undefined && sameLog !== entry.id) flagged.set(entry.id, BUILD_MESSAGES.duplicateLog(sameLog));
+    if (sameRun === undefined) runIds.set(start.runId, entry.id);
+    if (sameLog === undefined) logs.set(canonical(log), entry.id);
+  }
+  return flagged;
+}
+
 /** Collects every failure rather than stopping at the first, so one run reports all bad entries. */
 export const buildLeaderboard: BuildLeaderboard = (inputs, generatedFrom) => {
   const rows: LeaderboardRow[] = [];
   const failures: LeaderboardFailure[] = [];
   const seen = new Set<string>();
+  const replays = replayFailures(inputs);
   for (const input of inputs) {
     const entryId = input.entry.id;
     if (seen.has(entryId)) {
@@ -72,6 +102,11 @@ export const buildLeaderboard: BuildLeaderboard = (inputs, generatedFrom) => {
       continue;
     }
     seen.add(entryId);
+    const replay = replays.get(entryId);
+    if (replay !== undefined) {
+      failures.push({ entryId, message: replay });
+      continue;
+    }
     try {
       const result = buildRow(input);
       if (result.ok) {
