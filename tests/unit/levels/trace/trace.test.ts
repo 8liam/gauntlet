@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   TRACE_CHECKPOINT_COUNT, TRACE_KEY_STEP, TRACE_LANE_RADIUS, TRACE_LAYOUT_RULES, TRACE_TARGET_RADIUS,
@@ -243,5 +244,13 @@ describe('module', () => {
   it('exports the level module shape the registry expects', () => {
     expect(levelModule.id).toBe('trace');
     expect(levelModule.skill).toBe('hands');
+  });
+});
+
+describe('mode independence', () => {
+  it('takes no mode or reduced-motion input in its logic module', () => {
+    const source = readFileSync('src/levels/trace/trace.logic.ts', 'utf8');
+    expect(source).not.toMatch(/\bmode\b/);
+    expect(source).not.toMatch(/reducedMotion/);
   });
 });

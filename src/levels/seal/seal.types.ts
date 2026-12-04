@@ -11,7 +11,7 @@ export interface SealBoard {
 export interface SealState {
   readonly x: number;
   readonly moved: boolean;
-  readonly mode: 'idle' | 'dragging' | 'clamped';
+  readonly phase: 'idle' | 'dragging' | 'clamped';
   readonly holdSince: number | null;
 }
 

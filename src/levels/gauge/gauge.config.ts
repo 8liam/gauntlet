@@ -53,5 +53,4 @@ export const GAUGE_TEXT = {
   locked: 'No attempts left',
   keyboardHint: 'Type the value and press Enter.',
   sightNotice: 'This level needs sight. It cannot be done with a screen reader.',
-  panelTab: 'Control room dial',
 } as const;

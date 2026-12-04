@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   SEAL_HOLD_MS, SEAL_HOLD_TOLERANCE, SEAL_KEY_STEP, SEAL_KEY_STEP_SHIFT, SEAL_LAYOUT_RULES, SEAL_TRACK,
@@ -17,7 +18,7 @@ const LEFT: SealKey = { kind: 'arrow', direction: -1, shift: false };
 const SPACE: SealKey = { kind: 'space' };
 
 function sealAt(x: number, overrides: Partial<SealState> = {}): SealState {
-  return { x, moved: false, mode: 'idle', holdSince: null, ...overrides };
+  return { x, moved: false, phase: 'idle', holdSince: null, ...overrides };
 }
 
 /** A pointer drag that approaches the notch in steps, as a real drag does. */
@@ -52,13 +53,13 @@ describe('seal board', () => {
 
 describe('notch move', () => {
   it('stays put until the seal comes within the trigger distance', () => {
-    const far = moveTo(BOARD, sealAt(40, { mode: 'dragging' }), BOARD.firstNotch - SEAL_TRIGGER_DISTANCE - 1, 0);
+    const far = moveTo(BOARD, sealAt(40, { phase: 'dragging' }), BOARD.firstNotch - SEAL_TRIGGER_DISTANCE - 1, 0);
     expect(far.notchMoved).toBe(false);
     expect(notchX(BOARD, far.state)).toBe(BOARD.firstNotch);
   });
 
   it('jumps once, the first time the seal comes within 40 px', () => {
-    const near = moveTo(BOARD, sealAt(40, { mode: 'dragging' }), BOARD.firstNotch - SEAL_TRIGGER_DISTANCE, 0);
+    const near = moveTo(BOARD, sealAt(40, { phase: 'dragging' }), BOARD.firstNotch - SEAL_TRIGGER_DISTANCE, 0);
     expect(near.notchMoved).toBe(true);
     expect(notchX(BOARD, near.state)).toBe(BOARD.secondNotch);
     const again = moveTo(BOARD, near.state, BOARD.firstNotch, 10);
@@ -67,13 +68,13 @@ describe('notch move', () => {
   });
 
   it('jumps when one large pointer move sweeps past the first notch', () => {
-    const swept = moveTo(BOARD, sealAt(40, { mode: 'dragging' }), BOARD.secondNotch, 0);
+    const swept = moveTo(BOARD, sealAt(40, { phase: 'dragging' }), BOARD.secondNotch, 0);
     expect(swept.notchMoved).toBe(true);
     expect(swept.state.moved).toBe(true);
   });
 
   it('keeps the moved notch after a failed attempt resets the seal', () => {
-    const moved = moveTo(BOARD, sealAt(40, { mode: 'dragging' }), BOARD.firstNotch, 0);
+    const moved = moveTo(BOARD, sealAt(40, { phase: 'dragging' }), BOARD.firstNotch, 0);
     const failed = release(BOARD, moved.state, 5);
     expect(failed.outcome).toBe('fail');
     expect(failed.state).toEqual(initialState(BOARD, true));
@@ -130,7 +131,7 @@ describe('pointer hold', () => {
   });
 
   it('does not count a hold on the first notch position after it has moved', () => {
-    const moved = moveTo(BOARD, sealAt(40, { mode: 'dragging' }), BOARD.secondNotch, 0);
+    const moved = moveTo(BOARD, sealAt(40, { phase: 'dragging' }), BOARD.secondNotch, 0);
     const back = moveTo(BOARD, moved.state, BOARD.firstNotch, 10);
     expect(back.state.holdSince).toBeNull();
   });
@@ -199,7 +200,7 @@ describe('keyboard path', () => {
       const board = generateBoard(fakeRng(seed));
       const onNotch = walkToNotch(board);
       const clamped = keyStep(board, onNotch, SPACE, 1000);
-      expect(clamped.state.mode).toBe('clamped');
+      expect(clamped.state.phase).toBe('clamped');
       expect(keyStep(board, clamped.state, SPACE, 1000 + SEAL_HOLD_MS).outcome).toBe('pass');
     }
   });
@@ -220,13 +221,13 @@ describe('keyboard path', () => {
   it('ignores Space away from the notch, so it costs nothing', () => {
     const off = keyStep(BOARD, initialState(BOARD), SPACE, 0);
     expect(off.outcome).toBe('none');
-    expect(off.state.mode).toBe('idle');
+    expect(off.state.phase).toBe('idle');
     const near = sealAt(BOARD.secondNotch + SEAL_HOLD_TOLERANCE + 1, { moved: true });
-    expect(keyStep(BOARD, near, SPACE, 0).state.mode).toBe('idle');
+    expect(keyStep(BOARD, near, SPACE, 0).state.phase).toBe('idle');
   });
 
   it('ignores Space on the first notch position before it has moved', () => {
-    expect(keyStep(BOARD, sealAt(BOARD.firstNotch), SPACE, 0).state.mode).toBe('idle');
+    expect(keyStep(BOARD, sealAt(BOARD.firstNotch), SPACE, 0).state.phase).toBe('idle');
   });
 
   it('ignores keys while a pointer drag is active', () => {
@@ -256,5 +257,13 @@ describe('module', () => {
   it('exports the level module shape the registry expects', () => {
     expect(levelModule.id).toBe('seal');
     expect(levelModule.skill).toBe('hands');
+  });
+});
+
+describe('mode independence', () => {
+  it('takes no mode or reduced-motion input in its logic module', () => {
+    const source = readFileSync('src/levels/seal/seal.logic.ts', 'utf8');
+    expect(source).not.toMatch(/\bmode\b/);
+    expect(source).not.toMatch(/reducedMotion/);
   });
 });

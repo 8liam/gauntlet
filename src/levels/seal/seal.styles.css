@@ -4,6 +4,7 @@
 }
 
 .seal__board {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   max-width: 480px;
@@ -77,6 +78,6 @@
 }
 
 .seal__countdown span {
-  font-family: var(--font-mono);
+  font-family: "IBM Plex Mono", monospace;
   font-variant-numeric: tabular-nums;
 }

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GAUGE_NEEDLES, GAUGE_SCALE, GAUGE_TEXT } from '../../../../src/levels/gauge/gauge.config';
 import {
@@ -138,5 +139,13 @@ describe('answer exposure', () => {
   it('exports the level module shape the registry expects', () => {
     expect(levelModule.id).toBe('gauge');
     expect(levelModule.skill).toBe('sight');
+  });
+});
+
+describe('mode independence', () => {
+  it('takes no mode or reduced-motion input in its logic module', () => {
+    const source = readFileSync('src/levels/gauge/gauge.logic.ts', 'utf8');
+    expect(source).not.toMatch(/\bmode\b/);
+    expect(source).not.toMatch(/reducedMotion/);
   });
 });

@@ -21,7 +21,7 @@ function statusText(state: AttemptState, seal: SealState): string {
   if (state.status === 'passed') return SEAL_TEXT.passed;
   if (state.status === 'locked') return SEAL_TEXT.locked;
   const attempts = `${SEAL_TEXT.attemptsLeft}: ${String(state.attemptsLeft)}`;
-  if (seal.mode === 'clamped') return `${SEAL_TEXT.clamped}. ${attempts}`;
+  if (seal.phase === 'clamped') return `${SEAL_TEXT.clamped}. ${attempts}`;
   if (seal.holdSince !== null) return `${SEAL_TEXT.holding}. ${attempts}`;
   return `${SEAL_TEXT.idle} ${attempts}`;
 }
@@ -84,7 +84,7 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, mode, reducedMot
   const onHandleDown = (event: PointerEvent): void => {
     const x = boardX(event);
     if (!event.isTrusted || event.button !== PRIMARY_BUTTON || pointerRef.current !== null || !open() || x === null) return;
-    if (sealRef.current.mode !== 'idle') return;
+    if (sealRef.current.phase !== 'idle') return;
     pointerRef.current = event.pointerId;
     grabRef.current = x - sealRef.current.x;
     boardRef.current?.setPointerCapture(event.pointerId);
@@ -120,7 +120,7 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, mode, reducedMot
     if (event.repeat && key.kind === 'space') return;
     if (!open() || pointerRef.current !== null) return;
     const result = keyStep(board, sealRef.current, key, event.timeStamp);
-    const refused = key.kind === 'space' && sealRef.current.mode === 'idle' && result.state.mode === 'idle';
+    const refused = key.kind === 'space' && sealRef.current.phase === 'idle' && result.state.phase === 'idle';
     setNotice(refused ? SEAL_TEXT.offNotch : '');
     commit(result, event);
   };
@@ -155,7 +155,7 @@ export const SealLevel: FunctionComponent<LevelProps> = ({ rng, mode, reducedMot
           role="button"
           tabIndex={0}
           aria-label={SEAL_TEXT.handleAria}
-          aria-pressed={seal.mode === 'clamped'}
+          aria-pressed={seal.phase === 'clamped'}
           onPointerDown={onHandleDown}
           onKeyDown={onKeyDown}
         >

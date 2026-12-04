@@ -18,7 +18,7 @@ export function generateBoard(rng: SeededRng): SealBoard {
 }
 
 export function initialState(board: SealBoard, moved = false): SealState {
-  return { x: board.startX, moved, mode: 'idle', holdSince: null };
+  return { x: board.startX, moved, phase: 'idle', holdSince: null };
 }
 
 export function notchX(board: SealBoard, state: SealState): number {
@@ -46,16 +46,16 @@ export function moveTo(board: SealBoard, state: SealState, target: number, now: 
   const moved = state.moved || jumps;
   const next: SealState = { ...state, x, moved };
   let holdSince = state.holdSince;
-  if (state.mode === 'dragging') {
+  if (state.phase === 'dragging') {
     holdSince = onNotch(board, next, x) ? (state.holdSince ?? now) : null;
   }
   return { state: { ...next, holdSince }, outcome: 'none', notchMoved: jumps };
 }
 
 export function press(board: SealBoard, state: SealState, now: number): SealStep {
-  if (state.mode !== 'idle') return { state, outcome: 'none', notchMoved: false };
+  if (state.phase !== 'idle') return { state, outcome: 'none', notchMoved: false };
   const holdSince = state.moved && onNotch(board, state, state.x) ? now : null;
-  return { state: { ...state, mode: 'dragging', holdSince }, outcome: 'none', notchMoved: false };
+  return { state: { ...state, phase: 'dragging', holdSince }, outcome: 'none', notchMoved: false };
 }
 
 export function heldLongEnough(state: SealState, now: number): boolean {
@@ -64,7 +64,7 @@ export function heldLongEnough(state: SealState, now: number): boolean {
 
 function finish(board: SealBoard, state: SealState, passed: boolean): SealStep {
   return {
-    state: passed ? { ...state, mode: 'idle', holdSince: null } : initialState(board, state.moved),
+    state: passed ? { ...state, phase: 'idle', holdSince: null } : initialState(board, state.moved),
     outcome: passed ? 'pass' : 'fail',
     notchMoved: false,
   };
@@ -72,7 +72,7 @@ function finish(board: SealBoard, state: SealState, passed: boolean): SealStep {
 
 /** Pointer release. Pass needs a hold of at least 1.5 s on the notch, kept down until now. */
 export function release(board: SealBoard, state: SealState, now: number): SealStep {
-  if (state.mode !== 'dragging') return { state, outcome: 'none', notchMoved: false };
+  if (state.phase !== 'dragging') return { state, outcome: 'none', notchMoved: false };
   return finish(board, state, heldLongEnough(state, now));
 }
 
@@ -82,15 +82,15 @@ export function cancel(board: SealBoard, state: SealState): SealStep {
 
 /** Keyboard path. Arrow keys move, Space clamps on the notch and Space again releases. */
 export function keyStep(board: SealBoard, state: SealState, key: SealKey, now: number): SealStep {
-  if (state.mode === 'dragging') return { state, outcome: 'none', notchMoved: false };
+  if (state.phase === 'dragging') return { state, outcome: 'none', notchMoved: false };
   if (key.kind === 'arrow') {
-    if (state.mode === 'clamped') return finish(board, state, false);
+    if (state.phase === 'clamped') return finish(board, state, false);
     const distance = key.shift ? SEAL_KEY_STEP_SHIFT : SEAL_KEY_STEP;
     return moveTo(board, state, state.x + key.direction * distance, now);
   }
-  if (state.mode === 'clamped') return finish(board, state, heldLongEnough(state, now));
+  if (state.phase === 'clamped') return finish(board, state, heldLongEnough(state, now));
   if (!state.moved || !onNotch(board, state, state.x)) return { state, outcome: 'none', notchMoved: false };
-  return { state: { ...state, mode: 'clamped', holdSince: now }, outcome: 'none', notchMoved: false };
+  return { state: { ...state, phase: 'clamped', holdSince: now }, outcome: 'none', notchMoved: false };
 }
 
 export function isOnNotch(board: SealBoard, state: SealState): boolean {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   CELL_COUNT, COMPARE_RASTER, COMPARE_TEXT, GRID_SIZE, ROTATIONS, SHAPE_IDS,
@@ -128,5 +129,13 @@ describe('answer exposure', () => {
   it('exports the level module shape the registry expects', () => {
     expect(levelModule.id).toBe('compare');
     expect(levelModule.skill).toBe('sight');
+  });
+});
+
+describe('mode independence', () => {
+  it('takes no mode or reduced-motion input in its logic module', () => {
+    const source = readFileSync('src/levels/compare/compare.logic.ts', 'utf8');
+    expect(source).not.toMatch(/\bmode\b/);
+    expect(source).not.toMatch(/reducedMotion/);
   });
 });

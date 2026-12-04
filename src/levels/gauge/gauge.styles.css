@@ -5,6 +5,7 @@
 }
 
 .gauge__dial {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   max-width: 360px;
@@ -30,7 +31,7 @@
   width: 8ch;
   min-height: 44px;
   padding: 0 12px;
-  font-family: var(--font-mono);
+  font-family: "IBM Plex Mono", monospace;
   font-variant-numeric: tabular-nums;
   text-align: right;
   color: var(--ink);

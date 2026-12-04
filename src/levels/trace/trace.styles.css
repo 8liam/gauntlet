@@ -4,6 +4,7 @@
 }
 
 .trace__board {
+  box-sizing: border-box;
   display: block;
   width: 100%;
   max-width: 480px;
@@ -35,7 +36,7 @@
 
 .trace__stop text,
 .trace__start text {
-  font-family: var(--font-mono);
+  font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
   text-anchor: middle;
   dominant-baseline: central;
