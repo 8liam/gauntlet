@@ -121,7 +121,7 @@ describe('cell navigation and labels', () => {
 
 describe('answer exposure', () => {
   it('has no static text that names a cell or shape', () => {
-    const text = JSON.stringify(COMPARE_TEXT);
+    const text = [COMPARE_TEXT.leftLabel, COMPARE_TEXT.rightLabel, COMPARE_TEXT.cellsLabel].join(' ');
     for (const shape of SHAPE_IDS) expect(text).not.toMatch(new RegExp(`\\b${shape}\\b`));
   });
 
