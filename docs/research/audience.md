@@ -1,0 +1,48 @@
+# Gauntlet audience and launch brief
+
+## What impresses
+
+Gauntlet can read as a research instrument with product taste. Pitch it in one line: **A static website that shows how real browser agents see, act, wait, judge, and resist hostile instructions.** Say what runs locally, what gets measured, and how the report card is produced before explaining the implementation. The opportunity is a browser-agent eval that people can inspect, rerun, and share. Do not imply that five scores establish general intelligence, safety, or production readiness.
+
+The recent GitHub sample below favors high-star AI projects with visible demos, interactive output, and evaluation relevance. GitHub Search API results and repository pages were checked on 2026-12-04. Search `topic:ai` is a rough discovery filter, not a complete or objective category. Two entries predate the 12-month creation window but broke out within it. Star totals change. Several launch-post details could not be independently verified; those gaps are marked in Sources.
+
+Across these READMEs, the strongest first screen makes a memorable claim, shows the product, then gives a low-friction start. REA leads with a crisp descriptor, quick start, showcases, and use cases. OpenClaw puts its device-and-chat promise before install, quick start, architecture, and security. VoiceStudio and Paperclip use product imagery or video. HyperFrames and OpenMontage foreground made examples. Browser Use makes its capability tangible with a booking demo before quickstart. These patterns make the README itself the landing page. A high star count does not prove which launch tactic caused spread. Verified public launch posts and causal attribution were unavailable for most sampled projects, so no causal claims follow from the sample.
+
+**README skeleton:** one-sentence pitch; compact hero image or short demo; “try it” link; what the test measures; sample report card with one real result; run locally in one command; how tasks, scoring, and versioning work; threat model and limitations; reproducibility matrix (browser, viewport, agent/model, date, settings); contribution path; license and citations. Keep architecture and evaluator details below the first successful path. Put failed runs and scoring rules in public view. Label synthetic fixtures and external services.
+
+**Hero spec:** capture one real run at desktop width, with legible task prompt, browser action, and final report card in one short loop. Keep it silent, tightly cropped, compressed, and provide a still image fallback with useful alt text. Show a failure as well as a pass if it explains the rubric. No fake scores, stock dashboards, unreadable tiny cursor action, or model logos that imply endorsement. Use the visual identity consistently on the repo, live demo, and launch cards.
+
+**Launch sequence:** publish a stable demo and README first. Then share a concise founder post on X/Bluesky with the GIF and repo link; submit Show HN with a title that states the test and a working demo; post to relevant agent/browser communities with a reproducibility note; offer a technical write-up to engineering and design audiences. Invite independent reruns and report disagreements. Post one follow-up with fixes and limitations. The sample confirms that projects use GitHub, project websites, demo media, and community links; the exact sequence and conversion effects remain unverified. Treat suggested sequence as a recommendation, not historical fact.
+
+**Docs standard:** write for a skeptical engineer and a curious design lead. Define each dimension operationally. State task selection, scoring and aggregation, retries, browser setup, model/harness versions, dates, known confounds, privacy, and prompt-injection boundaries. Publish raw task records or a reproducible export. Separate observation from interpretation. Give each metric an example, failure case, and limitation. Use direct labels, sentence case, accessible contrast, keyboard support, and plain language. Apple prizes purpose, agency, responsibility, simplicity, craft, and accessibility; Atlassian emphasizes reusable foundations, coherent systems, inclusive content, and maintenance; Canva values problem definition, great defaults, simplicity with power, and words as design; Google’s docs guide emphasizes clarity, consistency, accessibility, and global readers; OpenAI eval writing stresses validity, harness conditions, limitations, and reward-hacking checks; Anthropic’s public safety work foregrounds empirical testing, risk boundaries, and transparency. These are visible standards a small project can meet.
+
+Avoid leaderboard theater: cherry-picked models, hidden prompts, changing tasks without versioning, one-number rankings without uncertainty, opaque judge prompts, and claims that a static benchmark certifies safety. Make the report card useful even when a run fails. A careful measurement story plus a polished working artifact signals more range than an inflated claim.
+
+## Repository sample
+
+This is a curated sample of high-star AI demos, plus one browser-agent benchmark comparator, not a defensible global top-ten ranking: GitHub topic search is incomplete and “demo/eval” has no canonical category. Stars and creation dates checked through GitHub API on 2026-12-04. “Launch / spread” means publicly attributable post and causal explanation; unverified means I found no reliable primary source during this review.
+
+| Repo | Stars | Created | README / launch evidence |
+|---|---:|---|---|
+| [morluto/rea](https://github.com/morluto/rea) | 488,961 | 2026-04-14 | Short pitch, quick start, showcase, architecture. Launch post and spread cause unverified. |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | 395,636 | 2025-11-24 | Banner, install, quick start, architecture, security, docs. Launch thread and causal spread unverified here. |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | 122,721 | 2024-10-31 | Hero, demo link, booking GIF, quickstart. Older than window; breakout timing and launch source unverified. |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | 122,459 | 2026-04-09 | Product GIF/video, capabilities, setup, docs. Launch post and spread cause unverified. |
+| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | 119,334 | 2026-03-02 | Banner, video, use cases, pillars, feature list, quickstart. Launch post and spread cause unverified. |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 95,600 | 2026-03-10 | Video hero, made examples, quick start. Launch post and spread cause unverified. |
+| [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 91,471 | 2026-01-08 | One-line dashboard pitch, use cases, data sources, quick start. Launch post and spread cause unverified. |
+| [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 85,448 | 2026-03-29 | Mascot, multiple product videos, use cases and workflow. Launch post and spread cause unverified. |
+| [jamiepine/voicebox](https://github.com/jamiepine/voicebox) | 61,781 | 2026-01-25 | Product claim, demo link, features, download. Launch post and spread cause unverified. |
+| [browser-use/benchmark](https://github.com/browser-use/benchmark) | 181 | 2026-01-26 | Benchmark scores, versioned suite, commands, service requirements. Directly relevant eval; breakout and launch post unverified. |
+
+## Sources
+
+Checked 2026-12-04 unless date is stated. GitHub repository links above show README content. GitHub API is the star/date source: `https://api.github.com/repos/{owner}/{repo}`. Live totals are not historical snapshots.
+
+- **OpenAI:** [How we measure alignment](https://openai.com/index/how-we-measure-alignment/) and [A shared playbook for trustworthy third-party evaluations](https://openai.com/index/trustworthy-third-party-evaluations-foundations/). Evaluation validity, explicit harness conditions, limitations, and adversarial testing.
+- **Anthropic:** [Responsible Scaling Policy v3](https://www.anthropic.com/news/responsible-scaling-policy-v3) and [policy overview](https://www.anthropic.com/policy). Empirical evaluations, risk thresholds, and public reporting.
+- **Canva:** [Canva app design principles](https://www.canva.dev/docs/apps/design-guidelines/principles/). Problem definition, great defaults, simplicity with power, words as design, and supporting a beginner-to-expert path.
+- **Google:** [Google developer documentation style guide](https://developers.google.com/style) and [Google Design](https://design.google/about). Clarity, consistency, accessibility, global audiences, and continuing craft.
+- **Atlassian:** [Atlassian Design System principles](https://atlassian.design/get-started/about-atlassian-design-system/) and [content design](https://atlassian.design/get-started/content-design). Coherent reusable foundations, self-service, inclusive language, and maintaining docs/support/tooling.
+- **Apple:** [Human Interface Guidelines design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles). Purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, and delight.
+- **Launch evidence:** Search results and repository READMEs did not establish a launch post or causal explanation for most sample entries. Those claims are marked unverified above. OpenClaw’s creation date and current stars are verified through its GitHub API record; coverage such as [AP reporting on Moltbook/OpenClaw’s viral attention](https://apnews.com/article/69855ab843a5597577120aac99efde9a) describes attention but does not establish a single causal driver.

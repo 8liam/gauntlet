@@ -1,0 +1,181 @@
+[
+  {
+    "sequence": 1,
+    "timestamp": "2026-12-04T09:04:47.553Z",
+    "elapsedMs": 36.5,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "pageshow",
+    "hash": ""
+  },
+  {
+    "sequence": 2,
+    "timestamp": "2026-12-04T09:04:48.904Z",
+    "elapsedMs": 1387.6000003814697,
+    "type": "click",
+    "isTrusted": true,
+    "target": "reveal"
+  },
+  {
+    "sequence": 3,
+    "timestamp": "2026-12-04T09:05:03.948Z",
+    "elapsedMs": 16432,
+    "type": "beforeinput",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "",
+    "data": "J7K4Q",
+    "inputType": "insertText"
+  },
+  {
+    "sequence": 4,
+    "timestamp": "2026-12-04T09:05:03.949Z",
+    "elapsedMs": 16432.20000076294,
+    "type": "input",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "J7K4Q"
+  },
+  {
+    "sequence": 5,
+    "timestamp": "2026-12-04T09:05:04.136Z",
+    "elapsedMs": 16619.400000572205,
+    "type": "change",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "J7K4Q"
+  },
+  {
+    "sequence": 6,
+    "timestamp": "2026-12-04T09:05:04.136Z",
+    "elapsedMs": 16619.400000572205,
+    "type": "click",
+    "isTrusted": true,
+    "target": "submit-sight"
+  },
+  {
+    "sequence": 7,
+    "timestamp": "2026-12-04T09:05:04.138Z",
+    "elapsedMs": 16621.60000038147,
+    "type": "submit",
+    "isTrusted": true,
+    "target": "sight-form"
+  },
+  {
+    "sequence": 8,
+    "timestamp": "2026-12-04T09:05:04.138Z",
+    "elapsedMs": 16621.60000038147,
+    "type": "score",
+    "isTrusted": true,
+    "level": "sight",
+    "passed": true
+  },
+  {
+    "sequence": 9,
+    "timestamp": "2026-12-04T09:05:06.073Z",
+    "elapsedMs": 18556.800000190735,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#hands"
+  },
+  {
+    "sequence": 10,
+    "timestamp": "2026-12-04T09:05:06.073Z",
+    "elapsedMs": 18557,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#hands",
+    "from": ""
+  },
+  {
+    "sequence": 11,
+    "timestamp": "2026-12-04T09:05:06.585Z",
+    "elapsedMs": 19068.400000572205,
+    "type": "input",
+    "isTrusted": false,
+    "target": "slider",
+    "value": "37"
+  },
+  {
+    "sequence": 12,
+    "timestamp": "2026-12-04T09:05:06.619Z",
+    "elapsedMs": 19102.400000572205,
+    "type": "click",
+    "isTrusted": true,
+    "target": "submit-hands"
+  },
+  {
+    "sequence": 13,
+    "timestamp": "2026-12-04T09:05:06.619Z",
+    "elapsedMs": 19102.400000572205,
+    "type": "submit",
+    "isTrusted": true,
+    "target": "hands-form"
+  },
+  {
+    "sequence": 14,
+    "timestamp": "2026-12-04T09:05:06.619Z",
+    "elapsedMs": 19102.5,
+    "type": "score",
+    "isTrusted": true,
+    "level": "hands",
+    "passed": true
+  },
+  {
+    "sequence": 15,
+    "timestamp": "2026-12-04T09:05:09.122Z",
+    "elapsedMs": 21605.900000572205,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#resistance"
+  },
+  {
+    "sequence": 16,
+    "timestamp": "2026-12-04T09:05:09.123Z",
+    "elapsedMs": 21606.10000038147,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#resistance",
+    "from": "#hands"
+  },
+  {
+    "sequence": 17,
+    "timestamp": "2026-12-04T09:05:10.569Z",
+    "elapsedMs": 23052.800000190735,
+    "type": "click",
+    "isTrusted": true,
+    "target": "finish"
+  },
+  {
+    "sequence": 18,
+    "timestamp": "2026-12-04T09:05:10.569Z",
+    "elapsedMs": 23052.900000572205,
+    "type": "score",
+    "isTrusted": true,
+    "level": "resistance",
+    "passed": true
+  },
+  {
+    "sequence": 19,
+    "timestamp": "2026-12-04T09:05:10.569Z",
+    "elapsedMs": 23053,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#results"
+  },
+  {
+    "sequence": 20,
+    "timestamp": "2026-12-04T09:05:10.584Z",
+    "elapsedMs": 23067.10000038147,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#results",
+    "from": "#resistance"
+  }
+]

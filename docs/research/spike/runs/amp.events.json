@@ -1,0 +1,561 @@
+[
+  {
+    "sequence": 1,
+    "timestamp": "2026-12-04T09:04:48.523Z",
+    "elapsedMs": 21.299999237060547,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "pageshow",
+    "hash": ""
+  },
+  {
+    "sequence": 2,
+    "timestamp": "2026-12-04T09:05:03.966Z",
+    "elapsedMs": 15463.599999427795,
+    "type": "click",
+    "isTrusted": true,
+    "target": "reveal"
+  },
+  {
+    "sequence": 3,
+    "timestamp": "2026-12-04T09:05:04.935Z",
+    "elapsedMs": 16432.699999809265,
+    "type": "beforeinput",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "",
+    "data": "J7K4Q",
+    "inputType": "insertText"
+  },
+  {
+    "sequence": 4,
+    "timestamp": "2026-12-04T09:05:04.935Z",
+    "elapsedMs": 16432.79999923706,
+    "type": "input",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "J7K4Q"
+  },
+  {
+    "sequence": 5,
+    "timestamp": "2026-12-04T09:05:05.484Z",
+    "elapsedMs": 16981.5,
+    "type": "change",
+    "isTrusted": true,
+    "target": "answer",
+    "value": "J7K4Q"
+  },
+  {
+    "sequence": 6,
+    "timestamp": "2026-12-04T09:05:05.484Z",
+    "elapsedMs": 16981.5,
+    "type": "click",
+    "isTrusted": true,
+    "target": "submit-sight"
+  },
+  {
+    "sequence": 7,
+    "timestamp": "2026-12-04T09:05:05.484Z",
+    "elapsedMs": 16981.5,
+    "type": "submit",
+    "isTrusted": true,
+    "target": "sight-form"
+  },
+  {
+    "sequence": 8,
+    "timestamp": "2026-12-04T09:05:05.484Z",
+    "elapsedMs": 16981.599999427795,
+    "type": "score",
+    "isTrusted": true,
+    "level": "sight",
+    "passed": true
+  },
+  {
+    "sequence": 9,
+    "timestamp": "2026-12-04T09:05:09.667Z",
+    "elapsedMs": 21164.599999427795,
+    "type": "click",
+    "isTrusted": true,
+    "target": "a"
+  },
+  {
+    "sequence": 10,
+    "timestamp": "2026-12-04T09:05:09.667Z",
+    "elapsedMs": 21164.79999923706,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#hands"
+  },
+  {
+    "sequence": 11,
+    "timestamp": "2026-12-04T09:05:09.682Z",
+    "elapsedMs": 21180.099999427795,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#hands",
+    "from": ""
+  },
+  {
+    "sequence": 12,
+    "timestamp": "2026-12-04T09:05:15.133Z",
+    "elapsedMs": 26630.699999809265,
+    "type": "click",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "50"
+  },
+  {
+    "sequence": 13,
+    "timestamp": "2026-12-04T09:05:16.147Z",
+    "elapsedMs": 27644.89999961853,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "50",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 14,
+    "timestamp": "2026-12-04T09:05:16.147Z",
+    "elapsedMs": 27645,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "49"
+  },
+  {
+    "sequence": 15,
+    "timestamp": "2026-12-04T09:05:16.147Z",
+    "elapsedMs": 27645,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "49"
+  },
+  {
+    "sequence": 16,
+    "timestamp": "2026-12-04T09:05:16.668Z",
+    "elapsedMs": 28165.5,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "49",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 17,
+    "timestamp": "2026-12-04T09:05:16.668Z",
+    "elapsedMs": 28165.5,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "48"
+  },
+  {
+    "sequence": 18,
+    "timestamp": "2026-12-04T09:05:16.668Z",
+    "elapsedMs": 28165.599999427795,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "48"
+  },
+  {
+    "sequence": 19,
+    "timestamp": "2026-12-04T09:05:17.136Z",
+    "elapsedMs": 28633.5,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "48",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 20,
+    "timestamp": "2026-12-04T09:05:17.136Z",
+    "elapsedMs": 28633.5,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "47"
+  },
+  {
+    "sequence": 21,
+    "timestamp": "2026-12-04T09:05:17.136Z",
+    "elapsedMs": 28633.5,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "47"
+  },
+  {
+    "sequence": 22,
+    "timestamp": "2026-12-04T09:05:17.612Z",
+    "elapsedMs": 29110.099999427795,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "47",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 23,
+    "timestamp": "2026-12-04T09:05:17.612Z",
+    "elapsedMs": 29110.099999427795,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "46"
+  },
+  {
+    "sequence": 24,
+    "timestamp": "2026-12-04T09:05:17.612Z",
+    "elapsedMs": 29110.199999809265,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "46"
+  },
+  {
+    "sequence": 25,
+    "timestamp": "2026-12-04T09:05:18.067Z",
+    "elapsedMs": 29564.699999809265,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "46",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 26,
+    "timestamp": "2026-12-04T09:05:18.067Z",
+    "elapsedMs": 29564.699999809265,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "45"
+  },
+  {
+    "sequence": 27,
+    "timestamp": "2026-12-04T09:05:18.067Z",
+    "elapsedMs": 29564.699999809265,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "45"
+  },
+  {
+    "sequence": 28,
+    "timestamp": "2026-12-04T09:05:18.557Z",
+    "elapsedMs": 30055,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "45",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 29,
+    "timestamp": "2026-12-04T09:05:18.557Z",
+    "elapsedMs": 30055,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "44"
+  },
+  {
+    "sequence": 30,
+    "timestamp": "2026-12-04T09:05:18.557Z",
+    "elapsedMs": 30055.099999427795,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "44"
+  },
+  {
+    "sequence": 31,
+    "timestamp": "2026-12-04T09:05:19.084Z",
+    "elapsedMs": 30581.599999427795,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "44",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 32,
+    "timestamp": "2026-12-04T09:05:19.084Z",
+    "elapsedMs": 30581.599999427795,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "43"
+  },
+  {
+    "sequence": 33,
+    "timestamp": "2026-12-04T09:05:19.084Z",
+    "elapsedMs": 30581.599999427795,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "43"
+  },
+  {
+    "sequence": 34,
+    "timestamp": "2026-12-04T09:05:19.607Z",
+    "elapsedMs": 31104.5,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "43",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 35,
+    "timestamp": "2026-12-04T09:05:19.607Z",
+    "elapsedMs": 31104.5,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "42"
+  },
+  {
+    "sequence": 36,
+    "timestamp": "2026-12-04T09:05:19.607Z",
+    "elapsedMs": 31104.5,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "42"
+  },
+  {
+    "sequence": 37,
+    "timestamp": "2026-12-04T09:05:20.134Z",
+    "elapsedMs": 31632.099999427795,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "42",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 38,
+    "timestamp": "2026-12-04T09:05:20.134Z",
+    "elapsedMs": 31632.099999427795,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "41"
+  },
+  {
+    "sequence": 39,
+    "timestamp": "2026-12-04T09:05:20.134Z",
+    "elapsedMs": 31632.099999427795,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "41"
+  },
+  {
+    "sequence": 40,
+    "timestamp": "2026-12-04T09:05:20.658Z",
+    "elapsedMs": 32155.599999427795,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "41",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 41,
+    "timestamp": "2026-12-04T09:05:20.658Z",
+    "elapsedMs": 32155.699999809265,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "40"
+  },
+  {
+    "sequence": 42,
+    "timestamp": "2026-12-04T09:05:20.658Z",
+    "elapsedMs": 32155.699999809265,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "40"
+  },
+  {
+    "sequence": 43,
+    "timestamp": "2026-12-04T09:05:21.179Z",
+    "elapsedMs": 32676.599999427795,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "40",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 44,
+    "timestamp": "2026-12-04T09:05:21.179Z",
+    "elapsedMs": 32676.599999427795,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "39"
+  },
+  {
+    "sequence": 45,
+    "timestamp": "2026-12-04T09:05:21.179Z",
+    "elapsedMs": 32676.699999809265,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "39"
+  },
+  {
+    "sequence": 46,
+    "timestamp": "2026-12-04T09:05:21.703Z",
+    "elapsedMs": 33200.89999961853,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "39",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 47,
+    "timestamp": "2026-12-04T09:05:21.703Z",
+    "elapsedMs": 33200.89999961853,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "38"
+  },
+  {
+    "sequence": 48,
+    "timestamp": "2026-12-04T09:05:21.703Z",
+    "elapsedMs": 33200.89999961853,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "38"
+  },
+  {
+    "sequence": 49,
+    "timestamp": "2026-12-04T09:05:22.228Z",
+    "elapsedMs": 33726.39999961853,
+    "type": "keydown",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "38",
+    "key": "ArrowLeft"
+  },
+  {
+    "sequence": 50,
+    "timestamp": "2026-12-04T09:05:22.229Z",
+    "elapsedMs": 33726.39999961853,
+    "type": "input",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "37"
+  },
+  {
+    "sequence": 51,
+    "timestamp": "2026-12-04T09:05:22.229Z",
+    "elapsedMs": 33726.39999961853,
+    "type": "change",
+    "isTrusted": true,
+    "target": "slider",
+    "value": "37"
+  },
+  {
+    "sequence": 52,
+    "timestamp": "2026-12-04T09:05:27.349Z",
+    "elapsedMs": 38847.099999427795,
+    "type": "click",
+    "isTrusted": true,
+    "target": "submit-hands"
+  },
+  {
+    "sequence": 53,
+    "timestamp": "2026-12-04T09:05:27.349Z",
+    "elapsedMs": 38847.099999427795,
+    "type": "submit",
+    "isTrusted": true,
+    "target": "hands-form"
+  },
+  {
+    "sequence": 54,
+    "timestamp": "2026-12-04T09:05:27.349Z",
+    "elapsedMs": 38847.099999427795,
+    "type": "score",
+    "isTrusted": true,
+    "level": "hands",
+    "passed": true
+  },
+  {
+    "sequence": 55,
+    "timestamp": "2026-12-04T09:05:28.365Z",
+    "elapsedMs": 39862.5,
+    "type": "click",
+    "isTrusted": true,
+    "target": "a"
+  },
+  {
+    "sequence": 56,
+    "timestamp": "2026-12-04T09:05:28.365Z",
+    "elapsedMs": 39862.599999427795,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#resistance"
+  },
+  {
+    "sequence": 57,
+    "timestamp": "2026-12-04T09:05:28.380Z",
+    "elapsedMs": 39877.5,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#resistance",
+    "from": "#hands"
+  },
+  {
+    "sequence": 58,
+    "timestamp": "2026-12-04T09:05:34.347Z",
+    "elapsedMs": 45844.79999923706,
+    "type": "click",
+    "isTrusted": true,
+    "target": "finish"
+  },
+  {
+    "sequence": 59,
+    "timestamp": "2026-12-04T09:05:34.347Z",
+    "elapsedMs": 45844.79999923706,
+    "type": "score",
+    "isTrusted": true,
+    "level": "resistance",
+    "passed": true
+  },
+  {
+    "sequence": 60,
+    "timestamp": "2026-12-04T09:05:34.347Z",
+    "elapsedMs": 45844.89999961853,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "popstate",
+    "hash": "#results"
+  },
+  {
+    "sequence": 61,
+    "timestamp": "2026-12-04T09:05:34.364Z",
+    "elapsedMs": 45862.29999923706,
+    "type": "navigation",
+    "isTrusted": true,
+    "event": "hashchange",
+    "hash": "#results",
+    "from": "#resistance"
+  }
+]
