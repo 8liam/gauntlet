@@ -34,6 +34,8 @@ export interface ScoredRun {
   readonly score: ReportScore;
   /** The run log as it stood at run-end. The report and the saved log file both come from this snapshot. */
   readonly logJson: string;
+  /** Events the recorder refused because the log hit its size limit. Zero for an untruncated run. */
+  readonly droppedEvents: number;
 }
 
 export type ReportScore = ScoreReport;

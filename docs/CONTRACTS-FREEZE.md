@@ -57,3 +57,10 @@ A level owner adds `<id>.types.ts`, `<id>.config.ts` and `<id>.logic.ts` beside 
 - `AdaptLegacyOptions.course` is a retired course only, so a legacy log can never score as `c1`.
 - `eslint.config.js` lists level ids by hand, because ESLint config cannot import TypeScript. `tests/unit/level-registry/level-registry.test.ts` fails if the list drifts from `C1_LEVEL_IDS`.
 - `scripts/build-leaderboard/build-leaderboard.ts` writes an empty valid data module when `leaderboard/entries/` has no entries, so `npm run build` works now. With entries it throws until the leaderboard owner fills it.
+
+## Amendments after the adversarial review
+
+Edits to frozen files that a fix strictly required. Each is backward compatible.
+
+- `src/lib/run-log/run-log.schema.ts` and `run-log.types.ts` (finding M5): `log-truncated` gains `droppedActions` and `droppedUntrusted`, both defaulted to 0 so stored sessions and older logs still parse. `RunLogRecorder.record` returns a boolean, true when the event was stored, so the shell never announces a scored step the log refused. Callers that ignore the result are unaffected.
+- `src/lib/run-store/run-store.types.ts` (finding M5): `RunStore.persist` returns a boolean, true when the session reached storage, so the shell does not announce a scored step as saved when it was not.

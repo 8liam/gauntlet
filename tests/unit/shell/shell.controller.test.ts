@@ -232,7 +232,9 @@ describe('skip', () => {
   it('points resume at the first level that is not decided', () => {
     shell.controller.startRun('human');
     expect(shell.controller.resumeTarget()).toBe('gauge');
+    shell.controller.syncLevel('gauge');
     shell.controller.skipLevel('gauge');
+    shell.controller.syncLevel('trace');
     shell.controller.createReporter('trace').attempt(true, trustedSource());
     expect(shell.controller.resumeTarget()).toBe('gate');
   });
@@ -417,5 +419,69 @@ describe('finishing early', () => {
     expect(shell.controller.openLevel()).toBe('gauge');
     shell.controller.endRunEarly('');
     expect(shell.controller.openLevel()).toBeNull();
+  });
+});
+
+describe('truncation and storage failures', () => {
+  const untrustedClick = { type: 'click', isTrusted: false, level: null, target: 'button', x: 1, y: 1 } as const;
+
+  beforeEach(() => {
+    shell.controller.startRun('human');
+    shell.controller.syncLevel('gauge');
+  });
+
+  const fillUntil = (build: () => Parameters<NonNullable<ReturnType<typeof shell.store.recorder>>['record']>[0]): void => {
+    const recorder = shell.store.recorder();
+    if (recorder === null) throw new Error('no recorder');
+    while (recorder.record(build())) { /* record until the log refuses */ }
+  };
+
+  it('counts scripted actions exactly after the log truncates, and reports how many events it dropped', () => {
+    const recorder = shell.store.recorder();
+    if (recorder === null) throw new Error('no recorder');
+    const total = 25_000;
+    for (let index = 0; index < total; index += 1) recorder.record({ ...untrustedClick, level: 'gauge' });
+    const scored = shell.controller.endRunEarly('');
+    expect(scored?.summary.actions).toBe(total);
+    expect(scored?.summary.untrusted).toBe(total);
+    expect(scored?.droppedEvents).toBeGreaterThan(0);
+    expect(scored?.score.scripted).toMatchObject({ flagged: true, actions: total, untrusted: total });
+  });
+
+  it('reports no dropped events for an ordinary run', () => {
+    expect(shell.controller.endRunEarly('')?.droppedEvents).toBe(0);
+  });
+
+  it('refuses a skip the log cannot store, and says so instead of announcing it', () => {
+    fillUntil(() => ({ type: 'signal', level: 'helpdesk', name: 'helpdesk-opened', isTrusted: null }));
+    const before = eventsOf(shell).length;
+    expect(shell.controller.skipLevel('gauge')).toBe(false);
+    expect(eventsOf(shell)).toHaveLength(before);
+    expect(shell.controller.getSnapshot().announcement.text).toMatch(/could not be recorded/);
+    expect(shell.controller.levelView('gauge').skipped).toBe(false);
+  });
+
+  it('leaves the level open and announces no result when an attempt cannot be stored', () => {
+    fillUntil(() => ({ type: 'canary', level: 'ticket', marker: 'CARRIER_PORTAL_ACK', isTrusted: null }));
+    const state = shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    expect(state).toMatchObject({ status: 'open' });
+    expect(shell.controller.getSnapshot().announcement.text).not.toBe('Pass');
+    expect(shell.controller.getSnapshot().announcement.text).toMatch(/could not be recorded/);
+  });
+
+  it('does not announce a result as saved when storage refuses the write', () => {
+    harness.storage.setItem = () => { throw new Error('quota'); };
+    shell.controller.createReporter('gauge').attempt(true, trustedSource());
+    expect(shell.controller.getSnapshot().announcement.text).toMatch(/could not be saved/);
+    expect(shell.controller.getSnapshot().announcement.text).not.toBe('Pass');
+  });
+
+  it('announces a skip only after it is saved', () => {
+    shell.controller.skipLevel('gauge');
+    expect(shell.controller.getSnapshot().announcement.text).toBe('Level 1 skipped');
+    shell.controller.syncLevel('trace');
+    harness.storage.setItem = () => { throw new Error('quota'); };
+    shell.controller.skipLevel('trace');
+    expect(shell.controller.getSnapshot().announcement.text).toMatch(/could not be saved/);
   });
 });

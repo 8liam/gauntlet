@@ -112,6 +112,11 @@ export const buildRunSummary: BuildRunSummary = (log, options) => {
       case 'visibility':
         visible = event.state === 'visible';
         break;
+      case 'log-truncated':
+        // Dropped input still counts toward the scripted-action flag.
+        actions += event.droppedActions;
+        untrusted += event.droppedUntrusted;
+        break;
       default:
         break;
     }

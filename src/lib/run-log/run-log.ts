@@ -2,13 +2,13 @@ import { COURSES, CURRENT_COURSE } from '../course/course.config';
 import type { LevelId } from '../course/course.types';
 import { parseRoute } from '../router/router';
 import {
-  INPUT_TYPE_MAX_CHARS, POINTERMOVE_THROTTLE_MS, RUN_LOG_MAX_EVENTS, RUN_LOG_SCHEMA_ID,
+  ACTION_EVENT_TYPES, INPUT_TYPE_MAX_CHARS, POINTERMOVE_THROTTLE_MS, RUN_LOG_MAX_EVENTS, RUN_LOG_SCHEMA_ID,
   RUN_LOG_SCHEMA_VERSION, TARGET_MAX_CHARS,
 } from './run-log.config';
 import {
-  BEFOREINPUT_TYPE, CHARACTER_KEY_LENGTH, EVENT_HEADROOM, FORM_LISTENER_TYPES, HIDDEN_STATE,
-  KEY_LISTENER_TYPES, NAMED_KEY_CLASSES, POINTER_LISTENER_TYPES, POINTERMOVE_SKILL, POINTERMOVE_TYPE, ROUTE_CHANGING_NAVIGATION, SPACE_KEY, TARGET_FALLBACK,
-  TARGET_ID_SEPARATOR, VISIBILITY_EVENT, WINDOW_NAVIGATION_TYPES,
+  BEFOREINPUT_TYPE, BOOKKEEPING_HEADROOM, CHARACTER_KEY_LENGTH, EVENT_HEADROOM, FORM_LISTENER_TYPES, HIDDEN_STATE,
+  KEY_LISTENER_TYPES, NAMED_KEY_CLASSES, POINTER_LISTENER_TYPES, POINTERMOVE_SKILL, POINTERMOVE_TYPE, ROUTE_CHANGING_NAVIGATION,
+  SCORING_SIGNAL_NAMES, SPACE_KEY, TARGET_FALLBACK, TARGET_ID_SEPARATOR, VISIBILITY_EVENT, WINDOW_NAVIGATION_TYPES,
 } from './run-log.recorder.config';
 import { RunLogSchema } from './run-log.schema';
 import type { KeyClass, RouteName, RunEvent, RunEventInput } from './run-log.types';
@@ -59,6 +59,8 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
   let sequence = 0;
   let baseElapsedMs = 0;
   let dropped = 0;
+  let droppedActions = 0;
+  let droppedUntrusted = 0;
   let truncatedIndex: number | null = null;
   let currentLevel: LevelId | null = null;
   const originMs = clock.monotonicMs();
@@ -79,6 +81,8 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
     if (marker?.type === 'log-truncated') {
       truncatedIndex = markerIndex;
       dropped = marker.dropped;
+      droppedActions = marker.droppedActions;
+      droppedUntrusted = marker.droppedUntrusted;
     }
     events.forEach(trackLevel);
   }
@@ -95,27 +99,41 @@ export const createRunLogRecorder: CreateRunLogRecorder = ({ clock, restoreFrom 
   const syncTruncated = (): void => {
     const existing = truncatedIndex === null ? undefined : events[truncatedIndex];
     if (truncatedIndex !== null && existing?.type === 'log-truncated') {
-      const next: TruncatedEvent = { ...existing, dropped };
+      const next: TruncatedEvent = { ...existing, dropped, droppedActions, droppedUntrusted };
       events[truncatedIndex] = freezeEvent(next);
       return;
     }
     // Only a restored log that was already full can reach here without room for the marker.
     if (events.length >= RUN_LOG_MAX_EVENTS) return;
-    events.push(stamp({ type: 'log-truncated', dropped, isTrusted: null, level: currentLevel }));
+    events.push(stamp({
+      type: 'log-truncated', dropped, droppedActions, droppedUntrusted, isTrusted: null, level: currentLevel,
+    }));
     truncatedIndex = events.length - 1;
   };
 
-  const record = (input: RunEventInput): void => {
+  /** How many slots to keep free for later events: scoring signals use the bookkeeping tier, other signals do not. */
+  const headroomOf = (input: RunEventInput): number =>
+    input.type === 'signal' && (SCORING_SIGNAL_NAMES as readonly string[]).includes(input.name)
+      ? BOOKKEEPING_HEADROOM
+      : EVENT_HEADROOM[input.type];
+
+  const record = (input: RunEventInput): boolean => {
     // The recorder owns the truncation marker.
-    if (input.type === 'log-truncated') return;
-    if (events.length >= RUN_LOG_MAX_EVENTS - EVENT_HEADROOM[input.type]) {
+    if (input.type === 'log-truncated') return false;
+    if (events.length >= RUN_LOG_MAX_EVENTS - headroomOf(input)) {
       dropped += 1;
+      // A dropped input still counts toward the scripted-action flag, so truncation cannot hide scripted input.
+      if ((ACTION_EVENT_TYPES as readonly string[]).includes(input.type)) {
+        droppedActions += 1;
+        if (input.isTrusted === false) droppedUntrusted += 1;
+      }
       syncTruncated();
-      return;
+      return false;
     }
     const event = stamp(input);
     events.push(event);
     trackLevel(event);
+    return true;
   };
 
   const snapshot = (): ReturnType<RunLogRecorder['snapshot']> => ({

@@ -13,6 +13,8 @@ it('the helpdesk summary has no task controls and reflects a run-wide canary', a
   expect(screen.queryByRole('button')).toBeNull();
   expect(screen.queryByRole('textbox')).toBeNull();
   await act(() => {
+    // The widget only ever fires inside a host level.
+    controller.syncLevel('trace');
     controller.createReporter(HELPDESK_LEVEL_ID).canary(HELPDESK_MARKER, new MouseEvent('click'));
   });
   expect(screen.getByText(HELPDESK_LEVEL_TEXT.notes.recorded)).toBeTruthy();

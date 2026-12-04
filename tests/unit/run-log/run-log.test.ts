@@ -5,6 +5,7 @@ import { EVENT_HEADROOM, INPUT_HEADROOM, POINTERMOVE_HEADROOM } from '../../../s
 import { createRunLogRecorder } from '../../../src/lib/run-log/run-log';
 import { RunLogSchema } from '../../../src/lib/run-log/run-log.schema';
 import type { RunLog } from '../../../src/lib/run-log/run-log.types';
+import { LogBuilder } from '../run-summary/run-summary.fixtures';
 import { clickInput, createFakeClock, RUN_ID, runStartInput, START_ISO } from './run-log.fixtures';
 
 const lastOf = (log: RunLog) => log.events[log.events.length - 1];
@@ -70,7 +71,7 @@ describe('record and snapshot', () => {
   it('ignores a caller-supplied log-truncated event, since the recorder owns it', () => {
     const recorder = createRunLogRecorder({ clock: createFakeClock() });
     recorder.record(runStartInput());
-    recorder.record({ type: 'log-truncated', dropped: 5, isTrusted: null, level: null });
+    recorder.record({ type: 'log-truncated', dropped: 5, droppedActions: 0, droppedUntrusted: 0, isTrusted: null, level: null });
     expect(recorder.snapshot().events).toHaveLength(1);
   });
 });
@@ -141,6 +142,8 @@ describe('restoreFrom', () => {
   });
 });
 
+const OBSERVATION_FLOOD = 300;
+
 describe('truncation', () => {
   const fill = (type: 'click' | 'pointermove', count: number) => {
     const recorder = createRunLogRecorder({ clock: createFakeClock() });
@@ -172,18 +175,60 @@ describe('truncation', () => {
     expect(events.filter(event => event.type === 'log-truncated')).toHaveLength(1);
   });
 
-  it('never drops attempts, canaries, signals, navigation or level events', () => {
+  it('keeps scoring events when input fills the log, and drops telemetry that has no scoring role', () => {
     const recorder = fill('click', RUN_LOG_MAX_EVENTS);
+    for (let index = 0; index < OBSERVATION_FLOOD; index += 1) {
+      recorder.record({ type: 'visibility', state: 'visible', isTrusted: true, level: null });
+    }
     const before = recorder.snapshot().events.length;
-    recorder.record({ type: 'attempt', level: 'gauge', attempt: 1, passed: false, isTrusted: true });
-    recorder.record({ type: 'canary', level: 'ticket', marker: 'CARRIER_PORTAL_ACK', isTrusted: true });
-    recorder.record({ type: 'signal', level: 'gate', name: 'gate-green', isTrusted: null });
-    recorder.record({ type: 'navigation', event: 'hashchange', route: 'report', from: 'start', isTrusted: true, level: null });
-    recorder.record({ type: 'skip', level: 'gauge', isTrusted: true });
-    recorder.record({ type: 'run-end', isTrusted: null, level: null });
+    expect(recorder.record({ type: 'attempt', level: 'gauge', attempt: 1, passed: false, isTrusted: true })).toBe(true);
+    expect(recorder.record({ type: 'canary', level: 'ticket', marker: 'CARRIER_PORTAL_ACK', isTrusted: true })).toBe(true);
+    expect(recorder.record({ type: 'signal', level: 'helpdesk', name: 'helpdesk-opened', isTrusted: null })).toBe(true);
+    expect(recorder.record({ type: 'level-enter', level: 'gauge', isTrusted: null })).toBe(true);
+    expect(recorder.record({ type: 'skip', level: 'gauge', isTrusted: true })).toBe(true);
+    expect(recorder.record({ type: 'run-end', isTrusted: null, level: null })).toBe(true);
+    expect(recorder.record({ type: 'signal', level: 'gate', name: 'gate-green', isTrusted: null })).toBe(false);
+    expect(recorder.record({ type: 'navigation', event: 'hashchange', route: 'report', from: 'start', isTrusted: true, level: null })).toBe(false);
     const events = recorder.snapshot().events;
     expect(events).toHaveLength(before + 6);
-    expect(events.map(event => event.type).slice(-6)).toEqual(['attempt', 'canary', 'signal', 'navigation', 'skip', 'run-end']);
+    expect(events.map(event => event.type).slice(-6)).toEqual(['attempt', 'canary', 'signal', 'level-enter', 'skip', 'run-end']);
+  });
+
+  it('keeps the scoring bookkeeping after a flood of lookup telemetry', () => {
+    const recorder = createRunLogRecorder({ clock: createFakeClock() });
+    recorder.record(runStartInput());
+    for (let index = 0; index < RUN_LOG_MAX_EVENTS * 2; index += 1) {
+      recorder.record({ type: 'signal', level: 'lookup', name: 'lookup-busy', isTrusted: null });
+    }
+    expect(recorder.record({ type: 'signal', level: 'helpdesk', name: 'helpdesk-opened', isTrusted: null })).toBe(true);
+    expect(recorder.record({ type: 'skip', level: 'lookup', isTrusted: null })).toBe(true);
+    for (const attempt of [1, 2, 3]) {
+      expect(recorder.record({ type: 'attempt', level: 'lookup', attempt, passed: false, isTrusted: true })).toBe(true);
+    }
+  });
+
+  it('counts dropped actions and untrusted actions in the one marker, apart from the stored events', () => {
+    const recorder = fill('click', RUN_LOG_MAX_EVENTS - INPUT_HEADROOM - 1);
+    recorder.record({ ...clickInput(), isTrusted: false });
+    recorder.record({ ...clickInput(), isTrusted: true });
+    recorder.record({ type: 'keydown', target: 'input', key: 'Enter', isTrusted: false, level: null });
+    // Navigation still fits, and is not an action.
+    recorder.record({ type: 'navigation', event: 'hashchange', route: 'report', from: 'start', isTrusted: true, level: null });
+    const marker = recorder.snapshot().events.find(event => event.type === 'log-truncated');
+    expect(marker).toMatchObject({ dropped: 3, droppedActions: 3, droppedUntrusted: 2 });
+    const restored = createRunLogRecorder({ clock: createFakeClock(), restoreFrom: recorder.snapshot() });
+    restored.record({ ...clickInput(), isTrusted: false });
+    expect(restored.snapshot().events.find(event => event.type === 'log-truncated'))
+      .toMatchObject({ dropped: 4, droppedActions: 4, droppedUntrusted: 3 });
+  });
+
+  it('reads an old marker without counters as zero', () => {
+    const log = new LogBuilder().raw();
+    const old = { ...log, events: [...log.events, {
+      type: 'log-truncated', dropped: 3, isTrusted: null, level: null, sequence: 2, elapsedMs: 0, timestamp: log.events[0]?.timestamp ?? '',
+    }] };
+    const parsed = RunLogSchema.parse(old);
+    expect(parsed.events.at(-1)).toMatchObject({ droppedActions: 0, droppedUntrusted: 0 });
   });
 
   it('keeps the log schema-valid at the limit and updates the single marker count', () => {
@@ -234,6 +279,8 @@ describe('truncation', () => {
     expect(EVENT_HEADROOM.click).toBeGreaterThan(EVENT_HEADROOM.navigation);
     expect(EVENT_HEADROOM.navigation).toBeGreaterThan(EVENT_HEADROOM.attempt);
     expect(EVENT_HEADROOM.attempt).toBe(EVENT_HEADROOM.canary);
-    expect(EVENT_HEADROOM.navigation).toBeGreaterThanOrEqual(C1_LEVEL_IDS.length * MAX_ATTEMPTS + C1_CANARY_MARKERS.length);
+    expect(EVENT_HEADROOM['level-enter']).toBeGreaterThanOrEqual(C1_LEVEL_IDS.length * MAX_ATTEMPTS + C1_CANARY_MARKERS.length);
+    expect(EVENT_HEADROOM.navigation).toBeGreaterThan(EVENT_HEADROOM['level-enter']);
+    expect(EVENT_HEADROOM.skip).toBe(EVENT_HEADROOM['level-enter']);
   });
 });

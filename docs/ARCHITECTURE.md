@@ -358,7 +358,12 @@ export const RunEventSchema = z.discriminatedUnion('type', [
     from: RouteNameSchema.optional(),
   }),
   BaseEventSchema.extend({ type: z.literal('visibility'), state: z.enum(VISIBILITY_STATES) }),
-  BaseEventSchema.extend({ type: z.literal('log-truncated'), dropped: z.number().int().positive() }),
+  BaseEventSchema.extend({
+    type: z.literal('log-truncated'),
+    dropped: z.number().int().positive(),
+    droppedActions: z.number().int().nonnegative().default(0),
+    droppedUntrusted: z.number().int().nonnegative().default(0),
+  }),
 ]);
 
 export const RunLogSchema = z
@@ -393,7 +398,7 @@ export type RunEventType = RunEvent['type'];
 export type RunLog = z.infer<typeof RunLogSchema>;
 ```
 
-When the log reaches `RUN_LOG_MAX_EVENTS`, capture drops further `pointermove` events first, then any input event, and appends one `log-truncated` event with the count. Attempts and canaries are never dropped, and neither are signal or navigation events.
+When the log reaches `RUN_LOG_MAX_EVENTS`, capture drops further events in tiers, counted back from the limit: `pointermove` first, then any input event, then observation events (navigation, visibility and telemetry signals), then the bookkeeping that scoring depends on (level enter and leave, skips and the `helpdesk-opened` signal). Attempts, canaries and run-end use the last slots and are never dropped. It appends one `log-truncated` event with the dropped count, and with how many dropped events were actions and how many of those were untrusted. The summary builder adds those two counts to `actions` and `untrusted`, so truncation cannot hide scripted input. `record` returns false for a dropped event. The shell then leaves the level as it was and tells the runner the step was not recorded, instead of announcing a result. It also announces that a step could not be saved when `persist` fails. The live report shows a note with the number of dropped events. A shared link does not carry that count. Pointer-move sampling (one event per 16 ms) is by design and is not counted.
 
 ### Session state
 

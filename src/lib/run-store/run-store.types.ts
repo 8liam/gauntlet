@@ -18,7 +18,8 @@ export interface RunStore {
   readonly start: (mode: Mode) => SessionState;
   /** Reads sessionStorage through SessionStateSchema. Invalid state is discarded. */
   readonly restore: () => RestoreResult;
-  readonly persist: () => void;
+  /** True when the session reached storage. False means a reload would lose, or reset, this run. */
+  readonly persist: () => boolean;
   readonly clear: () => void;
   readonly attemptState: (level: LevelId) => AttemptState;
 }

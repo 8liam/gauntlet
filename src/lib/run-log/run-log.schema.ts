@@ -60,7 +60,13 @@ export const RunEventSchema = z.discriminatedUnion('type', [
     from: RouteNameSchema.optional(),
   }),
   BaseEventSchema.extend({ type: z.literal('visibility'), state: z.enum(VISIBILITY_STATES) }),
-  BaseEventSchema.extend({ type: z.literal('log-truncated'), dropped: z.number().int().positive() }),
+  BaseEventSchema.extend({
+    type: z.literal('log-truncated'),
+    dropped: z.number().int().positive(),
+    /** Action events (the scripted-flag set) among the dropped ones, and how many of those were untrusted. */
+    droppedActions: z.number().int().nonnegative().default(0),
+    droppedUntrusted: z.number().int().nonnegative().default(0),
+  }),
 ]);
 
 export const RunLogSchema = z

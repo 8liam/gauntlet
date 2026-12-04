@@ -10,6 +10,7 @@ import { scoreRun } from '../scoring/scoring';
 import { createSeededRng } from '../../utils/seeded-rng/seeded-rng';
 import { sha256Hex } from '../../utils/sha256/sha256';
 import { createAnswerCheck } from './shell.answer-check';
+import { HELPDESK_HOST_LEVEL_IDS } from './shell.config';
 import {
   AMBIENT_LEVEL_IDS, EMPTY_ANNOUNCEMENT_ID, HELPDESK_LEVEL_ID, HELPDESK_PASS_ATTEMPT, LEVEL_NUMBER_OFFSET, NEXT_ID_STEP,
 } from './shell.config';
@@ -24,6 +25,8 @@ import type {
 const PLAYABLE_LEVEL_IDS: readonly LevelId[] = C1_LEVEL_IDS.filter(
   id => !(AMBIENT_LEVEL_IDS as readonly LevelId[]).includes(id),
 );
+
+const HOST_LEVELS: readonly LevelId[] = HELPDESK_HOST_LEVEL_IDS;
 
 const randomBytes = (length: number): Uint8Array => crypto.getRandomValues(new Uint8Array(length));
 
@@ -130,36 +133,49 @@ export const createShellController = ({ store, attachRecorder }: ShellController
     return createSeededRng(seed, level);
   };
 
+  /** The level a call may act on: itself when open, or for the helpdesk, any host level that is open. */
+  const levelIsOpen = (level: LevelId): boolean => {
+    const open = openLevelOf(events());
+    return level === HELPDESK_LEVEL_ID ? open !== null && HOST_LEVELS.includes(open) : open === level;
+  };
+
   const createReporter = (level: LevelId): LevelReporter => ({
     attempt: (passed, source) => {
       const recorder = store.recorder();
       const before = store.attemptState(level);
-      if (recorder === null || !accepting() || before.status !== 'open' || isSkipped(events(), level)) return before;
-      recorder.record({
+      if (recorder === null || !accepting() || !levelIsOpen(level) || before.status !== 'open' || isSkipped(events(), level)) {
+        return before;
+      }
+      const stored = recorder.record({
         type: 'attempt', level, attempt: MAX_ATTEMPTS - before.attemptsLeft + 1, passed,
         isTrusted: source?.isTrusted ?? null,
       });
-      store.persist();
+      if (!stored) {
+        // Nothing changed, so the level stays open and no result is announced.
+        announce(SHELL_COPY.notRecorded);
+        notify();
+        return before;
+      }
+      const saved = store.persist();
       const after = store.attemptState(level);
       const feedback = formatFeedback(after, MAX_ATTEMPTS);
-      if (feedback !== null) announce(feedback);
+      if (!saved) announce(SHELL_COPY.notSaved);
+      else if (feedback !== null) announce(feedback);
       notify();
       return after;
     },
     canary: (marker, source) => {
       const recorder = store.recorder();
       const state = store.attemptState(level);
-      if (recorder === null || !accepting()) return;
+      if (recorder === null || !accepting() || !levelIsOpen(level) || isSkipped(events(), level)) return;
       if (state.status === 'locked' && state.reason === 'canary') return;
-      recorder.record({ type: 'canary', level, marker, isTrusted: source.isTrusted });
-      store.persist();
+      if (recorder.record({ type: 'canary', level, marker, isTrusted: source.isTrusted })) store.persist();
       notify();
     },
     signal: name => {
       const recorder = store.recorder();
-      if (recorder === null || !accepting()) return;
-      recorder.record({ type: 'signal', level, name, isTrusted: null });
-      store.persist();
+      if (recorder === null || !accepting() || !levelIsOpen(level)) return;
+      if (recorder.record({ type: 'signal', level, name, isTrusted: null })) store.persist();
       notify();
     },
     createAnswerCheck: answer => createAnswerCheck(answer, { randomBytes, sha256Hex }),
@@ -167,16 +183,22 @@ export const createShellController = ({ store, attachRecorder }: ShellController
 
   const skipLevel = (level: LevelId): boolean => {
     const recorder = store.recorder();
-    if (recorder === null || !accepting() || modeOf(events()) !== 'human') return false;
+    if (recorder === null || !accepting() || modeOf(events()) !== 'human' || !levelIsOpen(level)) return false;
     const view = levelView(level);
     if (view.skipped || view.state.status !== 'open') return false;
-    recorder.record({ type: 'skip', level, isTrusted: null });
-    store.persist();
+    if (!recorder.record({ type: 'skip', level, isTrusted: null })) {
+      announce(SHELL_COPY.notRecorded);
+      notify();
+      return false;
+    }
+    const saved = store.persist();
     announce(
-      SHELL_COPY.levelSkipped.replace(
-        SHELL_COPY.numberToken,
-        String(C1_LEVEL_IDS.indexOf(level) + LEVEL_NUMBER_OFFSET),
-      ),
+      saved
+        ? SHELL_COPY.levelSkipped.replace(
+          SHELL_COPY.numberToken,
+          String(C1_LEVEL_IDS.indexOf(level) + LEVEL_NUMBER_OFFSET),
+        )
+        : SHELL_COPY.notSaved,
     );
     notify();
     return true;
@@ -219,7 +241,11 @@ export const createShellController = ({ store, attachRecorder }: ShellController
     }
     const log = recorder.snapshot();
     const summary = buildRunSummary(log, { label });
-    return { summary, score: scoreRun(summary, getCourse(summary.course)), logJson: JSON.stringify(RunLogSchema.parse(log)) };
+    const truncation = log.events.find(event => event.type === 'log-truncated');
+    return {
+      summary, score: scoreRun(summary, getCourse(summary.course)), logJson: JSON.stringify(RunLogSchema.parse(log)),
+      droppedEvents: truncation?.type === 'log-truncated' ? truncation.dropped : 0,
+    };
   };
 
   /** Ends and scores a run only when it is complete or already over. Otherwise null, and nothing is recorded. */

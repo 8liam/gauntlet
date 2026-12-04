@@ -65,7 +65,8 @@ const LiveReport: FunctionComponent<Omit<ReportRouteProps, 'source'>> = ({ contr
   }
   return (
     <ReportCard
-      summary={scored.summary} score={scored.score} banners={[]} labelEditable reveal linkBase={linkBase()}
+      summary={scored.summary} score={scored.score} labelEditable reveal linkBase={linkBase()}
+      banners={scored.droppedEvents === 0 ? [] : [REPORT_ROUTE.truncatedBanner.replace(REPORT_ROUTE.countToken, String(scored.droppedEvents))]}
     >
       <button
         type="button" class="button button--secondary"
@@ -101,7 +102,7 @@ const SharedReport: FunctionComponent<{ hash: string; onNavigate: ReportRoutePro
     ...(decoded.checksumValid ? [] : [REPORT_ROUTE.checksumBanner]),
     ...(course.retired ? [REPORT_ROUTE.retiredBanner.replace(REPORT_ROUTE.courseToken, course.version)] : []),
   ];
-  const scored: Omit<ScoredRun, 'logJson'> = { summary: decoded.summary, score: scoreRun(decoded.summary, course) };
+  const scored: Pick<ScoredRun, 'summary' | 'score'> = { summary: decoded.summary, score: scoreRun(decoded.summary, course) };
   return (
     <ReportCard
       summary={scored.summary} score={scored.score} banners={banners} labelEditable={false} reveal

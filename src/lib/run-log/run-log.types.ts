@@ -27,7 +27,8 @@ export interface RunLogRecorderOptions {
 }
 
 export interface RunLogRecorder {
-  readonly record: (event: RunEventInput) => void;
+  /** True when the event was stored. False when truncation dropped it, or for a caller-supplied log-truncated. */
+  readonly record: (event: RunEventInput) => boolean;
   /** Immutable copy of the log so far, truncation rules applied. */
   readonly snapshot: () => RunLog;
   /** Installs the capture-phase document listeners. Returns the detach function. */

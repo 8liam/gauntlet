@@ -96,15 +96,17 @@ export const createRunStore: CreateRunStore = () => {
 
   const current = (): SessionState | null => (active === null ? null : toState(active));
 
-  const persist = (): void => {
+  const persist = (): boolean => {
     const state = current();
-    if (state === null) return;
+    if (state === null) return false;
     try {
       globalThis.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch {
       // A stale copy would restore with fewer attempts than were made, which resets the cap on reload.
       // Losing the run is the safer failure, so drop the old copy.
       withStorage(storage => { storage.removeItem(SESSION_STORAGE_KEY); }, undefined);
+      return false;
     }
   };
 

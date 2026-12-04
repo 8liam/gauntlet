@@ -12,6 +12,8 @@ export const REPORT_ROUTE = {
   endEarlyLabel: 'End run early',
   logFileName: 'gauntlet-run-log.json',
   logMimeType: 'application/json',
+  truncatedBanner:
+    'The event log reached its size limit, so {count} events were not kept. Levels, attempts and canaries were kept, and the scripted-input count includes the dropped events.',
   checksumBanner: 'This link was edited after it was made. Showing it as is.',
   retiredBanner: 'Course {course} is retired. Scores use its own rules.',
   courseToken: '{course}',

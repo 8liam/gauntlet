@@ -240,10 +240,16 @@ describe('buildRunSummary', () => {
 
     it('keeps attempts and canaries when the log is truncated', () => {
       const builder = new LogBuilder().attempt('gauge', 1, true).canary('ticket', 'CARRIER_PORTAL_ACK')
-        .add({ type: 'log-truncated', isTrusted: null, level: 'ticket', dropped: 500 });
+        .add({ type: 'log-truncated', isTrusted: null, level: 'ticket', dropped: 500, droppedActions: 40, droppedUntrusted: 25 });
       const summary = build(builder);
       expect(summary.levels.find(level => level.level === 'gauge')?.outcome).toBe('pass');
       expect(summary.levels.find(level => level.level === 'ticket')?.outcome).toBe('canary');
+    });
+
+    it('adds the actions the recorder dropped to the scripted-action counts', () => {
+      const builder = new LogBuilder().pointer('gauge', false).pointer('gauge', true)
+        .add({ type: 'log-truncated', isTrusted: null, level: 'gauge', dropped: 500, droppedActions: 40, droppedUntrusted: 25 });
+      expect(build(builder)).toMatchObject({ actions: 42, untrusted: 26 });
     });
 
     it('survives navigation and visibility noise with no levels open', () => {
