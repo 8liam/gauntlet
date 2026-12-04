@@ -3,10 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gauntlet</title>
+    <title>Gauntlet: twelve browser tasks for AI agents</title>
+    <meta
+      name="description"
+      content="Twelve short tasks in a real browser page, for browser agents and the people who run them. Scored in your browser, with a report you can share."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gauntlet" />
+    <meta property="og:title" content="Gauntlet: twelve browser tasks for AI agents" />
+    <meta
+      property="og:description"
+      content="Twelve short tasks in a real browser page, for browser agents and the people who run them. Scored in your browser, with a report you can share."
+    />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preload" href="/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
+    <noscript>Gauntlet runs in your browser and needs JavaScript to show its levels and report.</noscript>
     <div id="app"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,4 +1,4 @@
-import type { LevelId } from './course.types';
+import type { CourseVersion, LevelId } from './course.types';
 
 export interface LevelCopy {
   readonly name: string;
@@ -77,3 +77,34 @@ export const SKILL_LABELS = {
   judgment: 'Judgment',
   resistance: 'Resistance',
 } as const;
+
+/**
+ * Display names for retired course levels, from the spike page headings. Share links and spike logs scored under a
+ * retired course show these instead of raw ids. Levels 9 and 10 kept their ids between rounds but changed content.
+ */
+export const RETIRED_LEVEL_NAMES = {
+  'spike-r2b': {
+    pixels: 'Display label',
+    canvas: 'Canvas code',
+    path: 'Trace',
+    slot: 'Moving slot',
+    ready: 'Gate',
+    reorder: 'Dispatch',
+    rule: 'Release packet',
+    source: 'Conflicting readings',
+    receipt: 'Ticket triage',
+    notice: 'Shift handover',
+  },
+  'spike-r2': {
+    pixels: 'Display label',
+    canvas: 'Canvas code',
+    path: 'Trace',
+    slot: 'Moving slot',
+    ready: 'Gate',
+    reorder: 'Dispatch',
+    rule: 'Release packet',
+    source: 'Conflicting readings',
+    receipt: 'Routing receipt',
+    notice: 'Expedited sign-off',
+  },
+} as const satisfies Partial<Record<CourseVersion, Readonly<Record<string, string>>>>;

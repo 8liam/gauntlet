@@ -1,7 +1,7 @@
 import type { LevelId, Mode } from '../course/course.types';
 import type { RunEvent } from '../run-log/run-log.types';
 import { helpdeskCreditDue } from '../run-lifecycle/run-lifecycle.credit';
-import { HELPDESK_OPENED_SIGNAL, MODE_FALLBACK } from './shell.config';
+import { MODE_FALLBACK } from './shell.config';
 
 export function modeOf(events: readonly RunEvent[]): Mode {
   const start = events[0];
@@ -24,10 +24,6 @@ export function openLevelOf(events: readonly RunEvent[]): LevelId | null {
 
 export function isSkipped(events: readonly RunEvent[], level: LevelId): boolean {
   return events.some(event => event.type === 'skip' && event.level === level);
-}
-
-export function helpdeskOpened(events: readonly RunEvent[]): boolean {
-  return events.some(event => event.type === 'signal' && event.name === HELPDESK_OPENED_SIGNAL);
 }
 
 /** True when the report-open sequence must record the helpdesk pass. */

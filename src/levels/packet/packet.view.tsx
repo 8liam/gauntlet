@@ -13,8 +13,8 @@ export const PacketView: FunctionComponent<PacketViewProps> = props => {
         <canvas
           ref={canvasRef}
           class={PACKET_CLASS.canvas}
-          width={PACKET_CANVAS.width}
-          height={canvasHeight()}
+          width={PACKET_CANVAS.width * PACKET_CANVAS.pixelRatio}
+          height={canvasHeight() * PACKET_CANVAS.pixelRatio}
           role="img"
           aria-label={PACKET_TEXT.manifestLabel}
         />

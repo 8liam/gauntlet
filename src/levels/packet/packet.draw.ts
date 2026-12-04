@@ -20,6 +20,7 @@ export function drawManifest(canvas: HTMLCanvasElement, puzzle: PacketPuzzle): v
   const inkSecond = token(canvas, PACKET_CANVAS.inkSecondToken, PACKET_CANVAS.fallbackInk2);
   const face = token(canvas, PACKET_CANVAS.faceToken, PACKET_CANVAS.fallbackFace);
   const rule = token(canvas, PACKET_CANVAS.ruleToken, PACKET_CANVAS.fallbackRule);
+  context.setTransform(PACKET_CANVAS.pixelRatio, 0, 0, PACKET_CANVAS.pixelRatio, 0, 0);
   context.fillStyle = face;
   context.fillRect(0, 0, PACKET_CANVAS.width, canvasHeight());
   context.textBaseline = 'alphabetic';

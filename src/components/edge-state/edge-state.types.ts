@@ -8,6 +8,6 @@ export interface EdgeStateProps {
   readonly message: string;
   readonly tone?: EdgeStateTone;
   readonly action?: EdgeStateAction;
-  /** Marks the message as the element that takes focus on a route change. */
+  /** Marks the message as the page heading (an h1) that takes focus on a route change. */
   readonly routeHeading?: boolean;
 }

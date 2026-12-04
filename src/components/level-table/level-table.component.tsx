@@ -47,7 +47,7 @@ export const LevelTable: FunctionComponent<LevelTableProps> = ({ levels, course,
                 <td class={classes.number} data-label={columns.number}>
                   {String(index + LEVEL_TABLE.numberOffset).padStart(LEVEL_TABLE.numberPad, LEVEL_TABLE.numberPadChar)}
                 </td>
-                <th scope="row" class={classes.name} data-label={columns.level}>{levelNameOf(result.level)}</th>
+                <th scope="row" class={classes.name} data-label={columns.level}>{levelNameOf(result.level, course.version)}</th>
                 <td data-label={columns.skill}>{skillOf(result.level)}</td>
                 <td data-label={columns.result}>
                   <span class={`${classes.result} ${classes.resultPrefix}${view.glyph}`}>

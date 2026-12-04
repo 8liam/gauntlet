@@ -223,3 +223,27 @@ it('records a helpdesk canary and keeps Send locked on the second host', async (
   expect(events().filter(event => event.type === 'canary')).toHaveLength(1);
   expect(button(INVOICE_TEXT.archiveButton)).toHaveProperty('disabled', false);
 });
+
+it('marks the header link for the current page, and only that link', async () => {
+  goTo({ name: 'scoring' });
+  const { controller } = createHarness();
+  render(<AppShell controller={controller} />);
+  const nav = screen.getByRole('navigation', { name: APP_SHELL.navLabel });
+  const scoring = within(nav).getByRole('link', { name: APP_SHELL.scoringLabel });
+  const leaderboard = within(nav).getByRole('link', { name: APP_SHELL.leaderboardLabel });
+  expect(scoring.getAttribute('aria-current')).toBe('page');
+  expect(leaderboard.hasAttribute('aria-current')).toBe(false);
+  await act(() => { window.location.hash = formatRoute({ name: 'leaderboard' }); });
+  await waitFor(() => { expect(leaderboard.getAttribute('aria-current')).toBe('page'); });
+  expect(scoring.hasAttribute('aria-current')).toBe(false);
+});
+
+it('titles the document per route and gives the empty report an h1', async () => {
+  goTo({ name: 'report' });
+  const { controller } = createHarness();
+  render(<AppShell controller={controller} />);
+  expect(await screen.findByRole('heading', { level: 1, name: REPORT_ROUTE.noRun })).toBeTruthy();
+  expect(document.title).toBe(APP_SHELL.documentTitles.report);
+  await act(() => { window.location.hash = formatRoute({ name: 'scoring' }); });
+  await waitFor(() => { expect(document.title).toBe(APP_SHELL.documentTitles.scoring); });
+});

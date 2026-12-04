@@ -87,6 +87,15 @@
   text-decoration: underline;
 }
 
+/* The current page reads as a set mark on the scale: ink text over a signal rule. */
+.app-header__nav a[aria-current='page'] {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+}
+
 .app-header__controls {
   display: flex;
   flex-wrap: wrap;

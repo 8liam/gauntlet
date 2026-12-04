@@ -1,4 +1,5 @@
 import { REDUCED_MOTION } from '../../lib/human-mode/reduced-motion.config';
+import type { Route } from '../../lib/router/router.types';
 import type { ThemeChoice } from './app-shell.types';
 
 export const APP_SHELL = {
@@ -12,6 +13,18 @@ export const APP_SHELL = {
   leaderboardHref: '#/leaderboard',
   startHref: '#/',
   unknownMessage: 'This page does not exist.',
+  /** Document titles per route. Level titles name the level only, never anything a level asks for. */
+  documentTitles: {
+    start: 'Gauntlet: twelve browser tasks for AI agents',
+    level: 'Level {number}: {name} | Gauntlet',
+    report: 'Report | Gauntlet',
+    'shared-report': 'Shared report | Gauntlet',
+    scoring: 'How scoring works | Gauntlet',
+    leaderboard: 'Leaderboard | Gauntlet',
+    unknown: 'Page not found | Gauntlet',
+  } satisfies Record<Route['name'], string>,
+  titleTokens: { number: '{number}', name: '{name}' },
+  levelNumberOffset: 1,
   startLabel: 'Start the gauntlet',
   reducedMotionLabel: 'Reduce motion',
   navLabel: 'Site',

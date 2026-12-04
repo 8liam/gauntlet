@@ -13,13 +13,11 @@ export const EdgeState: FunctionComponent<EdgeStateProps> = ({ message, tone = E
         <path key={line} d={line} fill="none" stroke="currentColor" stroke-width="1" />
       ))}
     </svg>
-    <p
-      class={EDGE_STATE.messageClass}
-      tabIndex={routeHeading === true ? -1 : undefined}
-      {...(routeHeading === true ? { [EDGE_STATE.routeHeadingAttribute]: '' } : {})}
-    >
-      {message}
-    </p>
+    {routeHeading === true ? (
+      <h1 class={EDGE_STATE.messageClass} tabIndex={-1} {...{ [EDGE_STATE.routeHeadingAttribute]: '' }}>{message}</h1>
+    ) : (
+      <p class={EDGE_STATE.messageClass}>{message}</p>
+    )}
     {action === undefined ? null : 'href' in action ? (
       <a class={EDGE_STATE.actionClass} href={action.href}>{action.label}</a>
     ) : (

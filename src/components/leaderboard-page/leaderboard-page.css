@@ -46,11 +46,9 @@
   color: var(--ink-3, #5f646c);
 }
 
+/* The edge state inside draws the only panel, so the wrapper adds no second border. */
 .leaderboard-page__empty {
-  padding: var(--space-2, 8px) var(--space-5, 24px);
-  border: 1px dashed var(--control-edge, #8c887e);
-  border-radius: 4px;
-  background: var(--surface, #ffffff);
+  padding: 0;
 }
 
 .leaderboard-page__region {
@@ -186,7 +184,8 @@
   font-weight: 600;
 }
 
-.leaderboard-page a {
+/* Prose links only. The empty state's action is a filled button and keeps its own on-signal text. */
+.leaderboard-page a:not(.edge-state__action) {
   color: var(--signal, #b8400b);
   text-underline-offset: 0.2em;
 }
