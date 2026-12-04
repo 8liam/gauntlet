@@ -59,9 +59,8 @@ const results = files.map(file => {
     if (!isDeepStrictEqual(levelTable?.map(row => row.slice(3)), levels)) {
       problems.push('Level table differs from replay');
     }
-    const flag = 'Scripted input: ' + (score.scripted.flagged ? 'yes, ' : 'no, ') +
-      score.scripted.untrusted + ' of ' + score.scripted.actions;
-    if (!report.text.includes(flag) || !report.text.includes(score.passed + ' of ' + score.total) ||
+    const flag = `Scripted input: ${score.scripted.flagged ? 'yes' : 'no'}, ${score.scripted.untrusted} of ${score.scripted.actions}`;
+    if (!report.text.includes(flag) || !report.text.includes(`${score.passed} of ${score.total}`) ||
         !report.text.includes(formatDuration(score.totalMs))) {
       problems.push('Report totals or input flag differ from replay');
     }
