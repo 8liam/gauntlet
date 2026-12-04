@@ -1,3 +1,5 @@
+import { ScoringPage } from '../scoring-page/scoring-page.component';
+import { LeaderboardPage } from '../leaderboard-page/leaderboard-page.component';
 import type { FunctionComponent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { C1_LEVEL_IDS, CURRENT_COURSE } from '../../lib/course/course.config';
@@ -64,8 +66,9 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
       case 'shared-report':
         return <ReportRoute controller={controller} source={{ kind: 'shared', hash: target.hash }} onNavigate={navigate} />;
       case 'scoring':
+        return <ScoringPage />;
       case 'leaderboard':
-        return <EdgeState routeHeading message={APP_SHELL.placeholderMessage} action={{ label: APP_SHELL.startLabel, href: APP_SHELL.startHref }} />;
+        return <LeaderboardPage />;
       case 'unknown':
         return <EdgeState routeHeading message={APP_SHELL.unknownMessage} action={{ label: APP_SHELL.startLabel, href: APP_SHELL.startHref }} />;
     }

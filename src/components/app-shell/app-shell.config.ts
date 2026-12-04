@@ -11,7 +11,6 @@ export const APP_SHELL = {
   scoringHref: '#/scoring',
   leaderboardHref: '#/leaderboard',
   startHref: '#/',
-  placeholderMessage: 'This page is not built yet.',
   unknownMessage: 'This page does not exist.',
   startLabel: 'Start the gauntlet',
   reducedMotionLabel: 'Reduce motion',
