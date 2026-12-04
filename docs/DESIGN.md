@@ -72,7 +72,7 @@ Measured contrast for the text tokens: light ink 16.3, ink-2 7.6, ink-3 5.4, sig
 
 Colour never carries meaning alone. Pass and fail always have a glyph and a word. Canary chips have a diagonal hatch and the marker name. The gate's seal always has a text label. Theme follows `prefers-color-scheme`, with a manual toggle stored per browser.
 
-Level canvases (gauge, compare, manifest, readings) are drawn from the same tokens, read from computed style at draw time, so they match the theme.
+The two Sight canvases (gauge and compare) use a fixed instrument-face palette in both themes: `--paper` light for the face and `--ink` light for marks. A physical dial does not invert at night, and a fixed palette keeps the gauge's thick needle dark on a light face in every theme. The other canvases (manifest, readings) read the current theme's tokens from computed style at draw time.
 
 ## Space, shape, layout
 
