@@ -99,6 +99,7 @@ const SharedReport: FunctionComponent<{ hash: string; onNavigate: ReportRoutePro
   }
   const course = getCourse(decoded.summary.course);
   const banners = [
+    REPORT_ROUTE.importedBanner,
     ...(decoded.checksumValid ? [] : [REPORT_ROUTE.checksumBanner]),
     ...(course.retired ? [REPORT_ROUTE.retiredBanner.replace(REPORT_ROUTE.courseToken, course.version)] : []),
   ];
@@ -106,7 +107,7 @@ const SharedReport: FunctionComponent<{ hash: string; onNavigate: ReportRoutePro
   return (
     <ReportCard
       summary={scored.summary} score={scored.score} banners={banners} labelEditable={false} reveal
-      linkBase={linkBase()}
+      linkBase={linkBase()} fixedShareLink={`${linkBase()}${hash}`} shareNotes={banners}
     >
       <button type="button" class="button button--secondary" onClick={() => { onNavigate({ name: 'start' }); }}>
         {REPORT_ROUTE.startLabel}

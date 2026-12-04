@@ -14,6 +14,7 @@ export const REPORT_ROUTE = {
   logMimeType: 'application/json',
   truncatedBanner:
     'The event log reached its size limit, so {count} events were not kept. Levels, attempts and canaries were kept, and the scripted-input count includes the dropped events.',
+  importedBanner: 'Opened from a link. This report is self-reported and unverified.',
   checksumBanner: 'This link was edited after it was made. Showing it as is.',
   retiredBanner: 'Course {course} is retired. Scores use its own rules.',
   courseToken: '{course}',

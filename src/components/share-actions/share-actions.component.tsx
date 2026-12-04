@@ -20,7 +20,7 @@ function download(blob: Blob, fileName: string): void {
 }
 
 export const ShareActions: FunctionComponent<ShareActionsProps> = ({
-  summary, score, shareLink, renderImage = renderShareImage,
+  summary, score, shareLink, notes = [], renderImage = renderShareImage,
 }) => {
   const [status, setStatus] = useState<ShareStatus>('idle');
 
@@ -28,7 +28,7 @@ export const ShareActions: FunctionComponent<ShareActionsProps> = ({
     setStatus((await copyText(text)) ? done : 'copy-failed');
   };
   const copyLink = (): void => { void copy(shareLink, 'link-copied'); };
-  const copySummary = (): void => { void copy(buildShareSummary(summary, score, shareLink), 'summary-copied'); };
+  const copySummary = (): void => { void copy(buildShareSummary(summary, score, shareLink, notes), 'summary-copied'); };
   const saveImage = async (): Promise<void> => {
     setStatus('image-working');
     try {

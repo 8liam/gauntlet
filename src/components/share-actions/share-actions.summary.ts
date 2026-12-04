@@ -15,7 +15,9 @@ export function fill(template: string, values: Readonly<Record<string, string | 
 }
 
 /** Plain-text report for pasting into chat or an issue. Every number comes from the summary and score. */
-export function buildShareSummary(summary: RunSummary, score: ScoreReport, link: string): string {
+export function buildShareSummary(
+  summary: RunSummary, score: ScoreReport, link: string, notes: readonly string[] = [],
+): string {
   const { scripted } = score;
   const lines = [
     fill(S.heading, { course: summary.course, mode: S.modes[summary.mode], date: summary.date }),
@@ -36,6 +38,7 @@ export function buildShareSummary(summary: RunSummary, score: ScoreReport, link:
       percent: (scripted.share * S.percentScale).toFixed(S.percentDigits),
     }),
     S.footer,
+    ...notes,
     link,
   ];
   return lines.join(S.lineBreak);

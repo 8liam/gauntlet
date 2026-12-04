@@ -12,6 +12,13 @@ export interface ReportCardProps {
   readonly reveal: boolean;
   /** Page base the share link is built on, without a hash. */
   readonly linkBase: string;
+  /**
+   * Share link used exactly as given. An imported report passes the link it was opened from, so a damaged
+   * checksum is never replaced by a fresh one. Without it the card encodes its own summary.
+   */
+  readonly fixedShareLink?: string;
+  /** Lines added to the copied summary text, such as the notices an imported report carries. */
+  readonly shareNotes?: readonly string[];
   /** Route actions placed after the share actions, such as Save event log and Run again. */
   readonly children?: ComponentChildren;
 }

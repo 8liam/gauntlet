@@ -18,12 +18,12 @@ import './report-card.css';
 const { classes, headings, meta, runName, tokens, totals } = REPORT_CARD;
 
 export const ReportCard: FunctionComponent<ReportCardProps> = ({
-  summary, score, banners, labelEditable, reveal, linkBase, children,
+  summary, score, banners, labelEditable, reveal, linkBase, fixedShareLink, shareNotes, children,
 }) => {
   const id = useId();
   const [label, setLabel] = useState(summary.label);
   const named = { ...summary, label };
-  const shareLink = `${linkBase}${encodeReport(named)}`;
+  const shareLink = fixedShareLink ?? `${linkBase}${encodeReport(named)}`;
   const course = getCourse(summary.course);
   const status = runStatusOf(summary);
   const shownBanners = status === 'incomplete' ? [REPORT_CARD.incompleteBanner, ...banners] : banners;
@@ -109,7 +109,7 @@ export const ReportCard: FunctionComponent<ReportCardProps> = ({
 
         <section class={classes.share} aria-labelledby={`${id}-share`}>
           <h2 id={`${id}-share`} class={classes.heading}>{headings.share}</h2>
-          <ShareActions summary={named} score={score} shareLink={shareLink} />
+          <ShareActions summary={named} score={score} shareLink={shareLink} notes={shareNotes ?? []} />
           {children === undefined ? null : <div class={classes.actions}>{children}</div>}
         </section>
 
