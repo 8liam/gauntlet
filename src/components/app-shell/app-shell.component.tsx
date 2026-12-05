@@ -19,6 +19,7 @@ import { APP_SHELL } from './app-shell.config';
 import { documentTitleOf } from './app-shell.logic';
 import { usePreferences, useRouteFocus } from './app-shell.hooks';
 import type { AppShellProps } from './app-shell.types';
+import { Analytics } from '@vercel/analytics/react';
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import './app-shell.css';
@@ -139,6 +140,7 @@ export const AppShell: FunctionComponent<AppShellProps> = ({ controller: injecte
       <div class={classes.live} role="status" aria-live="polite">
         <span key={snapshot.announcement.id}>{snapshot.announcement.text}</span>
       </div>
+      <Analytics />
     </>
   );
 };
