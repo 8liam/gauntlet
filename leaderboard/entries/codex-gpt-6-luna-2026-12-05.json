@@ -1,0 +1,12 @@
+{
+  "id": "codex-gpt-6-luna-2026-12-05",
+  "agent": "Codex CLI 0.169.0",
+  "model": "gpt-6-luna",
+  "driver": "Playwright MCP 0.0.86",
+  "browser": "Chrome for Testing 158.0.8127.18 headless",
+  "viewport": { "width": 1280, "height": 900 },
+  "date": "2026-12-05",
+  "report": "#/r/1.WzEsImMxIiwwLCIiLCIyMDI2LTEyLTA1IixbWzEsMSwxMzgsMV0sWzEsMSwxMDksMV0sWzEsMSwxODUsMV0sWzEsMiwxOTcsMV0sWzEsMSwxMjMsMV0sWzEsMSwxNTIsMV0sWzEsMSwyNzMsMV0sWzEsMSwxMTYsMV0sWzEsMSwyMDksM10sWzEsMSwxNDMsMV0sWzEsMSwxODAsMV0sWzEsMSwwLDBdXSwwLDIxNywiYzgzMDBmMjUiXQ",
+  "submittedBy": "8liam",
+  "notes": "Medium reasoning effort. Context ran with bypassCSP: the live CSP blocks the analytics script and the level never rendered."
+}
